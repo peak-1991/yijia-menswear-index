@@ -44,24 +44,39 @@ npm run crawl -- --only down-jacket,hoodie --label 2026-Q4
 
 定时任务部署在 Cloudflare Workers，数据存 D1；本地 CLI 与 Worker 共用同一份抓取逻辑 `worker/crawl-core.ts`。
 
-### 部署步骤
+### 当前部署
+
+| 项目 | 值 |
+| --- | --- |
+| Worker | `yijia-crawler`，https://yijia-crawler.vexexapi.workers.dev |
+| D1 数据库 | `yijia-prices`（区域 WNAM，ID 见 `worker/wrangler.jsonc`，已建 4 张表） |
+| 套餐 | Cloudflare Free（未购买 Workers Paid） |
+| Cron | `0 2 1-10 1,4,7,10 *` |
+| 变量 | `CRAWL_BATCH=12`、`CRAWL_CONCURRENCY=3`、`SUNING_CITY=025`、`SUNING_LIMIT=20` |
+
+> `workers.dev` 域名在中国大陆常被 DNS 污染、无法直连。如需国内访问，可在 `worker/wrangler.jsonc` 加一条自定义域名路由（例如 `{ "pattern": "yijia-crawler.vexex.vip", "custom_domain": true }`）后重新 `wrangler deploy`，Cloudflare 会自动建 DNS 记录和证书。
+
+### 修改后重新部署
 
 ```bash
 cd worker
-npx wrangler d1 create yijia-prices          # 把返回的 database_id 填进 wrangler.jsonc
-npx wrangler d1 execute yijia-prices --remote --file=schema.sql
 npx wrangler deploy
 # 可选：为手动触发接口设置令牌
 npx wrangler secret put CRAWL_TOKEN
 ```
 
-> `wrangler.jsonc` 里的 `database_id` 目前是占位符 `REPLACE_WITH_YOUR_D1_DATABASE_ID`，部署前必须替换。
+从零部署到新账号时：`npx wrangler d1 create yijia-prices` → 把返回的 `database_id` 填进 `wrangler.jsonc` → `npx wrangler d1 execute yijia-prices --remote --file=schema.sql` → `npx wrangler deploy`。
 
-### 定时与分批
+### 免费版额度与分批策略
 
-- Cron：`0 2 1 1,4,7,10 *` —— 每季度首月 1 日 02:00 UTC（北京时间 10:00）触发。
-- 免费版 Workers 每次调用约 50 个外部请求，每个关键词需要 2 次抓取（搜索页 + 价格接口），因此 `CRAWL_BATCH` 默认 `24`（≈48 次请求）。进度游标存在 `crawl_state` 表，按季度轮转，连续 4 次季度任务覆盖全部 96 个品类，每次都会用该季度已入库的全部样本重建快照。
-- 付费版（或 Unbound）可把 `CRAWL_BATCH` 改为 `96`，一次跑完全部品类。
+Cloudflare 免费版限制：Workers 每次调用 **10 ms CPU、50 个子请求**，每天 10 万次请求，账户 5 个 cron 触发器；D1 每天 500 万行读、10 万行写，5 GB 存储。
+
+- **子请求**：每个关键词 2 次抓取（搜索页 + 价格接口），`CRAWL_BATCH=12` → 每次 24 次，即使全部重试一次也只有 48 次 ≤ 50。
+- **CPU**：一次 12 关键词批次的纯 JS 处理约 2–4 ms（解析搜索页 0.8 ms、解析价格 0.8 ms、品牌匹配 0.5 ms，其余为解码与 D1 语句拼接），低于 10 ms 上限。
+- **定时**：每季度首月 1–10 日每天 02:00 UTC（北京时间 10:00）各触发一次，共 10 次。游标存在 `crawl_state`（`cursor:2026-Q4` 这样的键），每次前进 12 个关键词，8 次覆盖全部 96 个品类；之后两次触发检测到游标已到末尾直接跳过，不产生新运行记录。
+- **D1 用量**：一次完整季度约写 600 行样本（每天上限 10 万行），重建快照时累计读约 2,700 行（每天上限 500 万行），快照 JSON 约 23 KB，远低于单行 1 MB 上限。
+- **手动触发**：`POST /api/crawl` 默认按 `CRAWL_BATCH` 抓下一批并推进游标；传 `{"batch": 12, "offset": 0}` 可指定范围补抓，不会改动定时游标。
+- **付费版**：把 `CRAWL_BATCH` 改为 `96`，cron 改回 `0 2 1 1,4,7,10 *`，一次跑完全部品类。
 
 ### D1 表结构（`worker/schema.sql`）
 
@@ -80,7 +95,7 @@ npx wrangler secret put CRAWL_TOKEN
 | `GET /api/snapshots/latest` | 最新季度快照（完整 JSON，可保存后替换 `src/data/snapshots/2026-Q4.json` 让站点读取线上快照） |
 | `GET /api/runs?limit=10` | 最近的抓取运行记录 |
 | `GET /api/samples?product=down-jacket&limit=20` | 某品类的最近原始样本 |
-| `POST /api/crawl` | 手动触发；Body 可传 `{"batch": 96, "offset": 0}`；设置了 `CRAWL_TOKEN` 时需带 `Authorization: Bearer <token>` |
+| `POST /api/crawl` | 手动触发；不传 Body 时按 `CRAWL_BATCH` 抓下一批并推进游标，传 `{"batch": 12, "offset": 0}` 可指定范围且不改游标；设置了 `CRAWL_TOKEN` 时需带 `Authorization: Bearer <token>` |
 
 ### 抓取口径与局限
 

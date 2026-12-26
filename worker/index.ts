@@ -1,9 +1,10 @@
 /**
  * 衣价志 · Quarterly price crawler on Cloudflare Workers + D1.
  *
- *   Scheduled (cron: 02:00 UTC on Jan 1 / Apr 1 / Jul 1 / Oct 1)
- *     → crawls a batch of catalog keywords, stores raw samples in D1,
- *       rebuilds the quarter snapshot and stores it in `snapshots`.
+ *   Scheduled (cron: 02:00 UTC daily on days 1–10 of Jan / Apr / Jul / Oct)
+ *     → each firing crawls the next batch of catalog keywords, stores raw
+ *       samples in D1 and rebuilds the quarter snapshot in `snapshots`.
+ *       Once the quarter's cursor reaches the end, later firings are no-ops.
  *   HTTP API
  *     GET  /health
  *     GET  /api/snapshots/latest           latest quarter snapshot (same shape as the bundled JSON)
@@ -11,10 +12,11 @@
  *     GET  /api/samples?product=<id>&limit=20   latest raw samples for a product
  *     POST /api/crawl  { batch?, offset? } manual trigger (Bearer CRAWL_TOKEN when configured)
  *
- * Free-plan note: Workers allow ~50 subrequests per invocation, so the default
- * CRAWL_BATCH is 24 keywords (≈48 fetches). A cursor in `crawl_state` rotates
- * through all keywords across quarterly runs. On a paid plan set CRAWL_BATCH=96
- * (or POST /api/crawl with { "batch": 96 }) to refresh everything in one run.
+ * Free-plan budget: 50 subrequests and 10 ms CPU per invocation. Each keyword
+ * costs 2 fetches, so CRAWL_BATCH defaults to 12 (24 fetches, 48 even if every
+ * fetch retries once) and the 10 daily firings per quarter cover all 96
+ * keywords with room to spare. On a paid plan set CRAWL_BATCH=96 and the cron
+ * to `0 2 1 1,4,7,10 *` to refresh everything in one run.
  */
 import type { TierId } from "../src/data/types";
 import {
@@ -60,7 +62,7 @@ export interface Env {
   SUNING_CITY?: string;
   /** Listings priced per keyword (default 20). */
   SUNING_LIMIT?: string;
-  /** Keywords per scheduled invocation (default 24; set 96 on a paid plan). */
+  /** Keywords per invocation (default 12 to fit the free-plan budget; 96 on a paid plan). */
   CRAWL_BATCH?: string;
   /** Parallel keyword fetches (default 3). */
   CRAWL_CONCURRENCY?: string;
@@ -120,6 +122,8 @@ export interface CrawlRunSummary {
   matched: number;
   snapshotId: string;
   durationMs: number;
+  /** True when the scheduled cursor already finished this quarter. */
+  skipped?: boolean;
 }
 
 export async function runCrawl(
@@ -131,8 +135,8 @@ export async function runCrawl(
   const label = quarterLabel(now);
   const quarter = quarterFromDate(now);
   const total = CRAWL_TARGETS.length;
-  const batch = clampInt(
-    options.batch ?? envInt(env.CRAWL_BATCH, 24),
+  const requestedBatch = clampInt(
+    options.batch ?? envInt(env.CRAWL_BATCH, 12),
     1,
     total,
   );
@@ -145,12 +149,35 @@ export async function runCrawl(
   )
     .bind(`cursor:${label}`)
     .first<{ value: string }>();
-  const cursor = cursorRow ? Number(cursorRow.value) || 0 : 0;
-  const offset = clampInt(options.offset ?? cursor, 0, total - 1);
-  const targets = Array.from(
-    { length: batch },
-    (_, index) => CRAWL_TARGETS[(offset + index) % total],
-  );
+  const cursor = Math.min(Number(cursorRow?.value) || 0, total);
+  const manualOffset = options.offset !== undefined;
+
+  // The scheduled cursor walks forward through the catalog once per quarter;
+  // extra firings after the last keyword are cheap no-ops.
+  if (!manualOffset && cursor >= total) {
+    return {
+      runId: "",
+      quarter: label,
+      offset: total,
+      batch: 0,
+      keywordsDone: 0,
+      failed: [],
+      samples: 0,
+      matched: 0,
+      snapshotId: "",
+      durationMs: Date.now() - startedMs,
+      skipped: true,
+    };
+  }
+
+  const offset = clampInt(manualOffset ? options.offset! : cursor, 0, total - 1);
+  const targets = manualOffset
+    ? Array.from(
+        { length: requestedBatch },
+        (_, index) => CRAWL_TARGETS[(offset + index) % total],
+      )
+    : CRAWL_TARGETS.slice(offset, offset + requestedBatch);
+  const batch = targets.length;
 
   const startedAt = now.toISOString();
   const runId = `${label}-${startedAt.replace(/[-:.TZ]/g, "").slice(0, 14)}-${Math.random().toString(36).slice(2, 6)}`;
@@ -218,11 +245,15 @@ export async function runCrawl(
       )
       .run();
 
-    await env.DB.prepare(
-      "INSERT INTO crawl_state (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
-    )
-      .bind(`cursor:${label}`, String((offset + batch) % total))
-      .run();
+    // Only the scheduled cursor advances the quarter walk; explicit manual
+    // offsets (backfills, spot checks) leave it untouched.
+    if (!manualOffset) {
+      await env.DB.prepare(
+        "INSERT INTO crawl_state (key, value) VALUES (?, ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+      )
+        .bind(`cursor:${label}`, String(Math.min(offset + batch, total)))
+        .run();
+    }
 
     const snapshot = await buildQuarterSnapshot(
       env,
@@ -417,7 +448,7 @@ async function handleFetch(request: Request, env: Env): Promise<Response> {
       // empty body → defaults
     }
     const summary = await runCrawl(env, {
-      batch: body.batch ?? CRAWL_TARGETS.length,
+      batch: body.batch ?? envInt(env.CRAWL_BATCH, 12),
       offset: body.offset,
     });
     return jsonResponse(summary);

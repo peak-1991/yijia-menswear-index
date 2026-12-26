@@ -163,24 +163,27 @@ export function aggregateProduct(
 
 /* ───────────────────────── Brand matching ───────────────────────── */
 
-function escapeRegExp(value: string): string {
-  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-}
-
 interface BrandPattern {
   brand: Brand;
-  pattern: RegExp;
+  /** Lower-cased literal to look for in the lower-cased title. */
+  needle: string;
+  /** Latin names need non-alphanumeric boundaries so "On" / "GU" don't match inside words. */
+  boundary: boolean;
   weight: number;
+  /** Position in the weight-sorted list; breaks ties like the original scan. */
+  order: number;
 }
 
-const BRAND_PATTERNS: BrandPattern[] = (() => {
-  const patterns: BrandPattern[] = [];
+/** Brand patterns bucketed by their first character (lower-cased). */
+const BRAND_BUCKETS: Map<string, BrandPattern[]> = (() => {
+  const patterns: Omit<BrandPattern, "order">[] = [];
   for (const brand of BRANDS) {
     const zh = brand.zh.trim();
     if (zh && zh !== brand.name && zh.length >= 2) {
       patterns.push({
         brand,
-        pattern: new RegExp(escapeRegExp(zh), "i"),
+        needle: zh.toLowerCase(),
+        boundary: false,
         weight: zh.length,
       });
     }
@@ -190,24 +193,65 @@ const BRAND_PATTERNS: BrandPattern[] = (() => {
     if (latin.length >= 3 && /^[A-Za-z0-9]/.test(latin)) {
       patterns.push({
         brand,
-        pattern: new RegExp(
-          `(^|[^A-Za-z0-9])${escapeRegExp(latin)}([^A-Za-z0-9]|$)`,
-          "i",
-        ),
+        needle: latin.toLowerCase(),
+        boundary: true,
         weight: latin.length + 0.5,
       });
     }
   }
-  return patterns.sort((a, b) => b.weight - a.weight);
+  patterns.sort((a, b) => b.weight - a.weight);
+  const buckets = new Map<string, BrandPattern[]>();
+  patterns.forEach((pattern, order) => {
+    const key = pattern.needle[0];
+    const list = buckets.get(key);
+    if (list) list.push({ ...pattern, order });
+    else buckets.set(key, [{ ...pattern, order }]);
+  });
+  return buckets;
 })();
 
-/** Match a listing title against the reference brand library (longest wins). */
+function isAsciiAlnum(char: string | undefined): boolean {
+  if (!char) return false;
+  const code = char.charCodeAt(0);
+  return (
+    (code >= 48 && code <= 57) ||
+    (code >= 65 && code <= 90) ||
+    (code >= 97 && code <= 122)
+  );
+}
+
+/**
+ * Match a listing title against the reference brand library (longest name wins).
+ * Scans the title once and only tests patterns that start with the current
+ * character — far cheaper than one RegExp per brand, which matters for the
+ * Workers free-plan CPU budget.
+ */
 export function matchBrand(title: string): Brand | null {
-  // Patterns are sorted by weight (longest name first), so the first hit wins.
-  for (const entry of BRAND_PATTERNS) {
-    if (entry.pattern.test(title)) return entry.brand;
+  const lower = title.toLowerCase();
+  let best: BrandPattern | null = null;
+  for (let i = 0; i < lower.length; i += 1) {
+    const bucket = BRAND_BUCKETS.get(lower[i]);
+    if (!bucket) continue;
+    for (const entry of bucket) {
+      if (best && entry.weight < best.weight) continue;
+      if (!lower.startsWith(entry.needle, i)) continue;
+      if (
+        entry.boundary &&
+        (isAsciiAlnum(lower[i - 1]) ||
+          isAsciiAlnum(lower[i + entry.needle.length]))
+      ) {
+        continue;
+      }
+      if (
+        !best ||
+        entry.weight > best.weight ||
+        (entry.weight === best.weight && entry.order < best.order)
+      ) {
+        best = entry;
+      }
+    }
   }
-  return null;
+  return best?.brand ?? null;
 }
 
 /* ───────────────────────── Suning: search listing ───────────────────────── */

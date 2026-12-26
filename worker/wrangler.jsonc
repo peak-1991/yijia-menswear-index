@@ -1,27 +1,28 @@
 {
   // 衣价志 · 季度价格抓取 Worker（Cloudflare Workers + D1）
-  // 部署前把 database_id 换成 `npx wrangler d1 create yijia-prices` 返回的 ID。
+  // D1 数据库 yijia-prices 已创建（区域 WNAM）。
   "name": "yijia-crawler",
   "main": "index.ts",
   "compatibility_date": "2026-12-01",
   "observability": { "enabled": true },
-  // 每季度首月 1 日 02:00 UTC（北京时间 10:00）触发：1/4/7/10 月
+  // 每季度首月（1/4/7/10 月）的 1–10 日每天 02:00 UTC（北京时间 10:00）触发一次，共 10 次。
+  // 每次抓 12 个关键词，10 × 12 = 120 ≥ 96 个品类；抓完后剩余触发自动跳过。
   "triggers": {
-    "crons": ["0 2 1 1,4,7,10 *"]
+    "crons": ["0 2 1-10 1,4,7,10 *"]
   },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "yijia-prices",
-      "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+      "database_id": "84ccb082-6193-4625-8f19-ee164f72ac1b"
     }
   ],
   "vars": {
     "SUNING_CITY": "025",
     "SUNING_LIMIT": "20",
-    // 免费版 Workers 每次调用约 50 个外部请求：24 个关键词 ≈ 48 次抓取；
-    // 付费版可改为 96，一次跑完全部品类。
-    "CRAWL_BATCH": "24",
+    // 免费版 Workers 每次调用限 50 个子请求、10ms CPU：每个关键词 2 次抓取（失败重试时最多 4 次），
+    // 12 个关键词 = 24 次（最坏 48 次）。付费版可改为 96，并把上面的 cron 改回 "0 2 1 1,4,7,10 *"。
+    "CRAWL_BATCH": "12",
     "CRAWL_CONCURRENCY": "3"
   }
 }
