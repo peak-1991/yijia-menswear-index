@@ -22,10 +22,27 @@ npm install
 npm run dev             # http://localhost:3000
 npm run build           # 生产构建
 npm run start           # 启动生产服务
+npm run build:static    # 静态导出到 out/（用于 Cloudflare Workers Static Assets）
 npm run lint            # ESLint
 npm run validate:data   # 校验品牌、品类、报价、图片、快照、系数与全部情景组合
 npm run crawl           # 抓取一轮公开在售样本，写入 src/data/snapshots/<label>.json
 ```
+
+## 在线地址
+
+| 用途 | 地址 | 部署方式 |
+| --- | --- | --- |
+| 网站页面 | https://yijia.vexex.vip | Cloudflare Workers Static Assets（`wrangler.site.jsonc`） |
+| 季度抓取 API | https://yijia-crawler.vexex.vip | Cloudflare Worker + D1（`worker/wrangler.jsonc`） |
+
+网站是纯静态页面，重新部署只需在项目根目录执行：
+
+```bash
+npm run build:static
+npx wrangler deploy --config wrangler.site.jsonc
+```
+
+`build:static` 通过 `NEXT_OUTPUT=export` 让 `next.config.ts` 切换为 `output: "export"` 并关闭 Cache Components / Partial Prefetching（静态导出不支持这两项）；`npm run dev` 与 `npm run build` 不受影响。站点只有静态资源，不占用 Workers 的 CPU 与子请求额度。
 
 `npm run crawl` 可选参数（写在 `--` 之后）：
 
@@ -138,6 +155,8 @@ src/
 scripts/
   validate-data.ts     数据一致性校验脚本
   crawl-prices.ts      本地季度抓取脚本（写入 src/data/snapshots/）
+  build-static.mjs     静态导出脚本（NEXT_OUTPUT=export 后调用 next build）
+wrangler.site.jsonc    网站静态资源 Worker 配置（yijia.vexex.vip）
 worker/
   index.ts             Cloudflare Worker 入口（fetch API + scheduled 定时任务）
   crawl-core.ts        抓取与聚合核心（搜索页解析、价格接口、品牌匹配、统计）

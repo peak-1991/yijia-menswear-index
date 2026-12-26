@@ -1,0 +1,15 @@
+{
+  // 衣价志 · 静态站点（Cloudflare Workers Static Assets）
+  // 先运行 `npm run build:static` 生成 out/，再在项目根目录执行：
+  //   npx wrangler deploy --config wrangler.site.jsonc
+  // 只有静态资源，不消耗 Workers 的 CPU / 子请求额度；抓取接口在 worker/ 下的 yijia-crawler。
+  "name": "yijia-menswear-index",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./out",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "yijia.vexex.vip", "custom_domain": true }
+  ]
+}
