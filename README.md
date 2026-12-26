@@ -1,6 +1,6 @@
 # 衣价志 · 男装价格参考
 
-按「品类 × 档次 × 城市 × 季度 × 活动」查看男装参考价格的交互式网页应用。以 Next.js（App Router）+ shadcn/ui 构建，数据为基于公开零售信息整理的参考估算，并叠加每季度从公开渠道抓取的在售价格样本（最近一次：2026-Q4，苏宁易购，584 条在售样本），不是实时报价。
+按「品类 × 档次 × 城市 × 季度 × 活动」查看男装参考价格的交互式网页应用。以 Next.js（App Router）+ shadcn/ui 构建，数据为基于公开零售信息整理的参考估算，并叠加每季度从公开渠道抓取的在售价格样本（最近一次：2026-Q4，苏宁易购，593 条在售样本，由 Cloudflare Worker 定时抓取写入 D1），不是实时报价。
 
 ## 功能
 
@@ -48,13 +48,14 @@ npm run crawl -- --only down-jacket,hoodie --label 2026-Q4
 
 | 项目 | 值 |
 | --- | --- |
-| Worker | `yijia-crawler`，https://yijia-crawler.vexexapi.workers.dev |
+| Worker | `yijia-crawler`，https://yijia-crawler.vexex.vip （自定义域名，`vexex.vip` 区域下自动建的 DNS 记录与证书） |
 | D1 数据库 | `yijia-prices`（区域 WNAM，ID 见 `worker/wrangler.jsonc`，已建 4 张表） |
 | 套餐 | Cloudflare Free（未购买 Workers Paid） |
 | Cron | `0 2 1-10 1,4,7,10 *` |
-| 变量 | `CRAWL_BATCH=12`、`CRAWL_CONCURRENCY=3`、`SUNING_CITY=025`、`SUNING_LIMIT=20` |
+| 变量 | `CRAWL_BATCH=12`、`CRAWL_CONCURRENCY=6`、`SUNING_CITY=025`、`SUNING_LIMIT=20` |
+| 最近一轮 | 2026-12-27 01:48（北京时间），8 次 `POST /api/crawl` 抓完全部 96 个关键词：593 条在售样本、133 条命中参考品牌、0 个品类为空；`src/data/snapshots/2026-Q4.json` 即由 `/api/snapshots/latest` 导出 |
 
-> `workers.dev` 域名在中国大陆常被 DNS 污染、无法直连。如需国内访问，可在 `worker/wrangler.jsonc` 加一条自定义域名路由（例如 `{ "pattern": "yijia-crawler.vexex.vip", "custom_domain": true }`）后重新 `wrangler deploy`，Cloudflare 会自动建 DNS 记录和证书。
+> `workers.dev` 域名在中国大陆被 DNS 污染、无法直连，所以绑定了自定义域名后部署时默认关闭了 workers.dev（只保留 `yijia-crawler.vexex.vip`）。如需同时保留 workers.dev，在 `wrangler.jsonc` 里加 `"workers_dev": true`。注意这个域名是抓取用的 API，不是网站页面：根路径返回 `{"error":"not found"}`，只有 `/health` 和 `/api/*` 有响应。
 
 ### 修改后重新部署
 
@@ -71,10 +72,11 @@ npx wrangler secret put CRAWL_TOKEN
 
 Cloudflare 免费版限制：Workers 每次调用 **10 ms CPU、50 个子请求**，每天 10 万次请求，账户 5 个 cron 触发器；D1 每天 500 万行读、10 万行写，5 GB 存储。
 
-- **子请求**：每个关键词 2 次抓取（搜索页 + 价格接口），`CRAWL_BATCH=12` → 每次 24 次，即使全部重试一次也只有 48 次 ≤ 50。
-- **CPU**：一次 12 关键词批次的纯 JS 处理约 2–4 ms（解析搜索页 0.8 ms、解析价格 0.8 ms、品牌匹配 0.5 ms，其余为解码与 D1 语句拼接），低于 10 ms 上限。
+- **子请求**：每个关键词 2 次抓取（搜索页 + 价格接口），`CRAWL_BATCH=12` → 每次 24 次，即使全部重试一次也只有 48 次 ≤ 50。实际一轮 8 次调用共 168 次子请求（部分关键词搜索页没有商品卡片，只发生 1 次抓取）。
+- **CPU**：本地 Node 实测纯 JS 处理约 2 ms/批（解析搜索页 0.8 ms、解析价格 0.8 ms、品牌匹配 0.5 ms）；Cloudflare 分析面板里每次 12 关键词调用的 `cpuTime` 为 25–50 ms（含 D1 调用与运行时开销），8 次调用全部 `status=success`、0 错误。如果后续季度发现 CPU 超限，把 `CRAWL_BATCH` 降到 6（每次 12 个子请求）并把 cron 日期扩到 `1-20` 即可。
+- **墙钟时间**：`CRAWL_CONCURRENCY=3` 时首批耗时 103 s（接近边缘 100 s 超时）；改成 `6` 后每批 7–14 s。并发只影响等待时间，不增加 CPU 和子请求数。
 - **定时**：每季度首月 1–10 日每天 02:00 UTC（北京时间 10:00）各触发一次，共 10 次。游标存在 `crawl_state`（`cursor:2026-Q4` 这样的键），每次前进 12 个关键词，8 次覆盖全部 96 个品类；之后两次触发检测到游标已到末尾直接跳过，不产生新运行记录。
-- **D1 用量**：一次完整季度约写 600 行样本（每天上限 10 万行），重建快照时累计读约 2,700 行（每天上限 500 万行），快照 JSON 约 23 KB，远低于单行 1 MB 上限。
+- **D1 用量**（2026-Q4 实际）：写 2,445 行、读 14,817 行、库大小 406 KB；快照 JSON 约 23 KB，远低于单行 1 MB 上限。
 - **手动触发**：`POST /api/crawl` 默认按 `CRAWL_BATCH` 抓下一批并推进游标；传 `{"batch": 12, "offset": 0}` 可指定范围补抓，不会改动定时游标。
 - **付费版**：把 `CRAWL_BATCH` 改为 `96`，cron 改回 `0 2 1 1,4,7,10 *`，一次跑完全部品类。
 
@@ -103,7 +105,7 @@ Cloudflare 免费版限制：Workers 每次调用 **10 ms CPU、50 个子请求*
 - 品牌命中：商品标题包含参考品牌库中的中文名或英文名（≥3 字符）即归入对应档次；未命中品牌也计入总体区间与中位数。
 - 只抓取公开页面，不含登录、领券或会员价；苏宁以外的渠道（京东、得物、唯品会等）目前有反爬或需要浏览器渲染，未接入。
 - 样本以国产与大众品牌为主，国际高端与奢侈品牌覆盖有限，仅作为参考品牌区间的真实市场对照，不替代区间估算。
-- 在售库存随时变化，个别关键词某次抓取可能为 0 条（2026-Q4 快照中 `t-shirt` 即为 0 条）。
+- 在售库存随时变化，个别关键词某次抓取可能为 0 条（本地 CLI 早先一轮里 `t-shirt` 曾为 0 条；Worker 这一轮 96 个关键词都有样本）。
 
 ## 目录结构
 

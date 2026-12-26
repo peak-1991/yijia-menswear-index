@@ -368,7 +368,7 @@ async function buildQuarterSnapshot(
   }
 
   return {
-    id: `${label}-${runId}`,
+    id: runId,
     quarter,
     label,
     crawledAt: createdAt,
