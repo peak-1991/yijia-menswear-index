@@ -138,7 +138,6 @@ export function aggregateProduct(
     entry: [],
     mid: [],
     premium: [],
-    luxury: [],
   };
   let matched = 0;
   for (const sample of samples) {

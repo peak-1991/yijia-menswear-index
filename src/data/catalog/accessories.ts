@@ -11,7 +11,7 @@ export const ACCESSORIES: ProductDraft[] = [
     season: "all",
     blurb: "从 PU 到小牛皮与手工五金，皮带的价格跨度主要来自皮料与品牌。",
     drivers: ["头层牛皮 / 小牛皮", "扣头材质", "产地", "品牌"],
-    tip: "日常选 3.5cm 头层牛皮针扣或自动扣；正式场合选 3cm 以内小牛皮。奢侈档很大一部分是扣头与品牌溢价。",
+    tip: "日常选 3.5cm 头层牛皮针扣或自动扣；正式场合选 3cm 以内小牛皮。高端档很大一部分是扣头与品牌溢价。",
     offers: offers(
       [
         ["hotwind", 79, 199, "基础牛皮 / PU 腰带"],
@@ -27,12 +27,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["coach", 690, 1500, "马车扣 / 双面皮带"],
         ["montblanc", 1500, 3200, "大班系列皮带"],
         ["boss", 790, 1800, "斜纹 / 牛皮腰带"],
-      ],
-      [
-        ["hermes", 8000, 15000, "H 扣 / 经典皮带"],
-        ["louisvuitton", 4500, 8500, "Monogram 皮带"],
-        ["ferragamo", 3500, 6500, "Gancini 皮带"],
-      ],
+      ]
     ),
   },
   {
@@ -42,9 +37,9 @@ export const ACCESSORIES: ProductDraft[] = [
     en: "BACKPACK",
     unit: "个",
     season: "all",
-    blurb: "通勤与旅行双肩包，材质、容量与五金决定实用度，奢侈档溢价最高。",
+    blurb: "通勤与旅行双肩包，材质、容量与五金决定实用度，高端档溢价最高。",
     drivers: ["材质（尼龙 / 牛皮 / 帆布）", "容量与分区", "五金", "产地"],
-    tip: "通勤选带 15.6 寸电脑仓与防泼水面料；商务选轻量尼龙或头层牛皮。奢侈档先想清楚使用频率，再决定是否为品牌溢价买单。",
+    tip: "通勤选带 15.6 寸电脑仓与防泼水面料；商务选轻量尼龙或头层牛皮。高端档先想清楚使用频率，再决定是否为品牌溢价买单。",
     offers: offers(
       [
         ["hotwind", 129, 359, "通勤双肩包"],
@@ -61,12 +56,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["tumi", 1500, 4500, "Alpha / Harrison 双肩包"],
         ["coach", 1500, 3500, "男士皮革双肩包"],
         ["montblanc", 3000, 7000, "大班系列双肩包"],
-      ],
-      [
-        ["louisvuitton", 12000, 28000, "Christopher 双肩包"],
-        ["prada", 10000, 22000, "尼龙双肩包"],
-        ["bottegaveneta", 12000, 28000, "Intrecciato 双肩包"],
-      ],
+      ]
     ),
   },
   {
@@ -97,12 +87,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["tumi", 1200, 3000, "机能斜挎包"],
         ["montblanc", 2500, 5500, "大班系列斜挎包"],
         ["boss", 1200, 2800, "尼龙斜挎包"],
-      ],
-      [
-        ["louisvuitton", 9000, 20000, "邮差包 / 斜挎包"],
-        ["prada", 9000, 18000, "尼龙斜挎包"],
-        ["gucci", 8000, 16000, "GG 斜挎包"],
-      ],
+      ]
     ),
   },
   {
@@ -131,13 +116,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["coach", 1800, 4000, "皮革公文包"],
         ["montblanc", 3500, 7500, "大班系列公文包"],
         ["boss", 1500, 3500, "皮革公文包"],
-      ],
-      [
-        ["louisvuitton", 15000, 32000, "Porte-Documents 公文包"],
-        ["prada", 12000, 26000, "Saffiano 公文包"],
-        ["bottegaveneta", 14000, 30000, "Intrecciato 公文包"],
-        ["hermes", 25000, 60000, "Sac à Dépêches 公文包"],
-      ],
+      ]
     ),
   },
   {
@@ -165,12 +144,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["coach", 690, 1500, "牛皮短夹 / 卡包"],
         ["montblanc", 1500, 3200, "大班系列卡包"],
         ["boss", 790, 1800, "牛皮短夹"],
-      ],
-      [
-        ["louisvuitton", 4000, 8000, "Monogram 卡包 / 短夹"],
-        ["prada", 3500, 7000, "Saffiano 短夹"],
-        ["bottegaveneta", 3500, 7500, "Intrecciato 卡包"],
-      ],
+      ]
     ),
   },
   {
@@ -182,7 +156,7 @@ export const ACCESSORIES: ProductDraft[] = [
     season: "all",
     blurb: "卡包看皮料、卡位数量与做工，是小件皮具里最能体现质感的选择。",
     drivers: ["头层牛皮 / 小牛皮", "卡位数量", "缝线与油边", "品牌"],
-    tip: "日常 4–6 卡位足够；选头层牛皮或植鞣革，越用越有光泽。奢侈档卡包是入门级皮具，适合作为礼物。",
+    tip: "日常 4–6 卡位足够；选头层牛皮或植鞣革，越用越有光泽。高端档卡包属于入门级皮具，适合作为礼物。",
     offers: offers(
       [
         ["hotwind", 39, 119, "牛皮卡包"],
@@ -200,13 +174,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["coach", 590, 1290, "牛皮卡包"],
         ["montblanc", 1200, 2600, "大班系列卡包"],
         ["boss", 590, 1290, "牛皮卡包"],
-      ],
-      [
-        ["louisvuitton", 3000, 6000, "Monogram 卡包"],
-        ["prada", 2800, 5500, "Saffiano 卡包"],
-        ["bottegaveneta", 3000, 6500, "Intrecciato 卡包"],
-        ["gucci", 2800, 5500, "GG 卡包"],
-      ],
+      ]
     ),
   },
   {
@@ -218,7 +186,7 @@ export const ACCESSORIES: ProductDraft[] = [
     season: "aw",
     blurb: "羊毛、羊绒与真丝围巾，纤维与织法决定保暖与垂感。",
     drivers: ["羊毛 / 羊绒 / 真丝", "克重与尺寸", "织法", "产地"],
-    tip: "入门选羊毛或羊绒混纺；纯羊绒更轻暖但需防勾丝。格纹与纯色最百搭，奢侈档溢价在面料与品牌经典图案。",
+    tip: "入门选羊毛或羊绒混纺；纯羊绒更轻暖但需防勾丝。格纹与纯色最百搭，高端档溢价在面料与品牌经典图案。",
     offers: offers(
       [
         ["uniqlo", 99, 249, "羊毛混纺围巾 / 针织围脖"],
@@ -234,12 +202,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["ralphlauren", 690, 1590, "羊毛 / 羊绒围巾"],
         ["johnsmedley", 790, 1690, "美丽诺羊毛围巾"],
         ["acne", 1200, 2400, "羊毛 / 马海毛围巾"],
-      ],
-      [
-        ["loropiana", 6000, 14000, "Cashmere 围巾"],
-        ["brunellocucinelli", 6000, 14000, "羊绒围巾"],
-        ["burberry", 3500, 6500, "经典格纹羊绒围巾"],
-      ],
+      ]
     ),
   },
   {
@@ -270,12 +233,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["ralphlauren", 390, 890, "Polo 棉质棒球帽"],
         ["ami", 990, 1900, "Ami de Coeur 棒球帽"],
         ["stoneisland", 990, 1900, "成衣染色棒球帽"],
-      ],
-      [
-        ["burberry", 2900, 5500, "格纹棒球帽"],
-        ["prada", 3500, 6500, "尼龙棒球帽"],
-        ["dior", 4000, 7000, "刺绣棒球帽"],
-      ],
+      ]
     ),
   },
   {
@@ -305,12 +263,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["ralphlauren", 390, 890, "Polo 棉质渔夫帽"],
         ["stoneisland", 990, 1900, "成衣染色渔夫帽"],
         ["patagonia", 299, 599, "Wavefarer 渔夫帽"],
-      ],
-      [
-        ["prada", 3500, 6500, "尼龙渔夫帽"],
-        ["burberry", 2900, 5500, "格纹渔夫帽"],
-        ["dior", 4000, 7000, "刺绣渔夫帽"],
-      ],
+      ]
     ),
   },
   {
@@ -341,12 +294,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["johnsmedley", 490, 990, "美丽诺羊毛针织帽"],
         ["acne", 990, 1900, "羊毛针织帽"],
         ["stoneisland", 990, 1900, "成衣染色针织帽"],
-      ],
-      [
-        ["burberry", 2500, 4500, "格纹羊绒针织帽"],
-        ["loropiana", 3000, 6500, "Cashmere 针织帽"],
-        ["brunellocucinelli", 3000, 6500, "羊绒针织帽"],
-      ],
+      ]
     ),
   },
   {
@@ -375,12 +323,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["johnsmedley", 150, 350, "海岛棉 / 羊毛袜"],
         ["sunspel", 150, 350, "精梳棉袜"],
         ["ralphlauren", 120, 290, "Polo 棉质袜"],
-      ],
-      [
-        ["hermes", 800, 1800, "提花 / 棉质袜"],
-        ["burberry", 700, 1500, "格纹棉袜"],
-        ["loropiana", 900, 2000, "羊绒袜"],
-      ],
+      ]
     ),
   },
   {
@@ -410,12 +353,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["ralphlauren", 590, 1290, "羊绒手套"],
         ["johnsmedley", 590, 1290, "美丽诺羊毛手套"],
         ["barbour", 590, 1190, "皮革 / 油蜡手套"],
-      ],
-      [
-        ["hermes", 3500, 7000, "小羊皮手套"],
-        ["burberry", 1900, 3800, "羊绒触屏手套"],
-        ["loropiana", 3000, 6000, "羊绒手套"],
-      ],
+      ]
     ),
   },
   {
@@ -425,9 +363,9 @@ export const ACCESSORIES: ProductDraft[] = [
     en: "SUNGLASSES",
     unit: "副",
     season: "ss",
-    blurb: "太阳镜的价差来自镜片、镜架材质与品牌设计，奢侈档溢价最高。",
+    blurb: "太阳镜的价差来自镜片、镜架材质与品牌设计，高端档溢价最高。",
     drivers: ["镜片（偏光 / 蔡司等）", "镜架材质（板材 / 金属）", "设计", "品牌"],
-    tip: "驾驶选偏光镜片，日常选 UV400 即可；板材镜架更有质感但较重，钛架更轻。奢侈档的镜片与镜架未必成比例升级，先看脸型与佩戴舒适度。",
+    tip: "驾驶选偏光镜片，日常选 UV400 即可；板材镜架更有质感但较重，钛架更轻。高端档的镜片与镜架未必成比例升级，先看脸型与佩戴舒适度。",
     offers: offers(
       [
         ["uniqlo", 99, 249, "UV400 基础太阳镜"],
@@ -443,12 +381,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["gentlemonster", 1500, 2900, "板材太阳镜"],
         ["persol", 1500, 2900, "649 / 手工板材"],
         ["mykita", 2500, 4800, "薄钢 / 板材太阳镜"],
-      ],
-      [
-        ["tomford", 2500, 4500, "板材 / 金属太阳镜"],
-        ["dior", 3000, 5500, "CD 系列太阳镜"],
-        ["cartier", 4500, 9000, "Santos / 金属太阳镜"],
-      ],
+      ]
     ),
   },
   {
@@ -476,12 +409,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["drakes", 690, 1500, "手工卷边真丝 / 羊毛领带"],
         ["eton", 590, 1290, "真丝提花领带"],
         ["canali", 790, 1600, "意式真丝领带"],
-      ],
-      [
-        ["hermes", 1900, 3800, "真丝提花领带"],
-        ["charvet", 1500, 3200, "巴黎手工真丝领带"],
-        ["brioni", 1900, 3800, "手工真丝领带"],
-      ],
+      ]
     ),
   },
   {
@@ -510,12 +438,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["drakes", 490, 990, "手工真丝领结"],
         ["eton", 390, 890, "真丝领结"],
         ["canali", 590, 1190, "意式真丝领结"],
-      ],
-      [
-        ["hermes", 1500, 2900, "真丝提花领结"],
-        ["charvet", 1200, 2500, "巴黎手工领结"],
-        ["brioni", 1500, 2900, "手工真丝领结"],
-      ],
+      ]
     ),
   },
   {
@@ -543,12 +466,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["montblanc", 1200, 2800, "大班系列袖扣"],
         ["drakes", 490, 990, "珐琅袖扣"],
         ["boss", 590, 1290, "金属袖扣"],
-      ],
-      [
-        ["cartier", 3500, 7500, "Santos 袖扣"],
-        ["hermes", 2500, 5500, "珐琅袖扣"],
-        ["brioni", 1900, 3800, "手工袖扣"],
-      ],
+      ]
     ),
   },
 ];

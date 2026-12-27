@@ -11,7 +11,7 @@ export const TOPS: ProductDraft[] = [
     season: "ss",
     blurb: "单价低但消耗快，棉种、克重与织法构成主要价差。",
     drivers: ["棉种（长绒棉 / 海岛棉）", "克重", "织法", "产地"],
-    tip: "日常选 220–280g 精梳棉，领口看二本针或三本针。奢侈档 T恤溢价主要在面料与品牌，而非耐穿度，按穿着场景理性选择。",
+    tip: "日常选 220–280g 精梳棉，领口看二本针或三本针。高端档 T恤溢价主要在面料与品牌，而非耐穿度，按穿着场景理性选择。",
     offers: offers(
       [
         ["uniqlo", 59, 149, "U 系列 / Supima 棉 T"],
@@ -27,12 +27,7 @@ export const TOPS: ProductDraft[] = [
         ["ralphlauren", 490, 990, "Polo 棉质 T"],
         ["theory", 600, 1200, "有机棉 / 丝棉 T"],
         ["johnsmedley", 700, 1400, "海岛棉 T"],
-      ],
-      [
-        ["brunellocucinelli", 3500, 7000, "羊绒 / 真丝棉 T"],
-        ["loropiana", 3000, 6500, "丝棉 / 羊绒 T"],
-        ["zegna", 2000, 4500, "Oasi Lino / 棉质 T"],
-      ],
+      ]
     ),
   },
   {
@@ -62,12 +57,7 @@ export const TOPS: ProductDraft[] = [
         ["ralphlauren", 490, 990, "Polo 长袖棉 T"],
         ["theory", 500, 1100, "弹力棉长袖 T"],
         ["sunspel", 600, 1200, "长绒棉长袖 T"],
-      ],
-      [
-        ["brunellocucinelli", 2500, 5000, "羊绒混纺长袖 T"],
-        ["loropiana", 2500, 5500, "丝棉长袖 T"],
-        ["zegna", 1800, 3800, "Oasi Lino 长袖 T"],
-      ],
+      ]
     ),
   },
   {
@@ -95,12 +85,7 @@ export const TOPS: ProductDraft[] = [
         ["brooksbrothers", 699, 1500, "Supima 免烫衬衫"],
         ["ralphlauren", 890, 1900, "牛津纺衬衫"],
         ["theory", 1200, 2500, "弹力府绸衬衫"],
-      ],
-      [
-        ["zegna", 3000, 6500, "Trofeo 棉质衬衫"],
-        ["brunellocucinelli", 4500, 9000, "手工棉 / 亚麻衬衫"],
-        ["kiton", 5000, 12000, "那不勒斯手工衬衫"],
-      ],
+      ]
     ),
   },
   {
@@ -131,12 +116,7 @@ export const TOPS: ProductDraft[] = [
         ["sandro", 1500, 2900, "法式休闲衬衫"],
         ["ami", 1500, 2900, "牛津纺衬衫"],
         ["theory", 1200, 2500, "亚麻混纺衬衫"],
-      ],
-      [
-        ["brunellocucinelli", 4500, 9000, "亚麻 / 棉质休闲衬衫"],
-        ["loropiana", 5000, 10000, "亚麻衬衫"],
-        ["kiton", 5000, 11000, "那不勒斯休闲衬衫"],
-      ],
+      ]
     ),
   },
   {
@@ -165,12 +145,7 @@ export const TOPS: ProductDraft[] = [
         ["nudie", 1200, 2200, "丹宁衬衫"],
         ["acne", 1500, 2800, "水洗丹宁衬衫"],
         ["apc", 1200, 2300, "丹宁衬衫"],
-      ],
-      [
-        ["ysl", 5000, 9500, "水洗丹宁衬衫"],
-        ["balenciaga", 4500, 8500, "oversize 牛仔衬衫"],
-        ["prada", 5000, 9000, "丹宁衬衫"],
-      ],
+      ]
     ),
   },
   {
@@ -182,7 +157,7 @@ export const TOPS: ProductDraft[] = [
     season: "ss",
     blurb: "翻领针织短袖，棉珠地、丝光棉与版型决定档次。",
     drivers: ["珠地棉 / 丝光棉", "克重", "领型与罗纹", "产地"],
-    tip: "日常选 220g 以上珠地棉，领口不易卷边；商务场合可选丝光棉或羊毛混纺。奢侈档 Polo 的溢价主要在纱线与品牌。",
+    tip: "日常选 220g 以上珠地棉，领口不易卷边；商务场合可选丝光棉或羊毛混纺。高端档 Polo 的溢价主要在纱线与品牌。",
     offers: offers(
       [
         ["uniqlo", 99, 199, "珠地棉 Polo"],
@@ -198,12 +173,7 @@ export const TOPS: ProductDraft[] = [
         ["ralphlauren", 790, 1690, "Polo 经典珠地 / 羊绒 Polo"],
         ["theory", 1200, 2500, "丝光棉 / 羊毛 Polo"],
         ["sunspel", 1100, 2300, "海岛棉 / 珠地 Polo"],
-      ],
-      [
-        ["brunellocucinelli", 4500, 9000, "羊绒 / 丝棉 Polo"],
-        ["loropiana", 4500, 9500, "丝棉 / 羊绒 Polo"],
-        ["zegna", 3000, 6500, "Oasi Lino / 棉质 Polo"],
-      ],
+      ]
     ),
   },
   {
@@ -231,12 +201,7 @@ export const TOPS: ProductDraft[] = [
         ["theory", 1200, 2800, "羊绒混纺针织衫"],
         ["ralphlauren", 1290, 2900, "Polo 羊毛 / 羊绒针织"],
         ["johnsmedley", 1800, 3500, "美丽诺 / 海岛棉针织"],
-      ],
-      [
-        ["loropiana", 8000, 25000, "Baby Cashmere 针织衫"],
-        ["brunellocucinelli", 9000, 25000, "羊绒针织衫"],
-        ["zegna", 6000, 15000, "Oasi Cashmere 针织衫"],
-      ],
+      ]
     ),
   },
   {
@@ -265,12 +230,7 @@ export const TOPS: ProductDraft[] = [
         ["theory", 1200, 2800, "羊绒混纺高领毛衣"],
         ["ralphlauren", 1290, 2900, "Polo 羊绒高领毛衣"],
         ["johnsmedley", 1800, 3500, "美丽诺高领毛衣"],
-      ],
-      [
-        ["loropiana", 8000, 22000, "Baby Cashmere 高领毛衣"],
-        ["brunellocucinelli", 9000, 22000, "羊绒高领毛衣"],
-        ["zegna", 6000, 14000, "Oasi Cashmere 高领毛衣"],
-      ],
+      ]
     ),
   },
   {
@@ -299,12 +259,7 @@ export const TOPS: ProductDraft[] = [
         ["theory", 2000, 4500, "羊绒圆领毛衣"],
         ["ralphlauren", 2290, 4900, "Polo 羊绒毛衣"],
         ["johnsmedley", 2400, 4800, "羊绒针织衫"],
-      ],
-      [
-        ["loropiana", 12000, 30000, "Baby Cashmere 圆领毛衣"],
-        ["brunellocucinelli", 12000, 30000, "羊绒毛衣"],
-        ["zegna", 8000, 18000, "Oasi Cashmere 毛衣"],
-      ],
+      ]
     ),
   },
   {
@@ -332,12 +287,7 @@ export const TOPS: ProductDraft[] = [
         ["theory", 1500, 3200, "羊绒混纺开衫"],
         ["ralphlauren", 1590, 3490, "Polo 羊毛 / 羊绒开衫"],
         ["johnsmedley", 1900, 3800, "美丽诺羊毛开衫"],
-      ],
-      [
-        ["loropiana", 9000, 26000, "Baby Cashmere 开衫"],
-        ["brunellocucinelli", 9000, 26000, "羊绒开衫"],
-        ["zegna", 6500, 16000, "Oasi Cashmere 开衫"],
-      ],
+      ]
     ),
   },
   {
@@ -365,12 +315,7 @@ export const TOPS: ProductDraft[] = [
         ["ralphlauren", 990, 1990, "Polo 连帽卫衣"],
         ["ami", 1800, 3200, "Ami de Coeur 卫衣"],
         ["stoneisland", 2200, 4500, "成衣染色卫衣"],
-      ],
-      [
-        ["brunellocucinelli", 8000, 16000, "羊绒连帽卫衣"],
-        ["zegna", 5000, 10000, "Cashmere 卫衣"],
-        ["prada", 6000, 11000, "三角标连帽卫衣"],
-      ],
+      ]
     ),
   },
   {
@@ -398,12 +343,7 @@ export const TOPS: ProductDraft[] = [
         ["ralphlauren", 890, 1890, "Polo 羊毛 / 羊绒马甲"],
         ["theory", 900, 1900, "羊绒混纺马甲"],
         ["johnsmedley", 1200, 2400, "美丽诺羊毛马甲"],
-      ],
-      [
-        ["brunellocucinelli", 6000, 12000, "羊绒针织马甲"],
-        ["loropiana", 6000, 13000, "Cashmere 马甲"],
-        ["zegna", 4000, 8500, "Oasi Cashmere 马甲"],
-      ],
+      ]
     ),
   },
 ];

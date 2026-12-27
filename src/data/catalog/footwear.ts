@@ -9,9 +9,9 @@ export const FOOTWEAR: ProductDraft[] = [
     en: "SNEAKERS",
     unit: "双",
     season: "all",
-    blurb: "从帆布鞋到奢侈品牌运动鞋，价格跨越百倍，功能与品牌溢价并存。",
+    blurb: "从帆布鞋到高端品牌运动鞋，价格跨度很大，功能与品牌溢价并存。",
     drivers: ["鞋面材质", "中底科技", "产地", "品牌联名"],
-    tip: "通勤选经典复古跑鞋或小白鞋；真运动看中底科技与楦型。奢侈品牌运动鞋的溢价主要在品牌与设计，舒适度未必优于专业运动品牌。",
+    tip: "通勤选经典复古跑鞋或小白鞋；真运动看中底科技与楦型。高端品牌运动鞋的溢价主要在品牌与设计，舒适度未必优于专业运动品牌。",
     offers: offers(
       [
         ["warrior", 99, 259, "经典帆布鞋 / 休闲鞋"],
@@ -27,12 +27,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["commonprojects", 2500, 4200, "Original Achilles 小白鞋"],
         ["salomon", 1290, 2490, "XT-6 / 越野跑鞋"],
         ["axelarigato", 1500, 2600, "Marathon 复古跑鞋"],
-      ],
-      [
-        ["balenciaga", 6000, 9500, "Triple S / Track"],
-        ["prada", 7000, 11000, "America's Cup / Monolith"],
-        ["dior", 7500, 11500, "B27 / B30 运动鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -62,12 +57,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["commonprojects", 2500, 4200, "Original Achilles 小白鞋"],
         ["axelarigato", 1500, 2600, "Marathon 板鞋"],
         ["acne", 1900, 3400, "BBall 板鞋"],
-      ],
-      [
-        ["balenciaga", 6000, 9500, "Triple S / Track"],
-        ["prada", 7000, 11000, "America's Cup 板鞋"],
-        ["dior", 7500, 11500, "B27 板鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -96,12 +86,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["converseaddict", 1200, 2400, "Chuck Taylor Addict 高帮"],
         ["veja", 790, 1490, "V-10 / Campo 帆布鞋"],
         ["novesta", 690, 1290, "Star Master 帆布鞋"],
-      ],
-      [
-        ["gucci", 5000, 8500, "帆布运动鞋"],
-        ["balenciaga", 5500, 9500, "帆布板鞋"],
-        ["dior", 6000, 10000, "B23 帆布高帮"],
-      ],
+      ]
     ),
   },
   {
@@ -129,12 +114,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["loake", 2200, 3800, "1880 系列固特异皮鞋"],
         ["crockettjones", 4500, 8000, "Benchgrade 手工皮鞋"],
         ["alden", 5000, 9000, "美式工装德比 / 乐福"],
-      ],
-      [
-        ["johnlobb", 12000, 25000, "Prestige 手工皮鞋"],
-        ["berluti", 15000, 35000, "Alessandro 擦色皮鞋"],
-        ["edwardgreen", 9000, 18000, "Chelsea / 牛津鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -162,12 +142,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["loake", 2200, 3800, "Brighton / 便士乐福"],
         ["crockettjones", 4500, 8000, "Harvard / 乐福鞋"],
         ["alden", 5000, 9000, "Leisure Handsewn 乐福"],
-      ],
-      [
-        ["johnlobb", 12000, 25000, "Lopez 乐福鞋"],
-        ["berluti", 15000, 32000, "Alessandro 乐福鞋"],
-        ["ferragamo", 5000, 9500, "Gancini 乐福鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -195,12 +170,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["redwing", 2200, 3800, "Iron Ranger 工装靴"],
         ["trickers", 4500, 8000, "Bourton 乡村靴"],
         ["crockettjones", 5000, 9000, "Coniston 工装靴"],
-      ],
-      [
-        ["edwardgreen", 10000, 20000, "Galway 工装靴"],
-        ["berluti", 18000, 40000, "Alessandro 短靴"],
-        ["johnlobb", 15000, 28000, "William 工装靴"],
-      ],
+      ]
     ),
   },
   {
@@ -230,12 +200,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["loake", 2200, 3800, "Chelsea 切尔西靴"],
         ["crockettjones", 5000, 9000, "Chelsea 切尔西靴"],
         ["commonprojects", 2500, 4200, "Chelsea 切尔西靴"],
-      ],
-      [
-        ["johnlobb", 15000, 28000, "William 切尔西靴"],
-        ["berluti", 18000, 40000, "Alessandro 切尔西靴"],
-        ["bottegaveneta", 9000, 18000, "Intrecciato 切尔西靴"],
-      ],
+      ]
     ),
   },
   {
@@ -263,12 +228,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["trickers", 4500, 8000, "Bourton 工装靴"],
         ["crockettjones", 5000, 9000, "Coniston 靴"],
         ["redwing", 2200, 3800, "Iron Ranger 工装靴"],
-      ],
-      [
-        ["balenciaga", 7000, 12000, "Steroid 马丁靴"],
-        ["prada", 9000, 16000, "皮革马丁靴"],
-        ["ysl", 8000, 15000, "皮革马丁靴"],
-      ],
+      ]
     ),
   },
   {
@@ -296,12 +256,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["salomon", 1290, 2490, "Quest / X Ultra 徒步鞋"],
         ["mammut", 1500, 2900, "Ducan / 防水徒步鞋"],
         ["arcteryx", 2200, 4200, "Aerios 徒步鞋"],
-      ],
-      [
-        ["moncler", 6000, 11000, "Trailgrip 机能徒步鞋"],
-        ["canadagoose", 5000, 9000, "Journey 户外靴"],
-        ["pradalinearossa", 8000, 14000, "Linea Rossa 机能鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -331,12 +286,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["mephisto", 1500, 2900, "皮毛一体雪地靴"],
         ["mammut", 1500, 2900, "保暖雪地靴"],
         ["bogner", 2900, 5900, "雪地靴"],
-      ],
-      [
-        ["moncler", 6000, 11000, "皮毛一体雪地靴"],
-        ["canadagoose", 5000, 9500, "Journey 雪地靴"],
-        ["monclergrenoble", 6500, 12000, "Grenoble 雪地靴"],
-      ],
+      ]
     ),
   },
   {
@@ -348,7 +298,7 @@ export const FOOTWEAR: ProductDraft[] = [
     season: "ss",
     blurb: "夏季凉鞋与凉拖，鞋床支撑、皮料与品牌设计决定价格。",
     drivers: ["鞋床材质（软木 / EVA）", "皮料", "鞋底抓地", "品牌设计"],
-    tip: "日常通勤选软木鞋床或皮质凉拖；户外选速干织带与防滑大底。奢侈档凉鞋溢价在设计，建议试穿确认鞋床贴合度。",
+    tip: "日常通勤选软木鞋床或皮质凉拖；户外选速干织带与防滑大底。高端档凉鞋溢价在设计，建议试穿确认鞋床贴合度。",
     offers: offers(
       [
         ["hotwind", 99, 259, "基础凉拖 / 沙滩鞋"],
@@ -364,12 +314,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["suicoke", 1200, 2400, "机能凉鞋"],
         ["mephisto", 1500, 2900, "皮质凉鞋"],
         ["agsandals", 1400, 2800, "手工皮凉鞋"],
-      ],
-      [
-        ["hermes", 5000, 9500, "Izmir / 皮质凉拖"],
-        ["gucci", 4500, 8500, "马衔扣凉拖"],
-        ["prada", 5000, 9000, "尼龙 / 皮质凉鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -398,12 +343,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["suicoke", 1200, 2400, "Bower 机能洞洞鞋"],
         ["hoka", 590, 1190, "Ora Recovery 恢复鞋"],
         ["mephisto", 990, 1990, "皮质洞洞鞋"],
-      ],
-      [
-        ["balenciaga", 4500, 8500, "Pool 洞洞鞋"],
-        ["gucci", 3500, 6500, "橡胶洞洞鞋"],
-        ["prada", 4000, 7500, "橡胶洞洞鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -434,12 +374,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["mephisto", 990, 1990, "皮毛一体拖鞋"],
         ["agsandals", 1200, 2400, "手工皮拖鞋"],
         ["hoka", 590, 1190, "Ora Recovery 恢复拖鞋"],
-      ],
-      [
-        ["hermes", 4500, 8500, "Izmir 皮质凉拖"],
-        ["gucci", 3500, 6500, "马衔扣拖鞋"],
-        ["prada", 4000, 7500, "橡胶拖鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -467,12 +402,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["hunter", 990, 1990, "Original 短筒雨靴"],
         ["barbour", 990, 1990, "Wellies 防水雨靴"],
         ["mephisto", 990, 1990, "防水雨靴"],
-      ],
-      [
-        ["burberry", 4500, 8500, "格纹雨靴"],
-        ["prada", 5000, 9500, "橡胶雨靴"],
-        ["bottegaveneta", 5000, 9000, "橡胶雨靴"],
-      ],
+      ]
     ),
   },
 ];

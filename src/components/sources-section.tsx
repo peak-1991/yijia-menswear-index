@@ -106,13 +106,13 @@ function FAQ_ITEMS() {
       value: "faq-overlap",
       question: "为什么相邻档次的价格带会重叠？",
       answer:
-        "档次按品牌定位与主力产品线划分，而不是按单件价格划线。奢侈品牌的入门线（如 T恤、配饰）可能与高端品牌的主力款价格重叠；入门品牌的旗舰款也可能接近中端。比较时看「中位价」更能代表典型水平，价格带则告诉你上下限。",
+        "档次按品牌定位与主力产品线划分，而不是按单件价格划线。同一品牌的不同产品线可能跨档，高端品牌的入门线（如 T恤、配饰）也可能与中端品牌的主力款价格重叠；入门品牌的旗舰款也可能接近中端。比较时看「中位价」更能代表典型水平，价格带则告诉你上下限。",
     },
     {
       value: "faq-dongguan",
       question: "东莞为什么在入门与中端更便宜？",
       answer:
-        "东莞及珠三角大众品牌门店密集、竞争充分，商场与奥莱促销频繁；本地服装产业带（如虎门）也提供了丰富的平价供给。因此东莞入门系数 0.91×、中端 0.92×，均为样本城市最低。高端与奢侈品牌在东莞门店较少，实际成交更多流向深圳、广州与香港，本地系数接近全国基准。",
+        "东莞及珠三角大众品牌门店密集、竞争充分，商场与奥莱促销频繁；本地服装产业带（如虎门）也提供了丰富的平价供给。因此东莞入门系数 0.91×、中端 0.92×，均为样本城市最低。高端品牌在东莞门店较少，实际成交更多流向深圳、广州与香港，本地系数接近全国基准。",
     },
     {
       value: "faq-factor",
@@ -129,7 +129,7 @@ function FAQ_ITEMS() {
     {
       value: "faq-crawl",
       question: "季度抓取的数据怎么用？",
-      answer: `每季度首月，Cloudflare Workers 定时任务抓取苏宁易购公开搜索页的在售商品与到手价，原始样本写入 D1，并生成季度快照（最近一期 ${LATEST_SNAPSHOT.label}，${SNAPSHOT_DATE} 抓取，共 ${LATEST_SNAPSHOT.samples} 条在售样本、${LATEST_SNAPSHOT.matchedSamples} 条命中参考品牌）。它反映的是大众渠道的真实在售价，可与上方品牌参考区间互相印证；样本量有限、不含奢侈品牌，不代表全网价格。`,
+      answer: `每季度首月，Cloudflare Workers 定时任务抓取苏宁易购公开搜索页的在售商品与到手价，原始样本写入 D1，并生成季度快照（最近一期 ${LATEST_SNAPSHOT.label}，${SNAPSHOT_DATE} 抓取，共 ${LATEST_SNAPSHOT.samples} 条在售样本、${LATEST_SNAPSHOT.matchedSamples} 条命中参考品牌）。它反映的是大众渠道的真实在售价，可与上方品牌参考区间互相印证；样本量有限、以大众渠道为主，不代表全网价格。`,
     },
     {
       value: "faq-sources",
@@ -141,7 +141,7 @@ function FAQ_ITEMS() {
       value: "faq-hk",
       question: "香港价格为什么随档次变化这么大？",
       answer:
-        "香港免除部分税项并使用港币，按人民币折算后，高端与奢侈档价格明显低于内地；大众档本身单价低、折扣差异小，所以与内地接近。实际价差会随汇率与品牌调价波动，本页按 2026 年 12 月的参考汇率水平折算。",
+        "香港免除部分税项并使用港币，按人民币折算后，高端档价格明显低于内地；大众档本身单价低、折扣差异小，所以与内地接近。实际价差会随汇率与品牌调价波动，本页按 2026 年 12 月的参考汇率水平折算。",
     },
     {
       value: "faq-realtime",
@@ -293,7 +293,7 @@ export function SourcesSection({ scenario }: { scenario: PriceScenario }) {
             <div className="mt-4 overflow-x-auto">
               <table className="w-full text-left text-[12px] sm:min-w-[380px]">
                 <caption className="sr-only">
-                  各活动在四个档次的典型到手折扣系数
+                  各活动在三个档次的典型到手折扣系数
                 </caption>
                 <thead>
                   <tr className="text-[11px] text-muted-foreground">

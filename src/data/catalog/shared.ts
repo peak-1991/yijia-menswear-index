@@ -13,10 +13,8 @@ export const offers = (
   entry: OfferTuple[],
   mid: OfferTuple[],
   premium: OfferTuple[],
-  luxury: OfferTuple[],
 ): Record<TierId, BrandOffer[]> => ({
   entry: toOffers(entry),
   mid: toOffers(mid),
   premium: toOffers(premium),
-  luxury: toOffers(luxury),
 });

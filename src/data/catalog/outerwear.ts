@@ -11,7 +11,7 @@ export const OUTERWEAR: ProductDraft[] = [
     season: "aw",
     blurb: "冬季刚需，价格主要由充绒量、绒种、蓬松度与面料科技决定。",
     drivers: ["充绒量", "鹅绒 / 鸭绒", "蓬松度", "面料防钻绒"],
-    tip: "先看绒子含量（≥90% 为佳）、充绒量与蓬松度。南方通勤 100–180g 足够，北方或户外再选 200g 以上；奢侈档的溢价更多来自品牌与设计。",
+    tip: "先看绒子含量（≥90% 为佳）、充绒量与蓬松度。南方通勤 100–180g 足够，北方或户外再选 200g 以上；高端档的溢价更多来自品牌与设计。",
     offers: offers(
       [
         ["uniqlo", 399, 899, "高级轻型羽绒服"],
@@ -29,12 +29,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["descente", 2399, 5999, "滑雪 / 鹅绒羽绒服"],
         ["arcteryx", 4500, 9000, "Thorium / Cerium 羽绒服"],
         ["gofan", 2500, 6000, "黑金系列鹅绒服"],
-      ],
-      [
-        ["moncler", 9000, 25000, "Maya / 经典羽绒服"],
-        ["canadagoose", 7000, 15000, "Expedition / 派克羽绒服"],
-        ["burberry", 12000, 22000, "格纹连帽羽绒服"],
-      ],
+      ]
     ),
   },
   {
@@ -64,12 +59,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["patagonia", 1500, 3200, "Isthmus / 保暖棉服"],
         ["barbour", 1800, 3800, "Liddesdale 绗缝棉服"],
         ["stoneisland", 3500, 7000, "成衣染色保暖棉服"],
-      ],
-      [
-        ["moncler", 8000, 18000, "Cardigan / 绗缝棉服"],
-        ["prada", 12000, 25000, "尼龙连帽棉服"],
-        ["burberry", 10000, 20000, "格纹绗缝棉服"],
-      ],
+      ]
     ),
   },
   {
@@ -79,7 +69,7 @@ export const OUTERWEAR: ProductDraft[] = [
     en: "WOOL OVERCOAT",
     unit: "件",
     season: "aw",
-    blurb: "面料成分与剪裁决定上身质感，奢侈档常见纯羊绒或高支羊毛。",
+    blurb: "面料成分与剪裁决定上身质感，高端档常见纯羊绒或高支羊毛。",
     drivers: ["羊毛 / 羊绒含量", "面料克重", "里布工艺", "剪裁"],
     tip: "优先看成分标：羊毛 ≥70% 才有挺括垂感。双面呢更轻更贵，羊绒混纺溢价明显；预算有限时，中端品牌的羊毛混纺已足够体面。",
     offers: offers(
@@ -97,12 +87,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["theory", 4000, 8000, "双面羊毛大衣"],
         ["sandro", 4500, 8500, "羊毛混纺廓形大衣"],
         ["ralphlauren", 5000, 10000, "Polo 羊毛大衣"],
-      ],
-      [
-        ["loropiana", 30000, 70000, "Cashmere 羊绒大衣"],
-        ["brunellocucinelli", 35000, 80000, "羊绒 / 驼绒大衣"],
-        ["zegna", 20000, 45000, "Oasi Cashmere 大衣"],
-      ],
+      ]
     ),
   },
   {
@@ -130,12 +115,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["theory", 3500, 6500, "羊毛混纺 / 棉质风衣"],
         ["sandro", 3500, 6500, "法式双排扣风衣"],
         ["ralphlauren", 3900, 7900, "棉质嘎巴甸风衣"],
-      ],
-      [
-        ["burberry", 15000, 28000, "Kensington / 嘎巴甸风衣"],
-        ["zegna", 18000, 35000, "羊毛 / 羊绒风衣"],
-        ["brunellocucinelli", 25000, 50000, "羊绒混纺风衣"],
-      ],
+      ]
     ),
   },
   {
@@ -163,12 +143,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["mammut", 3500, 6500, "极地羽绒派克"],
         ["arcteryx", 5000, 9500, "Therme / 长款羽绒派克"],
         ["descente", 2999, 5999, "滑雪派克大衣"],
-      ],
-      [
-        ["canadagoose", 9000, 16000, "Trillium / Expedition 派克"],
-        ["moncler", 10000, 22000, "毛领羽绒派克"],
-        ["burberry", 12000, 24000, "格纹防雨派克"],
-      ],
+      ]
     ),
   },
   {
@@ -197,12 +172,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["descente", 2399, 4999, "滑雪硬壳夹克"],
         ["mammut", 2499, 4999, "Nordwand 专业硬壳"],
         ["patagonia", 2999, 5999, "Torrentshell 硬壳"],
-      ],
-      [
-        ["veilance", 9000, 16000, "Monitor / Field 硬壳"],
-        ["monclergrenoble", 15000, 30000, "Grenoble 滑雪硬壳"],
-        ["pradalinearossa", 12000, 22000, "Linea Rossa 机能外套"],
-      ],
+      ]
     ),
   },
   {
@@ -230,12 +200,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["allsaints", 2999, 5999, "绵羊皮机车夹克"],
         ["theory", 5000, 9000, "小羊皮极简皮夹克"],
         ["sandro", 4500, 8500, "小羊皮飞行员夹克"],
-      ],
-      [
-        ["ysl", 30000, 55000, "经典小羊皮机车夹克"],
-        ["prada", 25000, 45000, "Nappa 皮革夹克"],
-        ["tomford", 40000, 80000, "小牛皮 / 麂皮夹克"],
-      ],
+      ]
     ),
   },
   {
@@ -247,7 +212,7 @@ export const OUTERWEAR: ProductDraft[] = [
     season: "mid",
     blurb: "丹宁夹克的价差来自丹宁产地、克重、水洗工艺与品牌。",
     drivers: ["丹宁克重", "赤耳 / 原色", "水洗与做旧", "产地"],
-    tip: "第一件选原色或浅蓝经典版型，肩线略落肩更实穿；赤耳丹宁更挺括，奢侈档的牛仔外套更多是品牌与做旧工艺溢价。",
+    tip: "第一件选原色或浅蓝经典版型，肩线略落肩更实穿；赤耳丹宁更挺括，高端档的牛仔外套更多是品牌与做旧工艺溢价。",
     offers: offers(
       [
         ["uniqlo", 199, 399, "原色 / 水洗牛仔夹克"],
@@ -264,12 +229,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["acne", 2200, 4500, "Denim 牛仔夹克"],
         ["nudie", 1500, 2900, "Billy 牛仔夹克"],
         ["apc", 1500, 2800, "Jean 牛仔夹克"],
-      ],
-      [
-        ["ysl", 9000, 18000, "水洗牛仔夹克"],
-        ["balenciaga", 7000, 13000, "oversize 牛仔夹克"],
-        ["prada", 9000, 16000, "水洗丹宁夹克"],
-      ],
+      ]
     ),
   },
   {
@@ -299,12 +259,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["ami", 1900, 3600, "Ami de Coeur 棒球夹克"],
         ["theory", 2000, 3800, "羊毛飞行员夹克"],
         ["sandro", 2500, 4800, "皮革棒球夹克"],
-      ],
-      [
-        ["ysl", 12000, 24000, "Teddy 棒球夹克"],
-        ["prada", 12000, 22000, "尼龙飞行员夹克"],
-        ["tomford", 20000, 40000, "皮革棒球夹克"],
-      ],
+      ]
     ),
   },
   {
@@ -334,12 +289,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["barbour", 2200, 4500, "Beaufort 油蜡工装夹克"],
         ["stoneisland", 3500, 7000, "成衣染色工装夹克"],
         ["ralphlauren", 1290, 2590, "Polo 帆布工装夹克"],
-      ],
-      [
-        ["prada", 10000, 19000, "尼龙工装夹克"],
-        ["bottegaveneta", 14000, 28000, "皮革工装夹克"],
-        ["brunellocucinelli", 20000, 40000, "棉麻工装夹克"],
-      ],
+      ]
     ),
   },
   {
@@ -367,12 +317,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["suitsupply", 3500, 7000, "Havana 系列单西"],
         ["theory", 4500, 8000, "弹力羊毛单西"],
         ["brooksbrothers", 3500, 7000, "经典美式单西"],
-      ],
-      [
-        ["zegna", 18000, 40000, "米兰 / 那不勒斯单西"],
-        ["brioni", 35000, 70000, "罗马派手工单西"],
-        ["tomford", 35000, 70000, "O'Connor 单西"],
-      ],
+      ]
     ),
   },
   {
@@ -402,12 +347,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["allsaints", 2500, 4800, "羊羔毛飞行夹克"],
         ["ralphlauren", 2500, 5500, "Polo 羊羔毛外套"],
         ["sandro", 2500, 4800, "仿羊羔毛外套"],
-      ],
-      [
-        ["burberry", 12000, 24000, "羊羔毛内里外套"],
-        ["moncler", 10000, 22000, "羊羔绒外套"],
-        ["brunellocucinelli", 25000, 50000, "羊绒 / 羊羔毛外套"],
-      ],
+      ]
     ),
   },
   {
@@ -419,7 +359,7 @@ export const OUTERWEAR: ProductDraft[] = [
     season: "aw",
     blurb: "羽绒马甲是叠穿利器，充绒量与面料决定保暖，价格从百元到万元不等。",
     drivers: ["充绒量与蓬松度", "鹅绒 / 鸭绒", "外层面料", "是否可收纳"],
-    tip: "马甲看充绒量 60–120g 即可；通勤选轻薄可收纳款，户外选防泼水面料。奢侈档马甲溢价在品牌与设计，保暖差距有限。",
+    tip: "马甲看充绒量 60–120g 即可；通勤选轻薄可收纳款，户外选防泼水面料。高端档马甲溢价在品牌与设计，保暖差距有限。",
     offers: offers(
       [
         ["uniqlo", 199, 399, "高级轻型羽绒马甲"],
@@ -438,12 +378,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["stoneisland", 2500, 5000, "成衣染色羽绒马甲"],
         ["barbour", 1500, 3200, "绗缝羽绒马甲"],
         ["descente", 1299, 2799, "鹅绒羽绒马甲"],
-      ],
-      [
-        ["moncler", 6000, 13000, "Gui 羽绒马甲"],
-        ["prada", 8000, 15000, "尼龙羽绒马甲"],
-        ["monclergrenoble", 9000, 18000, "Grenoble 羽绒马甲"],
-      ],
+      ]
     ),
   },
   {
@@ -474,12 +409,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["lululemon", 790, 1580, "防晒连帽外套"],
         ["kolonsport", 890, 1690, "防晒皮肤衣"],
         ["descente", 990, 1990, "凉感防晒外套"],
-      ],
-      [
-        ["veilance", 3500, 7000, "机能防晒外套"],
-        ["pradalinearossa", 5000, 9500, "Linea Rossa 防晒风衣"],
-        ["monclergrenoble", 4500, 9000, "Grenoble 轻薄防晒外套"],
-      ],
+      ]
     ),
   },
 ];

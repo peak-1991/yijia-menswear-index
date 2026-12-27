@@ -461,7 +461,7 @@ export function ComparisonTable({
       <div className="overflow-x-auto rounded-2xl border border-ink/10">
         <table className="w-full min-w-[560px] text-left text-[12px]">
           <caption className="sr-only">
-            {item.name}在{city.name}（{quarter.name} {campaign.name}）的四档价格参考表
+            {item.name}在{city.name}（{quarter.name} {campaign.name}）的三档价格参考表
           </caption>
           <thead className="bg-ink/[0.035] text-[11px] text-muted-foreground">
             <tr>
@@ -523,8 +523,7 @@ export function ComparisonTable({
         到手参考价 = 全国基准价 × 城市系数（{city.name}：入门{" "}
         {formatFactor(city.factors.entry)} · 中端{" "}
         {formatFactor(city.factors.mid)} · 高端{" "}
-        {formatFactor(city.factors.premium)} · 奢侈{" "}
-        {formatFactor(city.factors.luxury)}）× 季节系数（{quarter.name}：{" "}
+        {formatFactor(city.factors.premium)}）× 季节系数（{quarter.name}：{" "}
         {formatFactor(seasonFactor)}）× 活动系数（{campaign.name}：{campaignText}）。相邻档次价格带存在重叠，中位价用于衡量典型水平。
       </p>
     </div>

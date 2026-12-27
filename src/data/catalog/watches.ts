@@ -30,13 +30,7 @@ export const WATCHES: ProductDraft[] = [
         ["nomos", 16000, 30000, "Tangente / Club"],
         ["tudor", 25000, 42000, "1926 / Royal"],
         ["oris", 12000, 22000, "Artelier 正装表"],
-      ],
-      [
-        ["rolex", 55000, 95000, "Datejust / Oyster Perpetual"],
-        ["omega", 35000, 65000, "De Ville / Aqua Terra"],
-        ["iwc", 45000, 90000, "柏涛菲诺 / Pilot"],
-        ["jaegerlecoultre", 55000, 110000, "Master Ultra Thin / Reverso"],
-      ],
+      ]
     ),
   },
   {
@@ -66,13 +60,7 @@ export const WATCHES: ProductDraft[] = [
         ["nomos", 16000, 30000, "Tangente / Orion"],
         ["oris", 12000, 22000, "Artelier 正装表"],
         ["tudor", 22000, 38000, "1926 正装表"],
-      ],
-      [
-        ["jaegerlecoultre", 55000, 110000, "Master Ultra Thin"],
-        ["patek", 180000, 350000, "Calatrava 正装表"],
-        ["cartier", 35000, 70000, "Tank / Santos-Dumont"],
-        ["iwc", 45000, 90000, "柏涛菲诺正装表"],
-      ],
+      ]
     ),
   },
   {
@@ -101,12 +89,7 @@ export const WATCHES: ProductDraft[] = [
         ["tudor", 30000, 48000, "Black Bay 潜水表"],
         ["oris", 12000, 22000, "Aquis 潜水表"],
         ["tagheuer", 15000, 29000, "Aquaracer 潜水表"],
-      ],
-      [
-        ["rolex", 75000, 130000, "Submariner 潜航者"],
-        ["omega", 40000, 70000, "Seamaster 海马"],
-        ["iwc", 50000, 95000, "Aquatimer 潜水表"],
-      ],
+      ]
     ),
   },
   {
@@ -136,13 +119,7 @@ export const WATCHES: ProductDraft[] = [
         ["tudor", 35000, 52000, "Black Bay Chrono"],
         ["oris", 14000, 26000, "Divers / 计时码表"],
         ["tagheuer", 18000, 36000, "Carrera 计时码表"],
-      ],
-      [
-        ["rolex", 120000, 220000, "Cosmograph Daytona"],
-        ["omega", 45000, 85000, "Speedmaster 超霸"],
-        ["breitling", 40000, 85000, "Navitimer / Chronomat"],
-        ["patek", 450000, 900000, "Nautilus / 复杂计时"],
-      ],
+      ]
     ),
   },
   {
@@ -171,12 +148,7 @@ export const WATCHES: ProductDraft[] = [
         ["oris", 14000, 26000, "Big Crown 飞行员表"],
         ["longines", 11000, 19000, "Avigation 飞行员表"],
         ["tagheuer", 15000, 29000, "Autavia 飞行员表"],
-      ],
-      [
-        ["iwc", 45000, 90000, "Pilot's Watch 飞行员表"],
-        ["breitling", 40000, 85000, "Avenger / Navitimer 飞行员表"],
-        ["zenith", 55000, 110000, "Pilot 飞行员表"],
-      ],
+      ]
     ),
   },
   {
@@ -204,12 +176,7 @@ export const WATCHES: ProductDraft[] = [
         ["apple", 1999, 6499, "Apple Watch Series / Ultra"],
         ["garmin", 2980, 6980, "Forerunner / Venu 系列"],
         ["suunto", 1990, 4990, "Race / Vertical 户外手表"],
-      ],
-      [
-        ["breitling", 35000, 65000, "Exospace B55 智能连接腕表"],
-        ["hublot", 25000, 60000, "Big Bang e 智能腕表"],
-        ["louisvuitton", 12000, 25000, "Tambour Horizon 智能腕表"],
-      ],
+      ]
     ),
   },
   {
@@ -237,12 +204,7 @@ export const WATCHES: ProductDraft[] = [
         ["gshock", 990, 3990, "G-SHOCK 5600 / GA 系列"],
         ["garmin", 1980, 4980, "Instinct 户外数显表"],
         ["suunto", 1990, 4990, "Core / 户外数显表"],
-      ],
-      [
-        ["breitling", 35000, 65000, "Aerospace Evo 数显飞行员表"],
-        ["hublot", 25000, 60000, "Big Bang e"],
-        ["louisvuitton", 12000, 25000, "Tambour Horizon 智能腕表"],
-      ],
+      ]
     ),
   },
   {
@@ -270,12 +232,7 @@ export const WATCHES: ProductDraft[] = [
         ["garmin", 2980, 7980, "Forerunner / Fenix 系列"],
         ["suunto", 2490, 5990, "Race / Vertical 户外表"],
         ["apple", 3999, 6499, "Apple Watch Ultra"],
-      ],
-      [
-        ["breitling", 35000, 65000, "Endurance Pro 运动腕表"],
-        ["hublot", 30000, 65000, "Big Bang 运动腕表"],
-        ["zenith", 55000, 110000, "Defy Extreme 运动腕表"],
-      ],
+      ]
     ),
   },
 ];

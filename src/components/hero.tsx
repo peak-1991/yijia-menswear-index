@@ -104,7 +104,7 @@ export function Hero({
           </h1>
 
           <p className="mt-7 max-w-[34rem] text-pretty text-[15.5px] leading-8 text-muted-foreground sm:text-[16.5px]">
-            从优衣库到 Brunello Cucinelli，把男装拆成 {CATEGORIES.length} 大类、
+            从优衣库到 Ralph Lauren，把男装拆成 {CATEGORIES.length} 大类、
             {PRODUCTS.length} 个细分品类、{TIER_LIST.length} 个价格档次，再叠加东莞等{" "}
             {CITIES.length} 座城市的终端价差，以及季度与 618 / 双11 / 双12
             的折扣节奏。买之前，先知道它大概值多少。
@@ -285,7 +285,7 @@ export function Hero({
             <div className="relative mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-[10px] text-cream-muted">
               <span className="inline-flex items-center gap-1.5">
                 <span
-                  className="h-1.5 w-5 rounded-[2px] bg-[linear-gradient(90deg,#8C5A36,#EBC79B)]"
+                  className="h-1.5 w-5 rounded-[2px] bg-[linear-gradient(90deg,#8C5A36,#D39A66)]"
                   aria-hidden="true"
                 />
                 价格带（低 → 高）
@@ -303,7 +303,7 @@ export function Hero({
             <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3.5">
               <div>
                 <p className="text-[11px] text-cream-muted">
-                  入门 → 奢侈 · 中位价差
+                  入门 → 高端 · 中位价差
                 </p>
                 <p className="mt-0.5 text-[22px] font-bold leading-none tracking-tight text-cream">
                   {formatMultiple(pricing.spread)}

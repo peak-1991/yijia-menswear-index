@@ -9,9 +9,9 @@ export const BOTTOMS: ProductDraft[] = [
     en: "JEANS",
     unit: "条",
     season: "all",
-    blurb: "丹宁产地、赤耳面料与水洗工艺拉开价差，奢侈档更多是品牌溢价。",
+    blurb: "丹宁产地、赤耳面料与水洗工艺拉开价差，高端档更多是品牌溢价。",
     drivers: ["丹宁产地", "赤耳 / 非赤耳", "水洗工艺", "版型"],
-    tip: "入门选修身或直筒弹力款；中端看赤耳丹宁与日本 / 意大利面料；奢侈档溢价在品牌与特殊水洗，耐穿度未必成比例提升。",
+    tip: "入门选修身或直筒弹力款；中端看赤耳丹宁与日本 / 意大利面料；高端档溢价在品牌与特殊水洗，耐穿度未必成比例提升。",
     offers: offers(
       [
         ["uniqlo", 199, 399, "赤耳 / 弹力修身牛仔裤"],
@@ -27,12 +27,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["acne", 2000, 4000, "1997 / 直筒牛仔裤"],
         ["apc", 1500, 2800, "Petit New Standard"],
         ["nudie", 1200, 2200, "Lean Dean 有机丹宁"],
-      ],
-      [
-        ["brunellocucinelli", 6000, 12000, "羊绒混纺丹宁"],
-        ["tomford", 5000, 10000, "修身水洗牛仔裤"],
-        ["zegna", 4000, 9000, "Oasi Cashmere 丹宁"],
-      ],
+      ]
     ),
   },
   {
@@ -60,12 +55,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["theory", 1500, 2800, "Zaine 弹力休闲裤"],
         ["ralphlauren", 1290, 2500, "Polo 斜纹卡其裤"],
         ["incotex", 2500, 5000, "意大利修身休闲裤"],
-      ],
-      [
-        ["brunellocucinelli", 7000, 14000, "灯芯绒 / 羊毛休闲裤"],
-        ["loropiana", 8000, 15000, "Cashmere 休闲裤"],
-        ["zegna", 5000, 10000, "Oasi Cashmere 长裤"],
-      ],
+      ]
     ),
   },
   {
@@ -93,12 +83,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["suitsupply", 1200, 2500, "Brescia 羊毛西裤"],
         ["theory", 1500, 2800, "弹力羊毛西裤"],
         ["brooksbrothers", 1200, 2500, "经典羊毛西裤"],
-      ],
-      [
-        ["zegna", 4500, 9000, "Trofeo 羊毛西裤"],
-        ["brioni", 7000, 14000, "手工羊毛西裤"],
-        ["kiton", 8000, 16000, "那不勒斯手工西裤"],
-      ],
+      ]
     ),
   },
   {
@@ -127,12 +112,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["stoneisland", 2200, 4500, "成衣染色工装裤"],
         ["ralphlauren", 1290, 2590, "Polo 棉质工装裤"],
         ["incotex", 2200, 4500, "意大利产工装裤"],
-      ],
-      [
-        ["brunellocucinelli", 7000, 14000, "羊毛 / 棉质工装裤"],
-        ["tomford", 6000, 12000, "修身工装裤"],
-        ["prada", 6500, 12000, "尼龙工装裤"],
-      ],
+      ]
     ),
   },
   {
@@ -160,12 +140,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["lululemon", 750, 1500, "ABC / 训练束脚裤"],
         ["ralphlauren", 890, 1890, "Polo 抓绒束脚裤"],
         ["stoneisland", 1800, 3500, "成衣染色束脚裤"],
-      ],
-      [
-        ["moncler", 4500, 9000, "尼龙束脚运动裤"],
-        ["prada", 5500, 10000, "尼龙运动裤"],
-        ["veilance", 3500, 7000, "机能长裤"],
-      ],
+      ]
     ),
   },
   {
@@ -195,12 +170,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["lululemon", 750, 1500, "ABC / 训练长裤"],
         ["onrunning", 790, 1490, "运动长裤"],
         ["descente", 990, 1990, "针织运动长裤"],
-      ],
-      [
-        ["moncler", 4500, 9000, "尼龙运动长裤"],
-        ["prada", 5500, 10000, "尼龙运动裤"],
-        ["veilance", 3500, 7000, "机能长裤"],
-      ],
+      ]
     ),
   },
   {
@@ -228,12 +198,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["ralphlauren", 690, 1490, "Polo 棉质短裤"],
         ["incotex", 1200, 2500, "意大利产短裤"],
         ["theory", 900, 1800, "尼龙通勤短裤"],
-      ],
-      [
-        ["brunellocucinelli", 4000, 8000, "亚麻 / 羊毛短裤"],
-        ["loropiana", 4000, 8500, "亚麻短裤"],
-        ["zegna", 3000, 6500, "Oasi Lino 短裤"],
-      ],
+      ]
     ),
   },
   {
@@ -263,12 +228,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["ralphlauren", 690, 1490, "Polo 印花沙滩裤"],
         ["sandro", 990, 1900, "印花沙滩裤"],
         ["theory", 900, 1800, "速干沙滩短裤"],
-      ],
-      [
-        ["loropiana", 4000, 8500, "亚麻沙滩裤"],
-        ["brunellocucinelli", 4000, 8000, "亚麻沙滩短裤"],
-        ["zegna", 3000, 6500, "Oasi Lino 沙滩短裤"],
-      ],
+      ]
     ),
   },
   {
@@ -297,12 +257,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["incotex", 2200, 4500, "意大利灯芯绒休闲裤"],
         ["theory", 1200, 2500, "灯芯绒直筒裤"],
         ["ralphlauren", 1290, 2590, "Polo 灯芯绒裤"],
-      ],
-      [
-        ["brunellocucinelli", 7000, 14000, "灯芯绒休闲裤"],
-        ["loropiana", 8000, 15000, "灯芯绒长裤"],
-        ["zegna", 5000, 10000, "Oasi Cashmere 灯芯绒裤"],
-      ],
+      ]
     ),
   },
   {
@@ -332,12 +287,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["theory", 1200, 2500, "加绒羊毛长裤"],
         ["ralphlauren", 1290, 2590, "Polo 抓绒长裤"],
         ["incotex", 2200, 4500, "意大利加绒休闲裤"],
-      ],
-      [
-        ["brunellocucinelli", 7000, 14000, "羊绒混纺保暖长裤"],
-        ["loropiana", 8000, 15000, "Cashmere 保暖裤"],
-        ["zegna", 5000, 10000, "Oasi Cashmere 长裤"],
-      ],
+      ]
     ),
   },
   {
@@ -367,12 +317,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["mammut", 1800, 3600, "Nordwand 硬壳裤"],
         ["patagonia", 1500, 3000, "Torrentshell 防水裤"],
         ["descente", 1299, 2799, "滑雪冲锋裤"],
-      ],
-      [
-        ["veilance", 4500, 9000, "机能硬壳裤"],
-        ["monclergrenoble", 7000, 14000, "Grenoble 滑雪裤"],
-        ["pradalinearossa", 6000, 12000, "Linea Rossa 机能裤"],
-      ],
+      ]
     ),
   },
   {
@@ -403,12 +348,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["mammut", 1200, 2400, "速干软壳裤"],
         ["patagonia", 990, 1990, "Quandary 速干裤"],
         ["lululemon", 750, 1500, "ABC 速干长裤"],
-      ],
-      [
-        ["veilance", 3500, 7000, "机能长裤"],
-        ["monclergrenoble", 4500, 9000, "轻薄机能裤"],
-        ["pradalinearossa", 5000, 10000, "Linea Rossa 尼龙长裤"],
-      ],
+      ]
     ),
   },
   {
@@ -437,12 +377,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["mammut", 1500, 3200, "鹅绒羽绒裤"],
         ["arcteryx", 2200, 4500, "羽绒保暖裤"],
         ["descente", 1299, 2799, "滑雪羽绒裤"],
-      ],
-      [
-        ["moncler", 6000, 12000, "羽绒长裤"],
-        ["monclergrenoble", 7000, 14000, "Grenoble 滑雪羽绒裤"],
-        ["canadagoose", 5000, 9500, "羽绒保暖裤"],
-      ],
+      ]
     ),
   },
 ];

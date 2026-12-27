@@ -68,7 +68,7 @@ export interface ItemPricing {
   byTier: Record<TierId, TierPricing>;
   steps: StepRatio[];
   largestStep: StepRatio;
-  /** Typical-price multiple from entry to luxury. */
+  /** Typical-price multiple from entry to premium. */
   spread: number;
   /** Lowest and highest city-adjusted reference prices across all tiers. */
   min: number;
@@ -219,7 +219,7 @@ export function getItemPricing(
     byTier,
     steps,
     largestStep,
-    spread: byTier.luxury.typical / byTier.entry.typical,
+    spread: byTier.premium.typical / byTier.entry.typical,
     min: Math.min(...tiers.map((entry) => entry.range[0])),
     max: Math.max(...tiers.map((entry) => entry.range[1])),
   };

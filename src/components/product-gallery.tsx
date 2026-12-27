@@ -28,7 +28,7 @@ export function ProductGallery({ itemId, onSelect }: ProductGalleryProps) {
               <span className="text-camel">按图找价</span>
             </>
           }
-          description={`${CATEGORIES.length} 大类、${PRODUCTS.length} 个细分品类的示例图，每张卡片标注应季类型。点击任意卡片，回到上方查看该品类的四档价格带与当前情景参考价。`}
+          description={`${CATEGORIES.length} 大类、${PRODUCTS.length} 个细分品类的示例图，每张卡片标注应季类型。点击任意卡片，回到上方查看该品类的三档价格带与当前情景参考价。`}
         />
 
         <div className="mt-10 space-y-12">

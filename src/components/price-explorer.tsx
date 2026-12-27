@@ -76,7 +76,7 @@ export function PriceExplorer({
   const category = CATEGORY_MAP[item.categoryId];
   const products = getProductsByCategory(item.categoryId);
   const entryPricing = pricing.byTier.entry;
-  const luxuryPricing = pricing.byTier.luxury;
+  const premiumPricing = pricing.byTier.premium;
   const largestTier = TIERS[pricing.largestStep.to];
   const largestFromTier = TIERS[pricing.largestStep.from];
   const quarter = QUARTER_MAP[scenario.quarter];
@@ -102,10 +102,10 @@ export function PriceExplorer({
           title={
             <>
               按品类查价，
-              <span className="text-camel">看清四档价差</span>
+              <span className="text-camel">看清三档价差</span>
             </>
           }
-          description="选择品类、城市、季度与活动，对比同一件单品在入门、中端、高端、奢侈四档的参考价格带。到手参考价 = 全国基准价 × 城市系数 × 季节系数 × 活动系数。"
+          description="选择品类、城市、季度与活动，对比同一件单品在入门、中端、高端三档的参考价格带。到手参考价 = 全国基准价 × 城市系数 × 季节系数 × 活动系数。"
         />
 
         {/* ── One filter card, scoping everything below ── */}
@@ -300,7 +300,7 @@ export function PriceExplorer({
               <h3 className="mt-2 flex flex-wrap items-baseline gap-x-3 gap-y-1 text-[1.9rem] font-bold leading-tight tracking-[-0.03em] text-ink sm:text-[2.2rem]">
                 {item.name}
                 <span className="text-[15px] font-medium tracking-normal text-muted-foreground">
-                  四档价格带
+                  三档价格带
                 </span>
               </h3>
               <p className="mt-3 text-[14.5px] leading-7 text-muted-foreground">
@@ -375,7 +375,7 @@ export function PriceExplorer({
               </Tooltip>
             </div>
 
-            <div className="mt-3 grid grid-cols-[46px_repeat(4,minmax(0,1fr))] items-center gap-x-1 gap-y-2 text-center">
+            <div className="mt-3 grid grid-cols-[46px_repeat(3,minmax(0,1fr))] items-center gap-x-1 gap-y-2 text-center">
               <span aria-hidden="true" />
               {TIER_LIST.map((tier) => (
                 <span
@@ -442,7 +442,7 @@ export function PriceExplorer({
         </div>
 
         {/* ── Tier cards ── */}
-        <div className="mt-8 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
           {pricing.tiers.map((tierPricing) => (
             <TierCard
               key={tierPricing.tier}
@@ -460,7 +460,7 @@ export function PriceExplorer({
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
                     <h3 className="text-[18px] font-bold tracking-tight text-ink">
-                      四档价格带对比
+                      三档价格带对比
                     </h3>
                     <Badge
                       variant="outline"
@@ -541,7 +541,7 @@ export function PriceExplorer({
               </div>
 
               <h3 className="mt-3 text-[20px] font-bold leading-snug tracking-tight text-cream">
-                从入门到奢侈，差了多少？
+                从入门到高端，差了多少？
               </h3>
 
               <div className="mt-5 flex items-end gap-3">
@@ -551,7 +551,7 @@ export function PriceExplorer({
                 <span className="pb-1 text-[11.5px] leading-4 text-cream-muted">
                   中位价差
                   <br />
-                  入门 → 奢侈
+                  入门 → 高端
                 </span>
               </div>
 
@@ -592,9 +592,9 @@ export function PriceExplorer({
                 <span className="font-semibold text-cream">
                   {formatPrice(entryPricing.typical)}
                 </span>{" "}
-                到奢侈档的约{" "}
+                到高端档的约{" "}
                 <span className="font-semibold text-cream">
-                  {formatPrice(luxuryPricing.typical)}
+                  {formatPrice(premiumPricing.typical)}
                 </span>
                 ，中位价相差约{" "}
                 <span className="font-semibold text-cream">

@@ -1,4 +1,4 @@
-export type TierId = "entry" | "mid" | "premium" | "luxury";
+export type TierId = "entry" | "mid" | "premium";
 
 export type CategoryId =
   | "outerwear"
@@ -44,7 +44,7 @@ export interface TierMeta {
   en: string;
   tagline: string;
   description: string;
-  /** Ordinal ramp step for light chart surfaces. Validated as a 4-step single-hue ramp. */
+  /** Ordinal ramp step for light chart surfaces. Validated as a 3-step single-hue ramp. */
   color: string;
   /** Ordinal ramp step for the dark hero card. Validated against its dark surface. */
   darkColor: string;

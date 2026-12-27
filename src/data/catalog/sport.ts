@@ -30,12 +30,7 @@ export const SPORT: ProductDraft[] = [
         ["lululemon", 390, 890, "Metal Vent Tech 速干短袖"],
         ["onrunning", 450, 890, "Performance 速干短袖"],
         ["patagonia", 299, 599, "Capilene 速干短袖"],
-      ],
-      [
-        ["veilance", 1200, 2400, "机能速干短袖"],
-        ["pradalinearossa", 1500, 3200, "Linea Rossa 速干短袖"],
-        ["monclergrenoble", 1200, 2600, "Grenoble 速干短袖"],
-      ],
+      ]
     ),
   },
   {
@@ -65,12 +60,7 @@ export const SPORT: ProductDraft[] = [
         ["hoka", 990, 1990, "Clifton / Bondi 缓震跑鞋"],
         ["onrunning", 1090, 1990, "Cloudmonster / Cloudflow"],
         ["salomon", 1290, 2490, "S/LAB / Sense Ride 越野跑鞋"],
-      ],
-      [
-        ["louisvuitton", 8000, 13000, "Run Away 运动鞋"],
-        ["balenciaga", 6500, 11000, "Runner 运动鞋"],
-        ["dior", 7500, 12000, "B30 运动鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -100,12 +90,7 @@ export const SPORT: ProductDraft[] = [
         ["jordan", 1099, 2499, "Air Jordan 正代"],
         ["wade", 1099, 2299, "韦德之道系列"],
         ["antakt", 899, 1599, "KT 系列篮球鞋"],
-      ],
-      [
-        ["louisvuitton", 10000, 16000, "LV Trainer 篮球鞋"],
-        ["dior", 8500, 13000, "B27 篮球鞋"],
-        ["prada", 9000, 15000, "Linea Rossa 篮球鞋"],
-      ],
+      ]
     ),
   },
   {
@@ -136,12 +121,7 @@ export const SPORT: ProductDraft[] = [
         ["arcteryx", 1200, 2400, "Delta / Kyanite 抓绒衣"],
         ["mammut", 890, 1890, "Aconcagua 抓绒衣"],
         ["kolonsport", 690, 1490, "抓绒外套"],
-      ],
-      [
-        ["veilance", 2500, 5000, "机能抓绒衣"],
-        ["monclergrenoble", 3500, 7000, "Grenoble 抓绒衣"],
-        ["pradalinearossa", 3500, 7000, "Linea Rossa 抓绒外套"],
-      ],
+      ]
     ),
   },
   {
@@ -171,12 +151,7 @@ export const SPORT: ProductDraft[] = [
         ["mammut", 1500, 2900, "Ultimate 软壳"],
         ["patagonia", 1200, 2400, "Adze / R1 软壳"],
         ["descente", 1299, 2799, "软壳训练夹克"],
-      ],
-      [
-        ["veilance", 4500, 9000, "机能软壳夹克"],
-        ["monclergrenoble", 6000, 12000, "Grenoble 软壳"],
-        ["pradalinearossa", 6000, 12000, "Linea Rossa 软壳夹克"],
-      ],
+      ]
     ),
   },
   {
@@ -186,7 +161,7 @@ export const SPORT: ProductDraft[] = [
     en: "SKI JACKET",
     unit: "件",
     season: "aw",
-    blurb: "滑雪服看防水透湿（10K/10K 起）、保暖填充与雪裙细节，专业品牌与奢侈雪线价差大。",
+    blurb: "滑雪服看防水透湿（10K/10K 起）、保暖填充与雪裙细节，专业品牌与高端雪线价差大。",
     drivers: ["防水透湿指数", "保暖填充", "雪裙与通风拉链", "品牌专业线"],
     tip: "新手可租可买入门三合一；常滑选 20K 以上防水与 Recco 救援反射器。雪场穿搭也看颜色，亮色更安全。",
     offers: offers(
@@ -205,12 +180,7 @@ export const SPORT: ProductDraft[] = [
         ["bogner", 3900, 7900, "Bogner 滑雪夹克"],
         ["mammut", 2500, 5500, "La Liste 滑雪服"],
         ["kolonsport", 1990, 3990, "滑雪夹克"],
-      ],
-      [
-        ["monclergrenoble", 12000, 28000, "Grenoble 滑雪羽绒服"],
-        ["veilance", 8000, 15000, "机能滑雪硬壳"],
-        ["pradalinearossa", 12000, 24000, "Linea Rossa 滑雪服"],
-      ],
+      ]
     ),
   },
   {
@@ -239,12 +209,7 @@ export const SPORT: ProductDraft[] = [
         ["ralphlauren", 490, 990, "Polo 印花泳裤"],
         ["patagonia", 399, 790, "Wavefarer 沙滩泳裤"],
         ["sandro", 690, 1290, "印花泳裤"],
-      ],
-      [
-        ["loropiana", 3000, 6000, "亚麻混纺泳裤"],
-        ["brunellocucinelli", 3000, 6000, "速干泳裤"],
-        ["zegna", 2500, 5000, "Oasi Lino 泳裤"],
-      ],
+      ]
     ),
   },
   {
@@ -274,12 +239,7 @@ export const SPORT: ProductDraft[] = [
         ["lululemon", 1500, 3000, "ABC / 训练套装"],
         ["onrunning", 1290, 2490, "运动套装"],
         ["descente", 1990, 3990, "针织运动套装"],
-      ],
-      [
-        ["moncler", 7000, 14000, "尼龙运动套装"],
-        ["prada", 8000, 15000, "尼龙运动套装"],
-        ["veilance", 6000, 12000, "机能套装"],
-      ],
+      ]
     ),
   },
 ];

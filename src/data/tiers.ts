@@ -1,12 +1,12 @@
 import type { TierId, TierMeta } from "./types";
 
-export const TIER_ORDER: TierId[] = ["entry", "mid", "premium", "luxury"];
+export const TIER_ORDER: TierId[] = ["entry", "mid", "premium"];
 
 /**
- * Tier colour is ordinal, not categorical: one warm camel hue, four monotone
+ * Tier colour is ordinal, not categorical: one warm camel hue, three monotone
  * lightness steps. Validated with the dataviz palette validator:
- *  - light surface #FFFDF9: #C99664, #A86A3D, #7D4726, #4A2718 (all checks pass)
- *  - dark surface  #1E1B17: #8C5A36, #B37749, #D39A66, #EBC79B (all checks pass)
+ *  - light surface #FFFDF9: #C99664, #A86A3D, #7D4726 (all checks pass)
+ *  - dark surface  #1E1B17: #8C5A36, #B37749, #D39A66 (all checks pass)
  */
 export const TIERS: Record<TierId, TierMeta> = {
   entry: {
@@ -47,19 +47,6 @@ export const TIERS: Record<TierId, TierMeta> = {
     color: "#7D4726",
     darkColor: "#D39A66",
     soft: "#ECDAD0",
-  },
-  luxury: {
-    id: "luxury",
-    index: 4,
-    name: "奢侈殿堂",
-    short: "奢侈",
-    en: "LUXURY",
-    tagline: "顶级材质、手工与品牌溢价",
-    description:
-      "顶级面料、手工工序与强品牌资产叠加。价格上限很高，部分品类与高端档价格带存在重叠。",
-    color: "#4A2718",
-    darkColor: "#EBC79B",
-    soft: "#E7D4CB",
   },
 };
 

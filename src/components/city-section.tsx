@@ -52,19 +52,15 @@ export function CitySection({
     dongguan.factors.premium,
     shanghai.factors.premium,
   );
-  const luxuryVsShanghai = compareFactors(
-    dongguan.factors.luxury,
-    shanghai.factors.luxury,
-  );
-  const hkLuxuryVsDongguan = compareFactors(
-    hongkong.factors.luxury,
-    dongguan.factors.luxury,
+  const hkPremiumVsDongguan = compareFactors(
+    hongkong.factors.premium,
+    dongguan.factors.premium,
   );
 
   const hkTitle =
-    hkLuxuryVsDongguan.direction === "same"
-      ? "奢侈档：香港与东莞基本持平"
-      : `奢侈档：香港比东莞${hkLuxuryVsDongguan.text}`;
+    hkPremiumVsDongguan.direction === "same"
+      ? "高端档：香港与东莞基本持平"
+      : `高端档：香港比东莞${hkPremiumVsDongguan.text}`;
 
   const insights = [
     {
@@ -75,12 +71,12 @@ export function CitySection({
     {
       index: "02",
       title: "越高档，城市之间的价差越小",
-      body: `东莞对比上海：高端档${premiumVsShanghai.text}，奢侈档${luxuryVsShanghai.text}。越贵的衣服越值得跨城比价，但价差也更依赖汇率、库存与具体款式。`,
+      body: `东莞对比上海：高端档${premiumVsShanghai.text}。越贵的衣服越值得跨城比价，但价差也更依赖汇率、库存与具体款式。`,
     },
     {
       index: "03",
       title: hkTitle,
-      body: `按人民币折算，香港奢侈档系数 ${formatFactor(hongkong.factors.luxury)}，为 10 城最低；东莞为 ${formatFactor(dongguan.factors.luxury)}。大众档两地差距不大，不必为基础款专程跨境，高端与奢侈款才值得比价。`,
+      body: `按人民币折算，香港高端档系数 ${formatFactor(hongkong.factors.premium)}，为 10 城最低；东莞为 ${formatFactor(dongguan.factors.premium)}。大众档两地差距不大，不必为基础款专程跨境，高端款才值得比价。`,
     },
   ];
 
@@ -108,21 +104,21 @@ export function CitySection({
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <h3 className="text-[18px] font-bold tracking-tight text-ink">
-                  10 城 × 4 档 城市系数矩阵
+                  10 城 × 3 档 城市系数矩阵
                 </h3>
                 <p className="mt-1 text-[12px] text-muted-foreground">
                   点击任意城市或色块，切换全页的当前城市
                 </p>
               </div>
               <span className="rounded-full border border-ink/10 bg-background px-3 py-1.5 text-[11px] font-medium tabular-nums text-ink/75">
-                当前：{city.name} · 四档均值 {formatFactor(getCityAverageFactor(city))}
+                当前：{city.name} · 三档均值 {formatFactor(getCityAverageFactor(city))}
               </span>
             </div>
 
             <div className="no-scrollbar mt-5 overflow-x-auto">
               <table className="w-full min-w-[272px] border-separate border-spacing-1 text-left sm:min-w-[560px]">
                 <caption className="sr-only">
-                  10 座城市在入门、中端、高端、奢侈四个档次的城市系数矩阵。点击城市或系数切换当前城市。
+                  10 座城市在入门、中端、高端三个档次的城市系数矩阵。点击城市或系数切换当前城市。
                 </caption>
                 <thead>
                   <tr>
@@ -274,7 +270,7 @@ export function CitySection({
               {city.note}
             </p>
 
-            <div className="mt-5 grid grid-cols-4 gap-2">
+            <div className="mt-5 grid grid-cols-3 gap-2">
               {pricing.tiers.map((tierPricing) => {
                 const tier = TIERS[tierPricing.tier];
                 const delta = compareFactors(tierPricing.factor, 1);
@@ -349,16 +345,16 @@ export function CitySection({
                   )}
                 />
                 <Callout
-                  label="奢侈档 vs 香港"
+                  label="高端档 vs 香港"
                   value={compactDelta(
                     compareFactors(
-                      city.factors.luxury,
-                      hongkong.factors.luxury,
+                      city.factors.premium,
+                      hongkong.factors.premium,
                     ),
                   )}
                 />
                 <Callout
-                  label="四档平均系数"
+                  label="三档平均系数"
                   value={formatFactor(getCityAverageFactor(city))}
                 />
               </div>

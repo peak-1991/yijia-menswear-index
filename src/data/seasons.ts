@@ -117,7 +117,7 @@ export const CAMPAIGNS: CampaignMeta[] = [
     en: "Regular",
     timing: "全年",
     note: "无大促时的标价与常规到手价，作为折扣比较的基准",
-    tierFactor: { entry: 1, mid: 1, premium: 1, luxury: 1 },
+    tierFactor: { entry: 1, mid: 1, premium: 1 },
   },
   {
     id: "clearance",
@@ -125,7 +125,7 @@ export const CAMPAIGNS: CampaignMeta[] = [
     en: "Clearance",
     timing: "1–2 月 / 7–8 月",
     note: "换季清仓，断码与过季款折扣最深，经典款常缺席",
-    tierFactor: { entry: 0.6, mid: 0.68, premium: 0.78, luxury: 0.92 },
+    tierFactor: { entry: 0.6, mid: 0.68, premium: 0.78 },
   },
   {
     id: "618",
@@ -133,7 +133,7 @@ export const CAMPAIGNS: CampaignMeta[] = [
     en: "618 Sale",
     timing: "5 月下旬–6 月",
     note: "年中大促，跨店满减叠加品类券，适合买夏装与反季冬装",
-    tierFactor: { entry: 0.72, mid: 0.8, premium: 0.88, luxury: 0.98 },
+    tierFactor: { entry: 0.72, mid: 0.8, premium: 0.88 },
   },
   {
     id: "double11",
@@ -141,7 +141,7 @@ export const CAMPAIGNS: CampaignMeta[] = [
     en: "Double 11",
     timing: "10 月下旬–11 月",
     note: "全年力度最大的电商大促，冬装与全年款集中放价",
-    tierFactor: { entry: 0.68, mid: 0.76, premium: 0.85, luxury: 0.96 },
+    tierFactor: { entry: 0.68, mid: 0.76, premium: 0.85 },
   },
   {
     id: "double12",
@@ -149,7 +149,7 @@ export const CAMPAIGNS: CampaignMeta[] = [
     en: "Double 12",
     timing: "12 月",
     note: "年末返场，力度略低于双11，适合补漏与礼赠",
-    tierFactor: { entry: 0.72, mid: 0.8, premium: 0.88, luxury: 0.97 },
+    tierFactor: { entry: 0.72, mid: 0.8, premium: 0.88 },
   },
   {
     id: "newyear",
@@ -157,7 +157,7 @@ export const CAMPAIGNS: CampaignMeta[] = [
     en: "New Year",
     timing: "1 月",
     note: "春节前换新，冬装礼盒与清仓并行，物流截单较早",
-    tierFactor: { entry: 0.75, mid: 0.82, premium: 0.9, luxury: 0.98 },
+    tierFactor: { entry: 0.75, mid: 0.82, premium: 0.9 },
   },
 ];
 
