@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef, useState, type PointerEvent as ReactPointerEvent } from "react";
-import { CAMPAIGN_MAP, QUARTER_MAP } from "@/data/seasons";
 import { TIERS } from "@/data/tiers";
 import type { City, Product, TierId } from "@/data/types";
 import {
@@ -13,7 +12,6 @@ import {
   getLogAxis,
   logPosition,
   type ItemPricing,
-  type PriceScenario,
 } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
@@ -55,13 +53,9 @@ interface RangeChartProps {
   pricing: ItemPricing;
   city: City;
   item: Product;
-  scenario: PriceScenario;
 }
 
-export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
-  const quarter = QUARTER_MAP[scenario.quarter];
-  const campaign = CAMPAIGN_MAP[scenario.campaign];
-  const priceWord = campaign.id === "regular" ? "参考价" : `${campaign.name}到手参考价`;
+export function RangeChart({ pricing, city, item }: RangeChartProps) {
   const [active, setActive] = useState<ActiveTip | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
   const axis = getLogAxis(pricing.min, pricing.max);
@@ -117,6 +111,31 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
         <div className="space-y-4">
           {pricing.tiers.map((tierPricing) => {
             const tier = TIERS[tierPricing.tier];
+            if (!tierPricing.available) {
+              return (
+                <div key={tierPricing.tier}>
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="inline-flex items-center gap-2 text-[13px] font-semibold text-ink/60">
+                      <span
+                        className="size-2.5 shrink-0 rounded-full opacity-50"
+                        style={{ backgroundColor: tier.color }}
+                        aria-hidden="true"
+                      />
+                      {tier.name}
+                      <span className="font-serif text-[11px] font-normal italic text-muted-foreground">
+                        {tier.en}
+                      </span>
+                    </span>
+                    <span className="shrink-0 text-[12px] font-medium text-muted-foreground">
+                      暂无参考
+                    </span>
+                  </div>
+                  <p className="mt-1.5 text-[10.5px] leading-5 text-muted-foreground">
+                    该档位暂无在东莞有已核实门店的品牌样本，不引用外地品牌报价替代。
+                  </p>
+                </div>
+              );
+            }
             const left = logPosition(tierPricing.range[0], axis.domain) * 100;
             const right = logPosition(tierPricing.range[1], axis.domain) * 100;
             const typical =
@@ -147,7 +166,7 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
                       {formatPrice(tierPricing.typical)}
                     </span>
                   </span>
-                  <span>全国基准 {formatRange(tierPricing.baseRange)}</span>
+                  <span>近 3 个月参考 {formatRange(tierPricing.baseRange)}</span>
                 </div>
                 <div className="relative mt-2 h-6">
                   <div
@@ -227,6 +246,48 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
             <div className="relative">
               {pricing.tiers.map((tierPricing, index) => {
                 const tier = TIERS[tierPricing.tier];
+                if (!tierPricing.available) {
+                  return (
+                    <div
+                      key={tierPricing.tier}
+                      className="relative grid items-center"
+                      style={{
+                        gridTemplateColumns: `${LABEL_COL}px minmax(0, 1fr) ${VALUE_COL}px`,
+                        height: ROW_H,
+                      }}
+                    >
+                      <div className="flex items-center gap-2.5 pr-2">
+                        <span
+                          className="size-2.5 shrink-0 rounded-full opacity-40"
+                          style={{ backgroundColor: tier.color }}
+                          aria-hidden="true"
+                        />
+                        <div className="min-w-0">
+                          <div className="truncate text-[13px] font-semibold leading-tight text-ink/60">
+                            {tier.name}
+                          </div>
+                          <div className="mt-1 font-serif text-[11px] italic leading-none text-muted-foreground">
+                            {tier.en}
+                          </div>
+                        </div>
+                      </div>
+                      <div className="relative flex h-full items-center justify-center">
+                        <div
+                          className="absolute inset-x-0 top-1/2 h-px -translate-y-1/2 bg-ink/[0.05]"
+                          aria-hidden="true"
+                        />
+                        <span className="relative rounded-full bg-card px-2 text-[10.5px] text-muted-foreground">
+                          暂无东莞在售品牌样本
+                        </span>
+                      </div>
+                      <div className="pl-4 text-right">
+                        <div className="text-[12px] font-medium leading-tight text-muted-foreground">
+                          暂无参考
+                        </div>
+                      </div>
+                    </div>
+                  );
+                }
                 const left = logPosition(tierPricing.range[0], axis.domain) * 100;
                 const right =
                   logPosition(tierPricing.range[1], axis.domain) * 100;
@@ -289,7 +350,7 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
                       <button
                         type="button"
                         className="absolute inset-0 z-10 cursor-default rounded-lg outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card"
-                        aria-label={`${item.name} ${tier.name}：${city.name}${quarter.name}${campaign.name}${priceWord} ${rangeLabel}，中位价 ${typicalLabel}。全国基准 ${formatRange(tierPricing.baseRange)}。`}
+                        aria-label={`${item.name} ${tier.name}：${city.name}近 3 个月到手参考价 ${rangeLabel}，中位价 ${typicalLabel}。近 3 个月公开零售参考价 ${formatRange(tierPricing.baseRange)}，东莞城市系数 ${formatFactor(tierPricing.factor)}。`}
                         onPointerMove={(event) =>
                           handlePointerMove(event, tierPricing.tier, index)
                         }
@@ -366,7 +427,7 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
           </span>
         </div>
 
-        {active && activePricing ? (
+        {active && activePricing && activePricing.available ? (
           <div
             role="tooltip"
             className="pointer-events-none absolute z-30 w-[236px] rounded-2xl border border-white/10 bg-ink p-3.5 text-cream shadow-[0_24px_50px_-18px_rgba(30,27,23,0.65)]"
@@ -391,7 +452,7 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
                 {TIERS[activePricing.tier].name}
               </span>
               <span className="normal-case tracking-normal">
-                综合 {formatFactor(activePricing.combinedFactor)}
+                {city.name}系数 {formatFactor(activePricing.factor)}
               </span>
             </div>
             <p className="mt-2 text-[18px] font-bold leading-tight tracking-tight text-cream">
@@ -405,17 +466,17 @@ export function RangeChart({ pricing, city, item, scenario }: RangeChartProps) {
             </p>
             <div className="mt-3 space-y-1.5 border-t border-white/10 pt-2.5 text-[11px]">
               <div className="flex items-center justify-between gap-3">
-                <span className="text-cream-muted">全国基准</span>
+                <span className="text-cream-muted">近 3 个月参考价</span>
                 <span className="tabular-nums text-cream/90">
                   {formatRange(activePricing.baseRange)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
                 <span className="text-cream-muted">
-                  {city.name}城市 · {quarter.name}季节 · {campaign.name}
+                  {city.name}城市系数（近 3 个月到手参考价 = 参考价 × 系数）
                 </span>
                 <span className="tabular-nums text-cream/90">
-                  {formatFactor(activePricing.factor)} × {formatFactor(activePricing.seasonFactor)} × {formatFactor(activePricing.campaignFactor)}
+                  {formatFactor(activePricing.factor)}
                 </span>
               </div>
               <div className="flex items-center justify-between gap-3">
@@ -442,26 +503,17 @@ export function ComparisonTable({
   pricing,
   city,
   item,
-  scenario,
 }: {
   pricing: ItemPricing;
   city: City;
   item: Product;
-  scenario: PriceScenario;
 }) {
-  const quarter = QUARTER_MAP[scenario.quarter];
-  const campaign = CAMPAIGN_MAP[scenario.campaign];
-  const priceHead = campaign.id === "regular" ? "参考价" : "到手参考价";
-  const seasonFactor = pricing.tiers[0]?.seasonFactor ?? 1;
-  const campaignText = pricing.tiers
-    .map((tierPricing) => `${TIERS[tierPricing.tier].short} ${formatFactor(tierPricing.campaignFactor)}`)
-    .join(" / ");
   return (
     <div>
       <div className="overflow-x-auto rounded-2xl border border-ink/10">
         <table className="w-full min-w-[560px] text-left text-[12px]">
           <caption className="sr-only">
-            {item.name}在{city.name}（{quarter.name} {campaign.name}）的三档价格参考表
+            {item.name}在{city.name}的近 3 个月到手参考价表
           </caption>
           <thead className="bg-ink/[0.035] text-[11px] text-muted-foreground">
             <tr>
@@ -469,10 +521,10 @@ export function ComparisonTable({
                 档次
               </th>
               <th scope="col" className="px-4 py-3 font-medium">
-                {priceHead}
+                到手参考价
               </th>
               <th scope="col" className="px-4 py-3 font-medium">
-                全国基准
+                近 3 个月参考价
               </th>
               <th scope="col" className="px-4 py-3 text-right font-medium">
                 中位价
@@ -483,9 +535,31 @@ export function ComparisonTable({
             </tr>
           </thead>
           <tbody>
-            {pricing.tiers.map((tierPricing, index) => {
+            {pricing.tiers.map((tierPricing) => {
               const tier = TIERS[tierPricing.tier];
-              const step = index === 0 ? null : pricing.steps[index - 1];
+              if (!tierPricing.available) {
+                return (
+                  <tr
+                    key={tierPricing.tier}
+                    className="border-t border-ink/[0.07] text-muted-foreground"
+                  >
+                    <th scope="row" className="px-4 py-3.5 font-medium text-ink/60">
+                      <span className="inline-flex items-center gap-2">
+                        <span
+                          className="size-2 rounded-full opacity-50"
+                          style={{ backgroundColor: tier.color }}
+                          aria-hidden="true"
+                        />
+                        {tier.name}
+                      </span>
+                    </th>
+                    <td colSpan={4} className="px-4 py-3.5 text-[11.5px] leading-5">
+                      暂无东莞在售品牌样本，不引用外地品牌报价替代
+                    </td>
+                  </tr>
+                );
+              }
+              const step = pricing.steps.find((entry) => entry.to === tierPricing.tier) ?? null;
               return (
                 <tr
                   key={tierPricing.tier}
@@ -520,11 +594,10 @@ export function ComparisonTable({
         </table>
       </div>
       <p className="mt-3 text-[11px] leading-5 text-muted-foreground">
-        到手参考价 = 全国基准价 × 城市系数（{city.name}：入门{" "}
+        到手参考价 = 近 3 个月公开零售参考价 × {city.name}城市系数（入门{" "}
         {formatFactor(city.factors.entry)} · 中端{" "}
         {formatFactor(city.factors.mid)} · 高端{" "}
-        {formatFactor(city.factors.premium)}）× 季节系数（{quarter.name}：{" "}
-        {formatFactor(seasonFactor)}）× 活动系数（{campaign.name}：{campaignText}）。相邻档次价格带存在重叠，中位价用于衡量典型水平。
+        {formatFactor(city.factors.premium)}）。不再应用季度（应季 / 反季）系数，也不叠加 618、双11、双12 等活动折扣。每个档位只统计在东莞有已核实门店的品牌样本；相邻有样本档位的价格带存在重叠，中位价用于衡量典型水平，缺失档位不参与价差计算。
       </p>
     </div>
   );

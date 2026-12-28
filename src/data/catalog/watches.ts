@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 腕表：通勤表、正装表、潜水表、计时码表、飞行员表与智能腕表
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const WATCHES: ProductDraft[] = [
   {
     id: "everyday-watch",
@@ -15,21 +20,13 @@ export const WATCHES: ProductDraft[] = [
     offers: offers(
       [
         ["casio", 290, 990, "Edifice / 复古电子表"],
-        ["timex", 390, 1190, "Weekender / 通勤石英表"],
-        ["swatch", 490, 1090, "Irony 金属石英表"],
-        ["rossini", 390, 990, "商务石英表"],
       ],
       [
-        ["seiko", 1500, 3900, "Seiko 5 / Presage 机械表"],
-        ["citizen", 1500, 3900, "光动能通勤表"],
         ["tissot", 2100, 4900, "力洛克 / 经典机械表"],
-        ["seagull", 1990, 4900, "国民系列机械表"],
       ],
       [
         ["longines", 9000, 18000, "名匠 / 优雅系列"],
-        ["nomos", 16000, 30000, "Tangente / Club"],
         ["tudor", 25000, 42000, "1926 / Royal"],
-        ["oris", 12000, 22000, "Artelier 正装表"],
       ]
     ),
   },
@@ -44,21 +41,13 @@ export const WATCHES: ProductDraft[] = [
     drivers: ["机芯（手动 / 自动）", "表壳厚度与直径", "表盘工艺", "贵金属 / 钢"],
     tip: "正装表选 36–39mm、厚度 <10mm 的款式，能塞进衬衫袖口；皮表带比钢带更正式。第一块选大三针或小三针即可。",
     offers: offers(
+      [],
       [
-        ["rossini", 490, 1290, "超薄石英正装表"],
-        ["timex", 490, 1290, "简约超薄石英表"],
-        ["swatch", 590, 1290, "Skin 超薄石英表"],
-      ],
-      [
-        ["seagull", 1990, 4900, "超薄机械正装表"],
         ["fiyta", 1500, 3900, "经典正装机械表"],
         ["tissot", 2100, 4900, "力洛克 / 卡森正装表"],
-        ["mido", 4900, 9900, "贝伦赛丽正装表"],
       ],
       [
         ["longines", 9000, 18000, "名匠 / 瑰丽正装表"],
-        ["nomos", 16000, 30000, "Tangente / Orion"],
-        ["oris", 12000, 22000, "Artelier 正装表"],
         ["tudor", 22000, 38000, "1926 正装表"],
       ]
     ),
@@ -76,19 +65,13 @@ export const WATCHES: ProductDraft[] = [
     offers: offers(
       [
         ["casio", 590, 1490, "Duro 潜水风格表"],
-        ["timex", 690, 1590, "Expedition / 潜水风格"],
-        ["swatch", 690, 1490, "Scuba 潜水风格石英表"],
       ],
       [
-        ["seiko", 2900, 6900, "Prospex 潜水表"],
-        ["citizen", 2500, 5900, "Promaster 潜水表"],
         ["tissot", 3900, 6900, "Seastar 1000"],
       ],
       [
         ["longines", 11000, 19000, "HydroConquest 潜水表"],
         ["tudor", 30000, 48000, "Black Bay 潜水表"],
-        ["oris", 12000, 22000, "Aquis 潜水表"],
-        ["tagheuer", 15000, 29000, "Aquaracer 潜水表"],
       ]
     ),
   },
@@ -105,20 +88,11 @@ export const WATCHES: ProductDraft[] = [
     offers: offers(
       [
         ["casio", 590, 1690, "Edifice 计时码表"],
-        ["timex", 790, 1890, "Waterbury / 计时石英表"],
-        ["swatch", 890, 1890, "Irony Chrono 计时表"],
       ],
-      [
-        ["seiko", 2500, 5500, "Prospex / 计时码表"],
-        ["citizen", 2500, 5900, "Attesa / 计时码表"],
-        ["hamilton", 5500, 10900, "Khaki 计时码表"],
-        ["seagull", 2990, 6900, "计时码表"],
-      ],
+      [],
       [
         ["longines", 14000, 26000, "Conquest / 计时码表"],
         ["tudor", 35000, 52000, "Black Bay Chrono"],
-        ["oris", 14000, 26000, "Divers / 计时码表"],
-        ["tagheuer", 18000, 36000, "Carrera 计时码表"],
       ]
     ),
   },
@@ -134,20 +108,11 @@ export const WATCHES: ProductDraft[] = [
     tip: "日常选 40–42mm、简洁大三针的飞行员表；表带选做旧皮带更有味道。真飞行需求看防磁与 UTC 双时区。",
     offers: offers(
       [
-        ["timex", 590, 1490, "Expedition 飞行员风格表"],
         ["casio", 590, 1690, "Edifice 飞行员风格表"],
-        ["swatch", 690, 1490, "飞行员风格石英表"],
       ],
+      [],
       [
-        ["seagull", 1990, 4900, "飞行员机械表"],
-        ["seiko", 2500, 5500, "Prospex 飞行员表"],
-        ["citizen", 2500, 5900, "Promaster 飞行员表"],
-        ["hamilton", 5500, 10900, "Khaki Pilot 飞行员表"],
-      ],
-      [
-        ["oris", 14000, 26000, "Big Crown 飞行员表"],
         ["longines", 11000, 19000, "Avigation 飞行员表"],
-        ["tagheuer", 15000, 29000, "Autavia 飞行员表"],
       ]
     ),
   },
@@ -164,18 +129,13 @@ export const WATCHES: ProductDraft[] = [
     offers: offers(
       [
         ["xiaomi", 199, 899, "Redmi Watch / 小米手环"],
-        ["amazfit", 299, 899, "Amazfit 运动智能手表"],
         ["honor", 299, 899, "荣耀手表 X 系列"],
       ],
       [
         ["huawei", 899, 2499, "HUAWEI WATCH GT 系列"],
-        ["samsung", 1299, 2799, "Galaxy Watch 系列"],
-        ["coros", 1499, 2999, "PACE 系列运动手表"],
       ],
       [
-        ["apple", 1999, 6499, "Apple Watch Series / Ultra"],
         ["garmin", 2980, 6980, "Forerunner / Venu 系列"],
-        ["suunto", 1990, 4990, "Race / Vertical 户外手表"],
       ]
     ),
   },
@@ -192,18 +152,11 @@ export const WATCHES: ProductDraft[] = [
     offers: offers(
       [
         ["casio", 149, 599, "F-91W / 小方块电子表"],
-        ["timex", 199, 599, "复古数显电子表"],
         ["decathlon", 99, 299, "运动电子表"],
       ],
+      [],
       [
-        ["citizen", 890, 2290, "复古电子 / 混合智能表"],
-        ["seiko", 990, 2490, "复古数显 / 电子表"],
-        ["fossil", 590, 1290, "复古数显 / 混合智能表"],
-      ],
-      [
-        ["gshock", 990, 3990, "G-SHOCK 5600 / GA 系列"],
         ["garmin", 1980, 4980, "Instinct 户外数显表"],
-        ["suunto", 1990, 4990, "Core / 户外数显表"],
       ]
     ),
   },
@@ -220,18 +173,13 @@ export const WATCHES: ProductDraft[] = [
     offers: offers(
       [
         ["casio", 199, 699, "G-Shock 运动电子表"],
-        ["timex", 299, 899, "Ironman 铁人三项运动表"],
         ["decathlon", 149, 499, "Kal 系列跑步手表"],
       ],
       [
-        ["coros", 999, 2499, "PACE 系列跑步表"],
         ["huawei", 899, 2499, "HUAWEI WATCH GT Runner"],
-        ["samsung", 1299, 2799, "Galaxy Watch 运动款"],
       ],
       [
         ["garmin", 2980, 7980, "Forerunner / Fenix 系列"],
-        ["suunto", 2490, 5990, "Race / Vertical 户外表"],
-        ["apple", 3999, 6499, "Apple Watch Ultra"],
       ]
     ),
   },

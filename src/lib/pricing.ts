@@ -1,61 +1,54 @@
 import { BRAND_MAP } from "@/data/brands";
 import { TIER_IDS } from "@/data/cities";
-import {
-  CAMPAIGN_MAP,
-  CATEGORY_DISCOUNT_SENSITIVITY,
-  DEFAULT_CAMPAIGN,
-  DEFAULT_QUARTER,
-  SEASON_FACTORS,
-} from "@/data/seasons";
 import { TIER_ORDER, TIERS } from "@/data/tiers";
 import type {
   Brand,
   BrandOffer,
-  CampaignId,
   City,
   Product,
-  QuarterId,
   TierId,
 } from "@/data/types";
 
-/** Price context on top of the city: quarter (season) + campaign (promotion). */
-export interface PriceScenario {
-  quarter: QuarterId;
-  campaign: CampaignId;
-}
-
-export const DEFAULT_SCENARIO: PriceScenario = {
-  quarter: DEFAULT_QUARTER,
-  campaign: DEFAULT_CAMPAIGN,
-};
-
+/**
+ * 到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数。
+ * 不再应用季度（应季 / 反季）系数，也不叠加 618 / 双11 / 双12 等活动折扣。
+ */
 export interface PricedOffer extends BrandOffer {
   brand: Brand;
   adjustedPrice: [number, number];
 }
 
-export interface TierPricing {
+export interface TierPricingBase {
   tier: TierId;
   /** City terminal-price factor. */
   factor: number;
-  /** Seasonal demand factor for the product in the selected quarter. */
-  seasonFactor: number;
-  /** Effective campaign discount factor for this tier & category. */
-  campaignFactor: number;
-  /** city × season × campaign. */
-  combinedFactor: number;
   offers: PricedOffer[];
-  /** National regular reference range (before any factors). */
+}
+
+/** A tier with at least one brand that has a verified store in Dongguan. */
+export interface AvailableTierPricing extends TierPricingBase {
+  available: true;
+  offers: PricedOffer[];
+  /** Recent-3-month public retail reference range before the city factor. */
   baseRange: [number, number];
-  /** City-adjusted regular range (city factor only). */
-  regularRange: [number, number];
-  /** Scenario-adjusted range (city × season × campaign). */
+  /** Dongguan reference range: recent-3-month range × city factor. */
   range: [number, number];
   baseTypical: number;
-  /** City-adjusted regular typical price. */
-  regularTypical: number;
+  /** Dongguan typical price after the city factor. */
   typical: number;
 }
+
+/** A tier with no reference offer from a brand that has a Dongguan store. */
+export interface UnavailableTierPricing extends TierPricingBase {
+  available: false;
+  offers: [];
+  baseRange: null;
+  range: null;
+  baseTypical: null;
+  typical: null;
+}
+
+export type TierPricing = AvailableTierPricing | UnavailableTierPricing;
 
 export interface StepRatio {
   from: TierId;
@@ -64,13 +57,16 @@ export interface StepRatio {
 }
 
 export interface ItemPricing {
+  /** All three tiers in order; check `available` before reading prices. */
   tiers: TierPricing[];
   byTier: Record<TierId, TierPricing>;
+  /** Only tiers backed by at least one Dongguan-store brand offer. */
+  availableTiers: AvailableTierPricing[];
   steps: StepRatio[];
-  largestStep: StepRatio;
-  /** Typical-price multiple from entry to premium. */
-  spread: number;
-  /** Lowest and highest city-adjusted reference prices across all tiers. */
+  largestStep: StepRatio | null;
+  /** Typical-price multiple between the lowest and highest available tiers. */
+  spread: number | null;
+  /** Lowest and highest Dongguan reference prices across available tiers. */
   min: number;
   max: number;
 }
@@ -122,43 +118,33 @@ export function median(values: number[]): number {
     : sorted[mid];
 }
 
-/** Seasonal demand factor for a product in a given quarter. */
-export function getSeasonFactor(product: Product, quarter: QuarterId): number {
-  return SEASON_FACTORS[product.season][quarter];
-}
-
-/**
- * Effective campaign factor for a tier: platform-wide depth scaled by how
- * strongly the category follows discounts (watches & formalwear discount less).
- */
-export function getCampaignFactor(
-  product: Product,
-  tier: TierId,
-  campaign: CampaignId,
-): number {
-  const base = CAMPAIGN_MAP[campaign].tierFactor[tier];
-  const sensitivity = CATEGORY_DISCOUNT_SENSITIVITY[product.categoryId];
-  return 1 - (1 - base) * sensitivity;
-}
-
 export function getTierPricing(
   item: Product,
   tier: TierId,
   city: City,
-  scenario: PriceScenario = DEFAULT_SCENARIO,
 ): TierPricing {
   const factor = city.factors[tier];
-  const seasonFactor = getSeasonFactor(item, scenario.quarter);
-  const campaignFactor = getCampaignFactor(item, tier, scenario.campaign);
-  const combinedFactor = factor * seasonFactor * campaignFactor;
-  const offers = item.offers[tier].map((offer) => ({
+  const offers = (item.offers[tier] ?? []).map((offer) => ({
     ...offer,
     brand: BRAND_MAP[offer.brandId],
     adjustedPrice: [
-      roundPrice(offer.price[0] * combinedFactor),
-      roundPrice(offer.price[1] * combinedFactor),
+      roundPrice(offer.price[0] * factor),
+      roundPrice(offer.price[1] * factor),
     ] as [number, number],
   }));
+
+  if (offers.length === 0) {
+    return {
+      tier,
+      factor,
+      available: false,
+      offers: [],
+      baseRange: null,
+      range: null,
+      baseTypical: null,
+      typical: null,
+    };
+  }
 
   const lows = offers.map((offer) => offer.price[0]);
   const highs = offers.map((offer) => offer.price[1]);
@@ -169,59 +155,59 @@ export function getTierPricing(
   return {
     tier,
     factor,
-    seasonFactor,
-    campaignFactor,
-    combinedFactor,
+    available: true,
     offers,
     baseRange,
-    regularRange: [
+    range: [
       roundPrice(baseRange[0] * factor),
       roundPrice(baseRange[1] * factor),
     ],
-    range: [
-      roundPrice(baseRange[0] * combinedFactor),
-      roundPrice(baseRange[1] * combinedFactor),
-    ],
     baseTypical: roundPrice(baseTypicalRaw),
-    regularTypical: roundPrice(baseTypicalRaw * factor),
-    typical: roundPrice(baseTypicalRaw * combinedFactor),
+    typical: roundPrice(baseTypicalRaw * factor),
   };
 }
 
-export function getItemPricing(
-  item: Product,
-  city: City,
-  scenario: PriceScenario = DEFAULT_SCENARIO,
-): ItemPricing {
-  const tiers = TIER_ORDER.map((tier) =>
-    getTierPricing(item, tier, city, scenario),
-  );
+export function getItemPricing(item: Product, city: City): ItemPricing {
+  const tiers = TIER_ORDER.map((tier) => getTierPricing(item, tier, city));
   const byTier = Object.fromEntries(
     tiers.map((entry) => [entry.tier, entry]),
   ) as Record<TierId, TierPricing>;
+  const availableTiers = tiers.filter(
+    (entry): entry is AvailableTierPricing => entry.available,
+  );
 
   const steps: StepRatio[] = [];
-  for (let i = 1; i < tiers.length; i += 1) {
-    const previous = tiers[i - 1];
-    const current = tiers[i];
+  for (let i = 1; i < availableTiers.length; i += 1) {
+    const previous = availableTiers[i - 1];
+    const current = availableTiers[i];
     steps.push({
       from: previous.tier,
       to: current.tier,
       ratio: current.typical / previous.typical,
     });
   }
-  const largestStep = steps.reduce((best, step) =>
-    step.ratio > best.ratio ? step : best,
-  );
+  const largestStep = steps.length
+    ? steps.reduce((best, step) => (step.ratio > best.ratio ? step : best))
+    : null;
+  const firstTier = availableTiers[0];
+  const lastTier = availableTiers[availableTiers.length - 1];
 
   return {
     tiers,
     byTier,
+    availableTiers,
     steps,
     largestStep,
-    spread: byTier.premium.typical / byTier.entry.typical,
-    min: Math.min(...tiers.map((entry) => entry.range[0])),
-    max: Math.max(...tiers.map((entry) => entry.range[1])),
+    spread:
+      availableTiers.length >= 2 && firstTier && lastTier
+        ? lastTier.typical / firstTier.typical
+        : null,
+    min: availableTiers.length
+      ? Math.min(...availableTiers.map((entry) => entry.range[0]))
+      : 1,
+    max: availableTiers.length
+      ? Math.max(...availableTiers.map((entry) => entry.range[1]))
+      : 1,
   };
 }
 

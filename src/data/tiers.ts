@@ -51,3 +51,5 @@ export const TIERS: Record<TierId, TierMeta> = {
 };
 
 export const TIER_LIST: TierMeta[] = TIER_ORDER.map((id) => TIERS[id]);
+
+export const TIER_MAP: Record<TierId, TierMeta> = TIERS;

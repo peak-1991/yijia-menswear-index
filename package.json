@@ -8,8 +8,7 @@
     "build:static": "node scripts/build-static.mjs",
     "start": "next start",
     "lint": "eslint",
-    "validate:data": "tsx scripts/validate-data.ts",
-    "crawl": "tsx scripts/crawl-prices.ts"
+    "validate:data": "tsx scripts/validate-data.ts"
   },
   "dependencies": {
     "class-variance-authority": "^0.7.1",

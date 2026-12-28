@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 鞋履：运动鞋、板鞋、帆布鞋、皮鞋、乐福鞋、各类靴子与凉拖
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const FOOTWEAR: ProductDraft[] = [
   {
     id: "sneakers",
@@ -15,7 +20,6 @@ export const FOOTWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["warrior", 99, 259, "经典帆布鞋 / 休闲鞋"],
-        ["feiyue", 69, 199, "复古帆布鞋"],
         ["decathlon", 129, 399, "基础跑步 / 训练鞋"],
       ],
       [
@@ -24,9 +28,7 @@ export const FOOTWEAR: ProductDraft[] = [
         ["newbalance", 599, 1299, "574 / 2002R"],
       ],
       [
-        ["commonprojects", 2500, 4200, "Original Achilles 小白鞋"],
         ["salomon", 1290, 2490, "XT-6 / 越野跑鞋"],
-        ["axelarigato", 1500, 2600, "Marathon 复古跑鞋"],
       ]
     ),
   },
@@ -43,21 +45,14 @@ export const FOOTWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["warrior", 99, 259, "经典帆布板鞋"],
-        ["feiyue", 69, 199, "复古帆布板鞋"],
-        ["renben", 79, 199, "帆布板鞋"],
         ["decathlon", 129, 299, "基础运动板鞋"],
       ],
       [
         ["nike", 499, 1099, "Air Force 1 / Dunk"],
         ["adidas", 499, 1099, "Samba / Superstar"],
         ["vans", 399, 799, "Old Skool / Knu Skool"],
-        ["converse", 399, 799, "Chuck 70 板鞋"],
       ],
-      [
-        ["commonprojects", 2500, 4200, "Original Achilles 小白鞋"],
-        ["axelarigato", 1500, 2600, "Marathon 板鞋"],
-        ["acne", 1900, 3400, "BBall 板鞋"],
-      ]
+      []
     ),
   },
   {
@@ -73,20 +68,13 @@ export const FOOTWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["warrior", 79, 199, "经典高帮帆布鞋"],
-        ["feiyue", 69, 169, "少林魂帆布鞋"],
-        ["renben", 59, 159, "低帮帆布鞋"],
         ["hotwind", 99, 229, "基础帆布鞋"],
       ],
       [
-        ["converse", 399, 799, "Chuck Taylor 1970 高帮"],
         ["vans", 399, 749, "Authentic / Era 帆布鞋"],
         ["lacoste", 490, 990, "Marcel 帆布鞋"],
       ],
-      [
-        ["converseaddict", 1200, 2400, "Chuck Taylor Addict 高帮"],
-        ["veja", 790, 1490, "V-10 / Campo 帆布鞋"],
-        ["novesta", 690, 1290, "Star Master 帆布鞋"],
-      ]
+      []
     ),
   },
   {
@@ -102,19 +90,13 @@ export const FOOTWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["aokang", 329, 799, "德比 / 乐福通勤皮鞋"],
-        ["hongqingting", 359, 899, "头层牛皮商务鞋"],
-        ["yearcon", 329, 799, "系带正装皮鞋"],
       ],
       [
         ["ecco", 1299, 2499, "Biom / 商务休闲皮鞋"],
         ["clarks", 899, 1899, "商务休闲皮鞋"],
         ["goldlion", 899, 1999, "商务正装皮鞋"],
       ],
-      [
-        ["loake", 2200, 3800, "1880 系列固特异皮鞋"],
-        ["crockettjones", 4500, 8000, "Benchgrade 手工皮鞋"],
-        ["alden", 5000, 9000, "美式工装德比 / 乐福"],
-      ]
+      []
     ),
   },
   {
@@ -130,19 +112,13 @@ export const FOOTWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["aokang", 299, 699, "牛皮便士乐福鞋"],
-        ["hongqingting", 329, 799, "套脚商务乐福鞋"],
-        ["yearcon", 299, 699, "休闲乐福鞋"],
       ],
       [
         ["ecco", 1099, 2299, "Vitrus / 商务乐福鞋"],
         ["clarks", 799, 1699, "经典便士乐福鞋"],
         ["goldlion", 799, 1699, "商务乐福鞋"],
       ],
-      [
-        ["loake", 2200, 3800, "Brighton / 便士乐福"],
-        ["crockettjones", 4500, 8000, "Harvard / 乐福鞋"],
-        ["alden", 5000, 9000, "Leisure Handsewn 乐福"],
-      ]
+      []
     ),
   },
   {
@@ -157,20 +133,10 @@ export const FOOTWEAR: ProductDraft[] = [
     tip: "工装靴看固特异沿条与可换底结构；经典大黄靴与 Red Wing 比潮流款更耐看，也更容易转售保值。",
     offers: offers(
       [
-        ["camel", 399, 899, "工装 / 户外靴"],
-        ["mulinsen", 299, 699, "头层牛皮工装靴"],
         ["hotwind", 399, 799, "复古工装靴"],
       ],
-      [
-        ["timberland", 1299, 2299, "经典 6 寸大黄靴"],
-        ["carhartt", 899, 1799, "防水工装靴"],
-        ["dickies", 599, 1299, "钢头工装靴"],
-      ],
-      [
-        ["redwing", 2200, 3800, "Iron Ranger 工装靴"],
-        ["trickers", 4500, 8000, "Bourton 乡村靴"],
-        ["crockettjones", 5000, 9000, "Coniston 工装靴"],
-      ]
+      [],
+      []
     ),
   },
   {
@@ -187,20 +153,14 @@ export const FOOTWEAR: ProductDraft[] = [
       [
         ["hotwind", 299, 699, "仿皮 / 牛皮切尔西靴"],
         ["aokang", 399, 899, "商务切尔西短靴"],
-        ["yearcon", 399, 899, "套脚切尔西靴"],
         ["hla", 499, 999, "牛皮商务短靴"],
       ],
       [
         ["clarks", 999, 1899, "沙漠靴 / 切尔西靴"],
         ["ecco", 1299, 2499, "商务切尔西靴"],
-        ["drmartens", 1299, 2199, "2976 切尔西靴"],
         ["goldlion", 899, 1899, "商务切尔西靴"],
       ],
-      [
-        ["loake", 2200, 3800, "Chelsea 切尔西靴"],
-        ["crockettjones", 5000, 9000, "Chelsea 切尔西靴"],
-        ["commonprojects", 2500, 4200, "Chelsea 切尔西靴"],
-      ]
+      []
     ),
   },
   {
@@ -215,20 +175,12 @@ export const FOOTWEAR: ProductDraft[] = [
     tip: "第一双选 1460 八孔黑色光面皮，百搭耐穿；新靴偏硬，穿厚袜磨合。荔枝纹更软更舒适，麂皮需防水护理。",
     offers: offers(
       [
-        ["camel", 299, 699, "复古马丁靴"],
         ["hotwind", 299, 699, "八孔马丁靴"],
-        ["mulinsen", 299, 699, "牛皮马丁靴"],
       ],
       [
-        ["drmartens", 1299, 2199, "1460 八孔马丁靴"],
-        ["belle", 699, 1499, "牛皮马丁靴"],
         ["senda", 599, 1399, "复古马丁靴"],
       ],
-      [
-        ["trickers", 4500, 8000, "Bourton 工装靴"],
-        ["crockettjones", 5000, 9000, "Coniston 靴"],
-        ["redwing", 2200, 3800, "Iron Ranger 工装靴"],
-      ]
+      []
     ),
   },
   {
@@ -243,19 +195,14 @@ export const FOOTWEAR: ProductDraft[] = [
     tip: "轻徒步选低帮或中帮、防水膜与抓地大底；重装再上高帮硬底。日常通勤不必追求专业重装款，重量与磨合成本更高。",
     offers: offers(
       [
-        ["camel", 299, 699, "防泼水徒步鞋"],
         ["decathlon", 249, 599, "MH100 / 防水徒步鞋"],
-        ["toread", 349, 799, "中帮徒步鞋"],
       ],
       [
-        ["merrell", 699, 1490, "Moab 系列徒步鞋"],
         ["kailas", 799, 1690, "低帮 / 中帮徒步鞋"],
         ["columbia", 599, 1290, "Newton Ridge 徒步鞋"],
       ],
       [
         ["salomon", 1290, 2490, "Quest / X Ultra 徒步鞋"],
-        ["mammut", 1500, 2900, "Ducan / 防水徒步鞋"],
-        ["arcteryx", 2200, 4200, "Aerios 徒步鞋"],
       ]
     ),
   },
@@ -271,22 +218,14 @@ export const FOOTWEAR: ProductDraft[] = [
     tip: "真皮毛一体保暖透气但怕水，仿毛款便宜但不耐穿；北方冰雪路面看防滑大底，南方通勤选短筒即可。",
     offers: offers(
       [
-        ["camel", 299, 699, "加绒防滑雪地靴"],
         ["decathlon", 199, 499, "防水保暖雪地靴"],
-        ["mulinsen", 299, 699, "加绒雪地靴"],
         ["hotwind", 299, 699, "短筒雪地靴"],
       ],
       [
-        ["ugg", 990, 1990, "经典短筒雪地靴"],
-        ["timberland", 1299, 2299, "防水雪地靴"],
         ["skechers", 499, 999, "加绒保暖雪地靴"],
         ["clarks", 799, 1699, "皮毛一体短靴"],
       ],
-      [
-        ["mephisto", 1500, 2900, "皮毛一体雪地靴"],
-        ["mammut", 1500, 2900, "保暖雪地靴"],
-        ["bogner", 2900, 5900, "雪地靴"],
-      ]
+      []
     ),
   },
   {
@@ -303,18 +242,11 @@ export const FOOTWEAR: ProductDraft[] = [
       [
         ["hotwind", 99, 259, "基础凉拖 / 沙滩鞋"],
         ["decathlon", 79, 199, "速干运动凉鞋"],
-        ["camel", 129, 299, "户外凉鞋"],
       ],
       [
-        ["birkenstock", 499, 1190, "Arizona / Boston 凉拖"],
         ["ecco", 599, 1290, "皮质凉鞋"],
-        ["teva", 399, 899, "Hurricane 运动凉鞋"],
       ],
-      [
-        ["suicoke", 1200, 2400, "机能凉鞋"],
-        ["mephisto", 1500, 2900, "皮质凉鞋"],
-        ["agsandals", 1400, 2800, "手工皮凉鞋"],
-      ]
+      []
     ),
   },
   {
@@ -332,18 +264,12 @@ export const FOOTWEAR: ProductDraft[] = [
         ["decathlon", 79, 199, "EVA 轻便洞洞鞋"],
         ["warrior", 99, 229, "洞洞鞋"],
         ["peak", 129, 299, "态极洞洞鞋"],
-        ["erke", 99, 229, "轻便洞洞鞋"],
       ],
       [
         ["crocs", 299, 699, "Classic Clog 经典洞洞鞋"],
         ["skechers", 299, 599, "Foamies 洞洞鞋"],
-        ["puma", 299, 599, "洞洞鞋"],
       ],
-      [
-        ["suicoke", 1200, 2400, "Bower 机能洞洞鞋"],
-        ["hoka", 590, 1190, "Ora Recovery 恢复鞋"],
-        ["mephisto", 990, 1990, "皮质洞洞鞋"],
-      ]
+      []
     ),
   },
   {
@@ -366,15 +292,9 @@ export const FOOTWEAR: ProductDraft[] = [
       [
         ["nike", 199, 499, "Benassi / 运动拖鞋"],
         ["adidas", 199, 499, "Adilette 拖鞋"],
-        ["teva", 299, 599, "速干户外拖鞋"],
         ["skechers", 199, 399, "记忆棉拖鞋"],
       ],
-      [
-        ["suicoke", 990, 1990, "机能凉拖"],
-        ["mephisto", 990, 1990, "皮毛一体拖鞋"],
-        ["agsandals", 1200, 2400, "手工皮拖鞋"],
-        ["hoka", 590, 1190, "Ora Recovery 恢复拖鞋"],
-      ]
+      []
     ),
   },
   {
@@ -390,19 +310,12 @@ export const FOOTWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["decathlon", 99, 249, "防滑雨靴"],
-        ["camel", 149, 349, "中筒防滑雨靴"],
         ["hotwind", 129, 299, "短筒切尔西雨靴"],
       ],
       [
-        ["timberland", 899, 1799, "防水雨靴"],
         ["crocs", 399, 799, "雨靴"],
-        ["belle", 499, 1099, "切尔西雨靴"],
       ],
-      [
-        ["hunter", 990, 1990, "Original 短筒雨靴"],
-        ["barbour", 990, 1990, "Wellies 防水雨靴"],
-        ["mephisto", 990, 1990, "防水雨靴"],
-      ]
+      []
     ),
   },
 ];

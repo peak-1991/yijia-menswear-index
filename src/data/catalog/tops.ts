@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 上装：T恤、衬衫、Polo、针织衫、羊绒衫、开衫、卫衣与马甲
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const TOPS: ProductDraft[] = [
   {
     id: "t-shirt",
@@ -15,19 +20,13 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 59, 149, "U 系列 / Supima 棉 T"],
-        ["gu", 49, 129, "重磅 / 印花 T"],
         ["semir", 49, 129, "新疆棉基础 T"],
       ],
       [
         ["zara", 99, 259, "重磅 / 罗纹 T"],
-        ["cos", 150, 390, "有机棉 / 重磅 T"],
         ["tommy", 290, 590, "Flag 刺绣棉质 T"],
       ],
-      [
-        ["ralphlauren", 490, 990, "Polo 棉质 T"],
-        ["theory", 600, 1200, "有机棉 / 丝棉 T"],
-        ["johnsmedley", 700, 1400, "海岛棉 T"],
-      ]
+      []
     ),
   },
   {
@@ -43,21 +42,13 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 79, 199, "Supima 棉长袖 T"],
-        ["gu", 79, 169, "重磅长袖 T"],
         ["semir", 59, 159, "纯棉打底长袖 T"],
-        ["yanxuan", 79, 199, "长绒棉长袖 T"],
       ],
       [
-        ["cos", 190, 390, "有机棉长袖 T"],
-        ["massimodutti", 199, 399, "重磅棉长袖 T"],
         ["champion", 199, 399, "重磅长袖 T"],
         ["tommy", 290, 590, "长袖棉质 T"],
       ],
-      [
-        ["ralphlauren", 490, 990, "Polo 长袖棉 T"],
-        ["theory", 500, 1100, "弹力棉长袖 T"],
-        ["sunspel", 600, 1200, "长绒棉长袖 T"],
-      ]
+      []
     ),
   },
   {
@@ -77,15 +68,9 @@ export const TOPS: ProductDraft[] = [
         ["semir", 99, 259, "通勤免烫衬衫"],
       ],
       [
-        ["massimodutti", 299, 599, "府绸 / 牛津纺衬衫"],
         ["youngor", 299, 699, "DP 免烫衬衫"],
-        ["g2000", 299, 599, "修身商务衬衫"],
       ],
-      [
-        ["brooksbrothers", 699, 1500, "Supima 免烫衬衫"],
-        ["ralphlauren", 890, 1900, "牛津纺衬衫"],
-        ["theory", 1200, 2500, "弹力府绸衬衫"],
-      ]
+      []
     ),
   },
   {
@@ -101,22 +86,15 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 99, 249, "牛津纺 / 法兰绒衬衫"],
-        ["gu", 99, 199, "宽松水洗衬衫"],
         ["semir", 79, 199, "格子休闲衬衫"],
         ["hotwind", 99, 229, "休闲长袖衬衫"],
       ],
       [
         ["zara", 199, 399, "水洗棉 / 亚麻衬衫"],
-        ["cos", 390, 790, "亚麻 / 有机棉衬衫"],
         ["tommy", 490, 990, "牛津纺衬衫"],
         ["lacoste", 590, 1190, "牛津纺衬衫"],
       ],
-      [
-        ["ralphlauren", 790, 1690, "牛津纺 / 法兰绒衬衫"],
-        ["sandro", 1500, 2900, "法式休闲衬衫"],
-        ["ami", 1500, 2900, "牛津纺衬衫"],
-        ["theory", 1200, 2500, "亚麻混纺衬衫"],
-      ]
+      []
     ),
   },
   {
@@ -132,20 +110,13 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 149, 299, "水洗牛仔衬衫"],
-        ["gu", 129, 249, "宽松牛仔衬衫"],
         ["semir", 99, 229, "经典牛仔衬衫"],
       ],
       [
         ["levis", 299, 599, "Barstow 西部牛仔衬衫"],
-        ["lee", 299, 599, "水洗牛仔衬衫"],
-        ["gstar", 599, 1199, "立体剪裁牛仔衬衫"],
         ["jackjones", 259, 499, "水洗牛仔衬衫"],
       ],
-      [
-        ["nudie", 1200, 2200, "丹宁衬衫"],
-        ["acne", 1500, 2800, "水洗丹宁衬衫"],
-        ["apc", 1200, 2300, "丹宁衬衫"],
-      ]
+      []
     ),
   },
   {
@@ -161,19 +132,13 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 99, 199, "珠地棉 Polo"],
-        ["gu", 79, 169, "宽松珠地 Polo"],
         ["hla", 129, 299, "商务翻领 Polo"],
       ],
       [
         ["lacoste", 590, 1290, "L.12.12 珠地 Polo"],
         ["tommy", 390, 790, "Flag 刺绣 Polo"],
-        ["massimodutti", 299, 599, "丝光棉 Polo"],
       ],
-      [
-        ["ralphlauren", 790, 1690, "Polo 经典珠地 / 羊绒 Polo"],
-        ["theory", 1200, 2500, "丝光棉 / 羊毛 Polo"],
-        ["sunspel", 1100, 2300, "海岛棉 / 珠地 Polo"],
-      ]
+      []
     ),
   },
   {
@@ -189,19 +154,11 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "美丽诺羊毛 / 羊绒混纺"],
-        ["gu", 149, 299, "圆领针织衫"],
-        ["yanxuan", 169, 399, "美丽诺羊毛衫"],
       ],
       [
-        ["cos", 490, 990, "美丽诺 / 羊绒混纺"],
-        ["massimodutti", 399, 899, "羊毛 / 羊绒针织"],
         ["lacoste", 790, 1490, "棉质 / 羊毛针织衫"],
       ],
-      [
-        ["theory", 1200, 2800, "羊绒混纺针织衫"],
-        ["ralphlauren", 1290, 2900, "Polo 羊毛 / 羊绒针织"],
-        ["johnsmedley", 1800, 3500, "美丽诺 / 海岛棉针织"],
-      ]
+      []
     ),
   },
   {
@@ -217,20 +174,12 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "美丽诺羊毛高领毛衣"],
-        ["gu", 149, 299, "半高领针织衫"],
-        ["yanxuan", 199, 399, "美丽诺半高领毛衣"],
       ],
       [
-        ["cos", 490, 990, "美丽诺高领毛衣"],
-        ["massimodutti", 399, 899, "高领羊毛毛衣"],
         ["lacoste", 790, 1490, "羊毛高领针织衫"],
         ["tommy", 590, 1290, "高领羊毛混纺毛衣"],
       ],
-      [
-        ["theory", 1200, 2800, "羊绒混纺高领毛衣"],
-        ["ralphlauren", 1290, 2900, "Polo 羊绒高领毛衣"],
-        ["johnsmedley", 1800, 3500, "美丽诺高领毛衣"],
-      ]
+      []
     ),
   },
   {
@@ -246,20 +195,12 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 499, 799, "100% 羊绒圆领毛衣"],
-        ["gu", 299, 599, "羊绒混纺毛衣"],
-        ["yanxuan", 399, 799, "100% 羊绒衫"],
       ],
       [
-        ["cos", 890, 1790, "羊绒圆领毛衣"],
-        ["massimodutti", 799, 1690, "羊绒混纺毛衣"],
         ["lacoste", 990, 1990, "羊绒混纺针织衫"],
         ["tommy", 890, 1890, "羊绒混纺毛衣"],
       ],
-      [
-        ["theory", 2000, 4500, "羊绒圆领毛衣"],
-        ["ralphlauren", 2290, 4900, "Polo 羊绒毛衣"],
-        ["johnsmedley", 2400, 4800, "羊绒针织衫"],
-      ]
+      []
     ),
   },
   {
@@ -275,19 +216,11 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "美丽诺 / 棉质开衫"],
-        ["gu", 149, 299, "V 领针织开衫"],
-        ["yanxuan", 199, 399, "羊毛混纺开衫"],
       ],
       [
-        ["cos", 590, 1290, "美丽诺羊毛开衫"],
-        ["massimodutti", 499, 1090, "羊毛混纺开衫"],
         ["lacoste", 890, 1690, "棉质针织开衫"],
       ],
-      [
-        ["theory", 1500, 3200, "羊绒混纺开衫"],
-        ["ralphlauren", 1590, 3490, "Polo 羊毛 / 羊绒开衫"],
-        ["johnsmedley", 1900, 3800, "美丽诺羊毛开衫"],
-      ]
+      []
     ),
   },
   {
@@ -303,19 +236,13 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 149, 299, "重磅 / 连帽卫衣"],
-        ["gu", 129, 249, "宽松卫衣"],
         ["semir", 99, 259, "基础连帽卫衣"],
       ],
       [
         ["zara", 199, 399, "重磅连帽卫衣"],
         ["champion", 299, 599, "Reverse Weave 卫衣"],
-        ["peacebird", 329, 699, "廓形连帽卫衣"],
       ],
-      [
-        ["ralphlauren", 990, 1990, "Polo 连帽卫衣"],
-        ["ami", 1800, 3200, "Ami de Coeur 卫衣"],
-        ["stoneisland", 2200, 4500, "成衣染色卫衣"],
-      ]
+      []
     ),
   },
   {
@@ -331,19 +258,11 @@ export const TOPS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 149, 299, "V 领针织马甲"],
-        ["gu", 129, 249, "宽松针织马甲"],
-        ["yanxuan", 159, 329, "羊毛混纺马甲"],
       ],
       [
         ["zara", 199, 399, "V 领针织马甲"],
-        ["cos", 390, 790, "美丽诺羊毛马甲"],
-        ["massimodutti", 299, 599, "羊毛混纺马甲"],
       ],
-      [
-        ["ralphlauren", 890, 1890, "Polo 羊毛 / 羊绒马甲"],
-        ["theory", 900, 1900, "羊绒混纺马甲"],
-        ["johnsmedley", 1200, 2400, "美丽诺羊毛马甲"],
-      ]
+      []
     ),
   },
 ];

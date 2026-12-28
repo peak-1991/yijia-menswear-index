@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 裤装：牛仔裤、休闲裤、西裤、工装裤、运动裤、短裤与功能裤
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const BOTTOMS: ProductDraft[] = [
   {
     id: "jeans",
@@ -15,19 +20,12 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "赤耳 / 弹力修身牛仔裤"],
-        ["gu", 149, 299, "直筒 / 阔腿牛仔裤"],
         ["semir", 99, 259, "弹力牛仔裤"],
       ],
       [
         ["levis", 499, 999, "501 / 511 经典牛仔裤"],
-        ["lee", 399, 899, "101 / 修身牛仔裤"],
-        ["gstar", 899, 1699, "3D 丹宁牛仔裤"],
       ],
-      [
-        ["acne", 2000, 4000, "1997 / 直筒牛仔裤"],
-        ["apc", 1500, 2800, "Petit New Standard"],
-        ["nudie", 1200, 2200, "Lean Dean 有机丹宁"],
-      ]
+      []
     ),
   },
   {
@@ -44,18 +42,11 @@ export const BOTTOMS: ProductDraft[] = [
       [
         ["uniqlo", 149, 299, "Smart 九分裤 / 弹力卡其裤"],
         ["hla", 159, 359, "弹力休闲裤"],
-        ["gu", 149, 299, "直筒卡其裤"],
       ],
       [
-        ["dockers", 399, 799, "Alpha 卡其裤"],
-        ["massimodutti", 399, 799, "修身休闲裤"],
         ["joeone", 399, 899, "弹力休闲裤"],
       ],
-      [
-        ["theory", 1500, 2800, "Zaine 弹力休闲裤"],
-        ["ralphlauren", 1290, 2500, "Polo 斜纹卡其裤"],
-        ["incotex", 2500, 5000, "意大利修身休闲裤"],
-      ]
+      []
     ),
   },
   {
@@ -77,13 +68,8 @@ export const BOTTOMS: ProductDraft[] = [
       [
         ["joeone", 399, 899, "羊毛混纺西裤"],
         ["youngor", 499, 999, "免烫羊毛西裤"],
-        ["g2000", 499, 999, "修身商务西裤"],
       ],
-      [
-        ["suitsupply", 1200, 2500, "Brescia 羊毛西裤"],
-        ["theory", 1500, 2800, "弹力羊毛西裤"],
-        ["brooksbrothers", 1200, 2500, "经典羊毛西裤"],
-      ]
+      []
     ),
   },
   {
@@ -100,19 +86,11 @@ export const BOTTOMS: ProductDraft[] = [
       [
         ["hla", 199, 399, "直筒多袋工装裤"],
         ["semir", 169, 359, "束脚工装裤"],
-        ["camel", 199, 399, "户外工装裤"],
       ],
       [
-        ["carhartt", 499, 999, "工装直筒裤"],
-        ["gstar", 599, 1290, "立体剪裁工装裤"],
         ["jackjones", 399, 799, "束脚工装裤"],
-        ["dickies", 299, 699, "874 工装裤"],
       ],
-      [
-        ["stoneisland", 2200, 4500, "成衣染色工装裤"],
-        ["ralphlauren", 1290, 2590, "Polo 棉质工装裤"],
-        ["incotex", 2200, 4500, "意大利产工装裤"],
-      ]
+      []
     ),
   },
   {
@@ -128,7 +106,6 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 149, 299, "束脚运动裤 / 卫裤"],
-        ["gu", 129, 249, "宽松束脚裤"],
         ["decathlon", 99, 249, "基础训练长裤"],
       ],
       [
@@ -136,11 +113,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["adidas", 299, 699, "Essentials 束脚裤"],
         ["champion", 299, 599, "Reverse Weave 卫裤"],
       ],
-      [
-        ["lululemon", 750, 1500, "ABC / 训练束脚裤"],
-        ["ralphlauren", 890, 1890, "Polo 抓绒束脚裤"],
-        ["stoneisland", 1800, 3500, "成衣染色束脚裤"],
-      ]
+      []
     ),
   },
   {
@@ -156,19 +129,15 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["anta", 129, 299, "针织直筒运动裤"],
-        ["lining", 129, 299, "速干运动长裤"],
         ["xtep", 99, 249, "针织运动裤"],
         ["decathlon", 79, 199, "基础训练长裤"],
       ],
       [
         ["nike", 299, 699, "Dri-FIT 运动长裤"],
         ["adidas", 299, 699, "三条纹运动长裤"],
-        ["puma", 299, 699, "T7 运动长裤"],
         ["underarmour", 299, 699, "训练运动长裤"],
       ],
       [
-        ["lululemon", 750, 1500, "ABC / 训练长裤"],
-        ["onrunning", 790, 1490, "运动长裤"],
         ["descente", 990, 1990, "针织运动长裤"],
       ]
     ),
@@ -186,7 +155,6 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 99, 199, "棉质 / 速干短裤"],
-        ["gu", 99, 199, "工装短裤"],
         ["semir", 79, 169, "休闲五分裤"],
       ],
       [
@@ -194,11 +162,7 @@ export const BOTTOMS: ProductDraft[] = [
         ["levis", 299, 599, "501 丹宁短裤"],
         ["lacoste", 390, 790, "珠地棉短裤"],
       ],
-      [
-        ["ralphlauren", 690, 1490, "Polo 棉质短裤"],
-        ["incotex", 1200, 2500, "意大利产短裤"],
-        ["theory", 900, 1800, "尼龙通勤短裤"],
-      ]
+      []
     ),
   },
   {
@@ -214,21 +178,14 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["decathlon", 59, 149, "速干沙滩短裤"],
-        ["gu", 79, 169, "印花沙滩裤"],
         ["hotwind", 79, 199, "速干沙滩裤"],
-        ["camel", 69, 159, "户外速干短裤"],
       ],
       [
-        ["speedo", 199, 459, "速干沙滩裤"],
         ["lacoste", 390, 790, "印花沙滩裤"],
         ["tommy", 390, 790, "Flag 印花沙滩裤"],
         ["zara", 129, 299, "印花沙滩裤"],
       ],
-      [
-        ["ralphlauren", 690, 1490, "Polo 印花沙滩裤"],
-        ["sandro", 990, 1900, "印花沙滩裤"],
-        ["theory", 900, 1800, "速干沙滩短裤"],
-      ]
+      []
     ),
   },
   {
@@ -244,20 +201,12 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 149, 299, "灯芯绒直筒裤"],
-        ["gu", 129, 249, "灯芯绒阔腿裤"],
         ["semir", 99, 229, "灯芯绒休闲裤"],
       ],
       [
-        ["massimodutti", 399, 799, "灯芯绒直筒裤"],
-        ["dockers", 299, 599, "灯芯绒休闲裤"],
         ["levis", 299, 599, "灯芯绒 501 裤型"],
-        ["cos", 490, 990, "灯芯绒阔腿裤"],
       ],
-      [
-        ["incotex", 2200, 4500, "意大利灯芯绒休闲裤"],
-        ["theory", 1200, 2500, "灯芯绒直筒裤"],
-        ["ralphlauren", 1290, 2590, "Polo 灯芯绒裤"],
-      ]
+      []
     ),
   },
   {
@@ -275,19 +224,12 @@ export const BOTTOMS: ProductDraft[] = [
         ["uniqlo", 149, 299, "加绒保暖长裤"],
         ["hla", 159, 359, "加绒商务休闲裤"],
         ["semir", 99, 259, "加绒直筒休闲裤"],
-        ["yanxuan", 129, 299, "加绒休闲裤"],
       ],
       [
         ["joeone", 299, 699, "加绒羊毛休闲裤"],
-        ["dockers", 299, 699, "加绒卡其裤"],
         ["jackjones", 299, 599, "加绒束脚裤"],
-        ["peacebird", 299, 699, "加绒直筒裤"],
       ],
-      [
-        ["theory", 1200, 2500, "加绒羊毛长裤"],
-        ["ralphlauren", 1290, 2590, "Polo 抓绒长裤"],
-        ["incotex", 2200, 4500, "意大利加绒休闲裤"],
-      ]
+      []
     ),
   },
   {
@@ -302,20 +244,13 @@ export const BOTTOMS: ProductDraft[] = [
     tip: "城市通勤选 2.5L 轻量防水裤即可；真户外看 3L 硬壳、侧拉链与雪裙。日常穿可选可拆卸或修身版型，避免过于宽大。",
     offers: offers(
       [
-        ["camel", 199, 499, "三合一防风防水冲锋裤"],
         ["decathlon", 149, 399, "MH500 防水徒步裤"],
-        ["toread", 199, 499, "防风防水冲锋裤"],
       ],
       [
-        ["thenorthface", 599, 1199, "DryVent 防水冲锋裤"],
         ["columbia", 499, 999, "Omni-Tech 冲锋裤"],
         ["kailas", 599, 1290, "Mont 系列硬壳裤"],
-        ["pelliot", 399, 899, "防水冲锋裤"],
       ],
       [
-        ["arcteryx", 2500, 5000, "Beta / Gamma 硬壳裤"],
-        ["mammut", 1800, 3600, "Nordwand 硬壳裤"],
-        ["patagonia", 1500, 3000, "Torrentshell 防水裤"],
         ["descente", 1299, 2799, "滑雪冲锋裤"],
       ]
     ),
@@ -333,22 +268,14 @@ export const BOTTOMS: ProductDraft[] = [
     offers: offers(
       [
         ["decathlon", 99, 249, "速干徒步长裤"],
-        ["camel", 129, 299, "户外速干裤"],
-        ["toread", 149, 349, "轻量速干长裤"],
         ["anta", 129, 299, "速干运动长裤"],
       ],
       [
-        ["thenorthface", 399, 899, "FlashDry 速干裤"],
         ["columbia", 299, 699, "Silver Ridge 速干裤"],
         ["kailas", 399, 899, "轻量速干裤"],
         ["underarmour", 299, 599, "训练速干裤"],
       ],
-      [
-        ["arcteryx", 1500, 3200, "Gamma 速干软壳裤"],
-        ["mammut", 1200, 2400, "速干软壳裤"],
-        ["patagonia", 990, 1990, "Quandary 速干裤"],
-        ["lululemon", 750, 1500, "ABC 速干长裤"],
-      ]
+      []
     ),
   },
   {
@@ -362,20 +289,12 @@ export const BOTTOMS: ProductDraft[] = [
     drivers: ["充绒量与蓬松度", "鹅绒 / 鸭绒", "外层面料防风防水", "版型"],
     tip: "日常通勤选修身直筒羽绒裤，避免臃肿；户外选带侧拉链与耐磨裤脚的款式。南方湿冷可选轻薄内胆款。",
     offers: offers(
-      [
-        ["yaya", 199, 499, "加厚羽绒裤"],
-        ["yaloo", 199, 499, "高腰保暖羽绒裤"],
-        ["snowflying", 299, 599, "户外羽绒裤"],
-        ["qianrengang", 199, 499, "加厚羽绒棉裤"],
-      ],
+      [],
       [
         ["bosideng", 499, 1099, "修身羽绒裤"],
-        ["thenorthface", 899, 1699, "羽绒保暖裤"],
         ["columbia", 599, 1199, "Omni-Heat 羽绒裤"],
       ],
       [
-        ["mammut", 1500, 3200, "鹅绒羽绒裤"],
-        ["arcteryx", 2200, 4500, "羽绒保暖裤"],
         ["descente", 1299, 2799, "滑雪羽绒裤"],
       ]
     ),

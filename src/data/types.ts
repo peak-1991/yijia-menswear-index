@@ -1,3 +1,5 @@
+/* ───────────────────────── 价格参考（核心） ───────────────────────── */
+
 export type TierId = "entry" | "mid" | "premium";
 
 export type CategoryId =
@@ -11,29 +13,10 @@ export type CategoryId =
   | "watches"
   | "sport";
 
-export type CityId =
-  | "dongguan"
-  | "guangzhou"
-  | "shenzhen"
-  | "hongkong"
-  | "shanghai"
-  | "beijing"
-  | "hangzhou"
-  | "chengdu"
-  | "wuhan"
-  | "changsha";
+/** The site is scoped to Dongguan only. */
+export type CityId = "dongguan";
 
-export type QuarterId = "q1" | "q2" | "q3" | "q4";
-
-export type CampaignId =
-  | "regular"
-  | "clearance"
-  | "618"
-  | "double11"
-  | "double12"
-  | "newyear";
-
-/** Demand season of a product, used for the quarterly price factor. */
+/** 品类季节属性，仅用于图鉴标签，不参与价格计算。 */
 export type ProductSeason = "aw" | "ss" | "mid" | "all";
 
 export interface TierMeta {
@@ -44,11 +27,8 @@ export interface TierMeta {
   en: string;
   tagline: string;
   description: string;
-  /** Ordinal ramp step for light chart surfaces. Validated as a 3-step single-hue ramp. */
   color: string;
-  /** Ordinal ramp step for the dark hero card. Validated against its dark surface. */
   darkColor: string;
-  /** Very light wash used behind small labels. */
   soft: string;
 }
 
@@ -59,19 +39,33 @@ export interface CategoryMeta {
   blurb: string;
 }
 
+/** local = 东莞土生土长；present = 在东莞有真实门店；无 scope 的仅为原始品牌资料，不进入报价。 */
+export type BrandScope = "local" | "present";
+
 export interface Brand {
   id: string;
+  /** 展示名（中文名优先）。 */
   name: string;
+  /** 英文名 / 拉丁名。 */
+  en?: string;
   zh: string;
   origin: string;
   tier: TierId;
-  site: string;
-  note: string;
+  site?: string;
+  note?: string;
+  /* ── 东莞真实品牌信息（仅 scope 有值时存在） ── */
+  scope?: BrandScope;
+  founded?: string;
+  company?: string;
+  intro?: string;
+  lines?: string[];
+  localFootprint?: string;
+  sourceIds?: string[];
 }
 
 export interface BrandOffer {
   brandId: string;
-  /** National reference range in CNY, regular retail / common transaction price. */
+  /** Reference range in CNY before Dongguan factors. */
   price: [number, number];
   /** Representative product or line. */
   product: string;
@@ -83,19 +77,14 @@ export interface Product {
   name: string;
   en: string;
   unit: string;
-  /** Demand season used for the quarterly factor. */
   season: ProductSeason;
   blurb: string;
-  /** Factors that move price within this category. */
   drivers: string[];
-  /** Practical buying advice. */
   tip: string;
-  /** Local illustrative image under /public. Derived from the product id. */
   image: string;
   offers: Record<TierId, BrandOffer[]>;
 }
 
-/** Product definition before the image path is derived from the id. */
 export type ProductDraft = Omit<Product, "image">;
 
 export interface City {
@@ -103,10 +92,56 @@ export interface City {
   name: string;
   province: string;
   en: string;
-  /** City terminal-price factor by tier, normalised so the 10-city average is 1.00. */
+  /** 东莞终端价系数（相对公开零售参考基准 1.00），按入门 / 中端 / 高端。 */
   factors: Record<TierId, number>;
   tagline: string;
   note: string;
   tip: string;
   areas: string[];
+}
+
+/* ───────────────────────── 东莞真实信息 ───────────────────────── */
+
+export type VenueKind = "wholesale" | "mall" | "outlet" | "department";
+
+export interface Venue {
+  id: string;
+  name: string;
+  en?: string;
+  kind: VenueKind;
+  town: string;
+  address: string;
+  opened?: string;
+  scale?: string;
+  intro: string;
+  priceNote: string;
+  menswear: string[];
+  aliases?: string[];
+  sourceIds: string[];
+}
+
+export interface Store {
+  id: string;
+  brandId: string;
+  venueId?: string;
+  town: string;
+  place: string;
+  address: string;
+  sourceIds: string[];
+}
+
+export interface Source {
+  id: string;
+  name: string;
+  kind: string;
+  url?: string;
+  usage: string;
+  accessed: string;
+  note?: string;
+}
+
+export interface TownMeta {
+  name: string;
+  title: string;
+  intro: string;
 }

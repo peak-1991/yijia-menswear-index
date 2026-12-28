@@ -3,10 +3,9 @@
 import { ArrowRight, Info, MapPin } from "lucide-react";
 import { CitySelect, ItemSelect } from "@/components/selectors";
 import { Button } from "@/components/ui/button";
-import { BRANDS } from "@/data/brands";
+import { DONGGUAN_BRANDS } from "@/data/brands";
 import { CATEGORIES, PRODUCTS } from "@/data/catalog";
 import { CITIES } from "@/data/cities";
-import { CAMPAIGN_MAP, QUARTER_MAP, SEASONS } from "@/data/seasons";
 import { TIERS, TIER_LIST } from "@/data/tiers";
 import type { City, CityId, Product } from "@/data/types";
 import {
@@ -15,14 +14,12 @@ import {
   getLogAxis,
   logPosition,
   type ItemPricing,
-  type PriceScenario,
 } from "@/lib/pricing";
 
 interface HeroProps {
   city: City;
   item: Product;
   pricing: ItemPricing;
-  scenario: PriceScenario;
   onCityChange: (cityId: CityId) => void;
   onItemChange: (itemId: string) => void;
 }
@@ -30,15 +27,14 @@ interface HeroProps {
 const STATS = [
   { value: String(PRODUCTS.length), label: "细分品类" },
   { value: String(TIER_LIST.length), label: "价格档次" },
-  { value: String(BRANDS.length), label: "参考品牌" },
-  { value: String(CITIES.length), label: "样本城市" },
+  { value: String(DONGGUAN_BRANDS.length), label: "东莞在售品牌" },
+  { value: CITIES[0].name, label: "适配城市" },
 ];
 
 export function Hero({
   city,
   item,
   pricing,
-  scenario,
   onCityChange,
   onItemChange,
 }: HeroProps) {
@@ -46,14 +42,10 @@ export function Hero({
   const factors = TIER_LIST.map((tier) => city.factors[tier.id]);
   const minFactor = Math.min(...factors);
   const maxFactor = Math.max(...factors);
-  const quarter = QUARTER_MAP[scenario.quarter];
-  const campaign = CAMPAIGN_MAP[scenario.campaign];
-  const season = SEASONS[item.season];
-  const priceLabel =
-    campaign.id === "regular" ? "日常参考价" : `${campaign.name}到手参考价`;
+  const priceLabel = "近 3 个月到手参考价";
 
   return (
-    <section id="top" className="relative overflow-hidden">
+    <section className="relative overflow-hidden">
       <div
         className="hero-grid pointer-events-none absolute inset-0 opacity-70 [mask-image:linear-gradient(to_bottom,black,transparent_88%)]"
         aria-hidden="true"
@@ -73,7 +65,7 @@ export function Hero({
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
             <span className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-card/75 px-3 py-1.5 text-[11px] font-semibold text-ink shadow-[0_1px_0_rgba(30,27,23,0.03)]">
               <span className="size-1.5 rounded-full bg-camel" aria-hidden="true" />
-              2026 冬季刊
+              2026.12 更新
             </span>
             <span className="font-serif text-[15px] italic text-camel">
               The Menswear Price Index
@@ -104,10 +96,10 @@ export function Hero({
           </h1>
 
           <p className="mt-7 max-w-[34rem] text-pretty text-[15.5px] leading-8 text-muted-foreground sm:text-[16.5px]">
-            从优衣库到 Ralph Lauren，把男装拆成 {CATEGORIES.length} 大类、
-            {PRODUCTS.length} 个细分品类、{TIER_LIST.length} 个价格档次，再叠加东莞等{" "}
-            {CITIES.length} 座城市的终端价差，以及季度与 618 / 双11 / 双12
-            的折扣节奏。买之前，先知道它大概值多少。
+            从优衣库、海澜之家到迪桑特、比音勒芬，把男装拆成 {CATEGORIES.length}{" "}
+            大类、{PRODUCTS.length} 个细分品类；每个档位只采用在东莞有已核实门店的品牌，参考近 3
+            个月的公开零售价格，再按 {city.name} 城市系数折算成当地到手参考价。不再叠加季度系数与
+            618 / 双11 / 双12 活动折扣；某档暂无东莞在售样本时如实标注，不拿外地品牌充数。买之前，先知道它大概值多少。
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
@@ -125,16 +117,16 @@ export function Hero({
               variant="outline"
               className="h-12 rounded-full border-ink/15 bg-card/55 px-5 text-[14px] font-semibold text-ink hover:bg-card hover:text-ink"
             >
-              <a href="#cities">
+              <a href="#local-brands">
                 <MapPin className="size-4 text-camel" aria-hidden="true" />
-                查看东莞城市系数
+                看东莞真实品牌与门店
               </a>
             </Button>
           </div>
 
           <p className="mt-4 flex items-center gap-1.5 text-[11.5px] text-muted-foreground">
             <Info className="size-3.5 shrink-0" aria-hidden="true" />
-            无需登录 · 数据更新至 2026.12 · 每季度自动抓取公开样本 · 参考估算，非实时报价
+            无需登录 · 价格更新至 2026.12 · 参考价仅取东莞有店品牌 · 近 3 个月公开零售参考 × 东莞系数 · 非实时报价
           </p>
 
           <dl className="mt-9 grid max-w-xl grid-cols-2 gap-x-6 gap-y-5 border-t border-ink/10 pt-6 sm:grid-cols-4">
@@ -181,9 +173,9 @@ export function Hero({
               </div>
               <span
                 className="shrink-0 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-[10px] font-medium text-cream-muted"
-                title={`${quarter.months} · ${quarter.note}`}
+                title="到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数；不计季度与活动折扣"
               >
-                {quarter.name} {quarter.season} · {campaign.name}
+                近 3 个月参考 · 不计活动折扣
               </span>
             </div>
 
@@ -207,7 +199,7 @@ export function Hero({
                   htmlFor="hero-city"
                   className="mb-1.5 block text-[11px] font-medium text-cream-muted"
                 >
-                  选择城市
+                  城市（仅适配东莞）
                 </label>
                 <CitySelect
                   id="hero-city"
@@ -229,8 +221,8 @@ export function Hero({
                   </span>
                 </div>
                 <p className="mt-1.5 text-[11.5px] text-cream-muted">
-                  {city.name} · {priceLabel} · {season.name}季节系数{" "}
-                  {pricing.tiers[0].seasonFactor.toFixed(2)}× · 单位：{item.unit}
+                  {city.name} · {priceLabel} · 近 3 个月样本更新至 2026.12 · 单位：
+                  {item.unit}
                 </p>
               </div>
               <span className="shrink-0 rounded-full border border-camel-bright/25 bg-camel/15 px-2.5 py-1 text-[11px] font-medium text-camel-bright">
@@ -241,6 +233,30 @@ export function Hero({
             <div className="relative mt-4 space-y-3.5">
               {pricing.tiers.map((tierPricing) => {
                 const tier = TIERS[tierPricing.tier];
+                if (!tierPricing.available) {
+                  return (
+                    <div
+                      key={tierPricing.tier}
+                      className="grid grid-cols-[44px_minmax(0,1fr)_118px] items-center gap-2.5 sm:grid-cols-[52px_minmax(0,1fr)_128px] sm:gap-3"
+                    >
+                      <span className="text-[12px] font-medium text-cream-muted">
+                        {tier.short}
+                      </span>
+                      <div className="relative flex h-5 items-center">
+                        <div
+                          className="h-[3px] w-full rounded-full bg-white/[0.08]"
+                          aria-hidden="true"
+                        />
+                        <span className="absolute left-0 rounded-full bg-ink/90 px-1.5 text-[10px] text-cream-muted">
+                          暂无东莞在售样本
+                        </span>
+                      </div>
+                      <span className="text-right text-[11px] font-medium text-cream-muted">
+                        暂无参考
+                      </span>
+                    </div>
+                  );
+                }
                 const left = logPosition(tierPricing.range[0], axis.domain) * 100;
                 const right = logPosition(tierPricing.range[1], axis.domain) * 100;
                 const typical =
@@ -303,10 +319,15 @@ export function Hero({
             <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.045] px-4 py-3.5">
               <div>
                 <p className="text-[11px] text-cream-muted">
-                  入门 → 高端 · 中位价差
+                  {pricing.spread !== null &&
+                  pricing.availableTiers.length >= 2
+                    ? `${TIERS[pricing.availableTiers[0].tier].short} → ${TIERS[pricing.availableTiers[pricing.availableTiers.length - 1].tier].short} · 中位价差`
+                    : "有样本档位 · 中位价差"}
                 </p>
                 <p className="mt-0.5 text-[22px] font-bold leading-none tracking-tight text-cream">
-                  {formatMultiple(pricing.spread)}
+                  {pricing.spread !== null
+                    ? formatMultiple(pricing.spread)
+                    : "—"}
                 </p>
               </div>
               <Button

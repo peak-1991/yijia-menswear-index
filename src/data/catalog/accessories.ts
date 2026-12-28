@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 配饰：皮带、包袋、钱包卡包、围巾帽子、袜子手套、墨镜与领饰
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const ACCESSORIES: ProductDraft[] = [
   {
     id: "belt",
@@ -15,7 +20,6 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["hotwind", 79, 199, "基础牛皮 / PU 腰带"],
-        ["yanxuan", 69, 199, "头层牛皮自动扣腰带"],
         ["semir", 69, 169, "休闲针扣腰带"],
       ],
       [
@@ -25,8 +29,6 @@ export const ACCESSORIES: ProductDraft[] = [
       ],
       [
         ["coach", 690, 1500, "马车扣 / 双面皮带"],
-        ["montblanc", 1500, 3200, "大班系列皮带"],
-        ["boss", 790, 1800, "斜纹 / 牛皮腰带"],
       ]
     ),
   },
@@ -43,19 +45,13 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["hotwind", 129, 359, "通勤双肩包"],
-        ["yanxuan", 129, 399, "商务双肩包"],
-        ["jingzao", 99, 399, "轻量通勤双肩包"],
         ["decathlon", 79, 249, "运动双肩包"],
       ],
       [
-        ["samsonite", 499, 1299, "商务双肩包"],
-        ["americantourister", 299, 799, "旅行双肩包"],
         ["goldlion", 399, 999, "商务皮质双肩包"],
       ],
       [
-        ["tumi", 1500, 4500, "Alpha / Harrison 双肩包"],
         ["coach", 1500, 3500, "男士皮革双肩包"],
-        ["montblanc", 3000, 7000, "大班系列双肩包"],
       ]
     ),
   },
@@ -72,21 +68,15 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["hotwind", 99, 299, "通勤斜挎包"],
-        ["yanxuan", 99, 299, "头层牛皮斜挎包"],
-        ["jingzao", 79, 259, "轻量胸包"],
         ["semir", 79, 199, "帆布斜挎包"],
       ],
       [
         ["goldlion", 399, 999, "商务斜挎包"],
         ["tommy", 490, 990, "尼龙斜挎包"],
-        ["fossil", 399, 899, "皮质斜挎包"],
         ["jackjones", 199, 499, "机能斜挎包"],
       ],
       [
         ["coach", 1200, 2800, "皮革斜挎包"],
-        ["tumi", 1200, 3000, "机能斜挎包"],
-        ["montblanc", 2500, 5500, "大班系列斜挎包"],
-        ["boss", 1200, 2800, "尼龙斜挎包"],
       ]
     ),
   },
@@ -103,19 +93,12 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["hotwind", 129, 399, "商务手提包"],
-        ["yanxuan", 199, 499, "头层牛皮公文包"],
-        ["jingzao", 129, 399, "通勤手提包"],
       ],
       [
         ["goldlion", 499, 1299, "商务手提公文包"],
-        ["samsonite", 499, 1499, "商务公文包"],
-        ["fossil", 499, 1199, "皮质公文包"],
       ],
       [
-        ["tumi", 1800, 4500, "Alpha 公文包"],
         ["coach", 1800, 4000, "皮革公文包"],
-        ["montblanc", 3500, 7500, "大班系列公文包"],
-        ["boss", 1500, 3500, "皮革公文包"],
       ]
     ),
   },
@@ -132,18 +115,13 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["hotwind", 59, 159, "牛皮 / PU 短夹"],
-        ["yanxuan", 79, 199, "头层牛皮卡包"],
-        ["jingzao", 69, 199, "真皮短款钱包"],
       ],
       [
-        ["fossil", 299, 699, "牛皮短夹 / 卡包"],
         ["goldlion", 299, 699, "商务长夹"],
         ["tommy", 390, 790, "Flag 皮革卡包"],
       ],
       [
         ["coach", 690, 1500, "牛皮短夹 / 卡包"],
-        ["montblanc", 1500, 3200, "大班系列卡包"],
-        ["boss", 790, 1800, "牛皮短夹"],
       ]
     ),
   },
@@ -160,20 +138,15 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["hotwind", 39, 119, "牛皮卡包"],
-        ["yanxuan", 49, 129, "头层牛皮卡包"],
-        ["jingzao", 39, 119, "真皮卡包"],
         ["semir", 29, 89, "基础卡包"],
       ],
       [
-        ["fossil", 199, 459, "牛皮卡包"],
         ["goldlion", 199, 499, "商务卡包"],
         ["tommy", 290, 590, "Flag 皮革卡包"],
         ["ck", 190, 450, "皮革卡包"],
       ],
       [
         ["coach", 590, 1290, "牛皮卡包"],
-        ["montblanc", 1200, 2600, "大班系列卡包"],
-        ["boss", 590, 1290, "牛皮卡包"],
       ]
     ),
   },
@@ -190,19 +163,13 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 99, 249, "羊毛混纺围巾 / 针织围脖"],
-        ["yanxuan", 129, 299, "羊毛 / 羊绒混纺围巾"],
         ["semir", 79, 199, "针织围巾"],
       ],
       [
-        ["cos", 390, 890, "羊毛 / 羊绒混纺围巾"],
         ["lacoste", 390, 790, "针织 / 羊毛围巾"],
         ["tommy", 390, 790, "格纹羊毛围巾"],
       ],
-      [
-        ["ralphlauren", 690, 1590, "羊毛 / 羊绒围巾"],
-        ["johnsmedley", 790, 1690, "美丽诺羊毛围巾"],
-        ["acne", 1200, 2400, "羊毛 / 马海毛围巾"],
-      ]
+      []
     ),
   },
   {
@@ -219,7 +186,6 @@ export const ACCESSORIES: ProductDraft[] = [
       [
         ["hla", 49, 129, "纯棉棒球帽"],
         ["semir", 39, 109, "基础棒球帽"],
-        ["gu", 59, 129, "水洗棉棒球帽"],
         ["hotwind", 49, 129, "纯色棒球帽"],
       ],
       [
@@ -229,11 +195,7 @@ export const ACCESSORIES: ProductDraft[] = [
         ["newbalance", 199, 399, "运动棒球帽"],
         ["zara", 129, 299, "水洗棉棒球帽"],
       ],
-      [
-        ["ralphlauren", 390, 890, "Polo 棉质棒球帽"],
-        ["ami", 990, 1900, "Ami de Coeur 棒球帽"],
-        ["stoneisland", 990, 1900, "成衣染色棒球帽"],
-      ]
+      []
     ),
   },
   {
@@ -248,22 +210,15 @@ export const ACCESSORIES: ProductDraft[] = [
     tip: "选帽檐内置定型丝、可折叠收纳的款式；户外选带 UPF50+ 与防风绳的尼龙渔夫帽，日常选水洗棉更百搭。",
     offers: offers(
       [
-        ["camel", 59, 149, "户外防晒渔夫帽"],
         ["decathlon", 49, 129, "UPF50+ 渔夫帽"],
         ["semir", 39, 109, "水洗棉渔夫帽"],
         ["hotwind", 49, 129, "纯色渔夫帽"],
       ],
       [
-        ["thenorthface", 199, 399, "防晒渔夫帽"],
         ["columbia", 159, 359, "UPF50 渔夫帽"],
-        ["beneunder", 99, 229, "防晒渔夫帽"],
         ["mlb", 199, 399, "渔夫帽"],
       ],
-      [
-        ["ralphlauren", 390, 890, "Polo 棉质渔夫帽"],
-        ["stoneisland", 990, 1900, "成衣染色渔夫帽"],
-        ["patagonia", 299, 599, "Wavefarer 渔夫帽"],
-      ]
+      []
     ),
   },
   {
@@ -280,21 +235,14 @@ export const ACCESSORIES: ProductDraft[] = [
       [
         ["uniqlo", 59, 149, "羊毛混纺针织帽"],
         ["hla", 49, 129, "基础毛线帽"],
-        ["gu", 49, 129, "罗纹针织帽"],
         ["semir", 39, 109, "加绒针织帽"],
       ],
       [
-        ["cos", 190, 390, "美丽诺羊毛针织帽"],
         ["lacoste", 290, 590, "羊毛针织帽"],
         ["tommy", 290, 590, "针织毛线帽"],
         ["newbalance", 129, 299, "运动针织帽"],
       ],
-      [
-        ["ralphlauren", 390, 890, "Polo 羊毛 / 羊绒针织帽"],
-        ["johnsmedley", 490, 990, "美丽诺羊毛针织帽"],
-        ["acne", 990, 1900, "羊毛针织帽"],
-        ["stoneisland", 990, 1900, "成衣染色针织帽"],
-      ]
+      []
     ),
   },
   {
@@ -310,20 +258,14 @@ export const ACCESSORIES: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 19, 49, "精梳棉 / 羊毛混纺袜"],
-        ["yanxuan", 19, 59, "长绒棉中筒袜"],
         ["threegun", 15, 39, "棉质商务袜"],
-        ["langsha", 9, 29, "精梳棉商务袜"],
       ],
       [
         ["ck", 59, 149, "棉质 / 运动袜"],
         ["champion", 49, 129, "运动中筒袜"],
         ["lacoste", 59, 149, "珠地棉袜"],
       ],
-      [
-        ["johnsmedley", 150, 350, "海岛棉 / 羊毛袜"],
-        ["sunspel", 150, 350, "精梳棉袜"],
-        ["ralphlauren", 120, 290, "Polo 棉质袜"],
-      ]
+      []
     ),
   },
   {
@@ -340,20 +282,13 @@ export const ACCESSORIES: ProductDraft[] = [
       [
         ["uniqlo", 79, 199, "羊毛混纺触屏手套"],
         ["decathlon", 49, 149, "防风保暖手套"],
-        ["camel", 59, 159, "户外防风手套"],
         ["hotwind", 59, 159, "加绒触屏手套"],
       ],
       [
-        ["thenorthface", 199, 459, "Etip 触屏手套"],
         ["columbia", 159, 359, "防风保暖手套"],
-        ["ugg", 390, 790, "羊绒触屏手套"],
         ["lacoste", 290, 590, "羊毛手套"],
       ],
-      [
-        ["ralphlauren", 590, 1290, "羊绒手套"],
-        ["johnsmedley", 590, 1290, "美丽诺羊毛手套"],
-        ["barbour", 590, 1190, "皮革 / 油蜡手套"],
-      ]
+      []
     ),
   },
   {
@@ -370,18 +305,9 @@ export const ACCESSORIES: ProductDraft[] = [
       [
         ["uniqlo", 99, 249, "UV400 基础太阳镜"],
         ["decathlon", 79, 199, "运动偏光太阳镜"],
-        ["yanxuan", 129, 299, "板材 / 金属太阳镜"],
       ],
-      [
-        ["rayban", 890, 1890, "Wayfarer / Aviator 经典款"],
-        ["oakley", 790, 1690, "运动偏光太阳镜"],
-        ["fossil", 399, 899, "板材太阳镜"],
-      ],
-      [
-        ["gentlemonster", 1500, 2900, "板材太阳镜"],
-        ["persol", 1500, 2900, "649 / 手工板材"],
-        ["mykita", 2500, 4800, "薄钢 / 板材太阳镜"],
-      ]
+      [],
+      []
     ),
   },
   {
@@ -402,14 +328,9 @@ export const ACCESSORIES: ProductDraft[] = [
       ],
       [
         ["goldlion", 199, 499, "真丝提花领带"],
-        ["g2000", 159, 399, "商务真丝领带"],
         ["septwolves", 159, 399, "真丝领带"],
       ],
-      [
-        ["drakes", 690, 1500, "手工卷边真丝 / 羊毛领带"],
-        ["eton", 590, 1290, "真丝提花领带"],
-        ["canali", 790, 1600, "意式真丝领带"],
-      ]
+      []
     ),
   },
   {
@@ -431,14 +352,9 @@ export const ACCESSORIES: ProductDraft[] = [
       ],
       [
         ["goldlion", 129, 299, "真丝领结"],
-        ["g2000", 129, 299, "商务领结"],
         ["seven", 159, 359, "真丝提花领结"],
       ],
-      [
-        ["drakes", 490, 990, "手工真丝领结"],
-        ["eton", 390, 890, "真丝领结"],
-        ["canali", 590, 1190, "意式真丝领结"],
-      ]
+      []
     ),
   },
   {
@@ -455,18 +371,12 @@ export const ACCESSORIES: ProductDraft[] = [
       [
         ["hla", 59, 159, "金属袖扣"],
         ["romon", 69, 169, "商务袖扣"],
-        ["jingzao", 59, 159, "简约金属袖扣"],
       ],
       [
         ["goldlion", 199, 459, "珐琅袖扣"],
-        ["g2000", 159, 359, "商务袖扣"],
         ["seven", 199, 459, "珐琅袖扣"],
       ],
-      [
-        ["montblanc", 1200, 2800, "大班系列袖扣"],
-        ["drakes", 490, 990, "珐琅袖扣"],
-        ["boss", 590, 1290, "金属袖扣"],
-      ]
+      []
     ),
   },
 ];

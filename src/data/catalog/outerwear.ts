@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 外套：羽绒服、棉服、大衣、风衣、冲锋衣、皮衣与各类夹克
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const OUTERWEAR: ProductDraft[] = [
   {
     id: "down-jacket",
@@ -15,9 +20,7 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 399, 899, "高级轻型羽绒服"],
-        ["gu", 299, 699, "轻量连帽羽绒服"],
         ["hla", 399, 999, "鹅绒 / 鸭绒连帽羽绒服"],
-        ["yaya", 299, 899, "加厚连帽羽绒服"],
       ],
       [
         ["bosideng", 899, 2599, "城市轻户外鹅绒羽绒服"],
@@ -25,10 +28,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["gxg", 899, 1999, "鹅绒连帽羽绒服"],
       ],
       [
-        ["mammut", 2500, 5500, "Broad Peak / 鹅绒羽绒服"],
         ["descente", 2399, 5999, "滑雪 / 鹅绒羽绒服"],
-        ["arcteryx", 4500, 9000, "Thorium / Cerium 羽绒服"],
-        ["gofan", 2500, 6000, "黑金系列鹅绒服"],
       ]
     ),
   },
@@ -45,21 +45,14 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 299, 599, "PUFFTECH 科技棉服"],
-        ["gu", 249, 499, "连帽夹棉外套"],
         ["semir", 199, 499, "加厚连帽棉服"],
-        ["snowflying", 399, 899, "夹棉加厚棉衣"],
       ],
       [
         ["bosideng", 699, 1599, "加厚保暖棉服"],
-        ["peacebird", 599, 1299, "廓形夹棉棉服"],
         ["jackjones", 599, 1299, "连帽工装棉服"],
         ["gxg", 699, 1399, "立领夹棉外套"],
       ],
-      [
-        ["patagonia", 1500, 3200, "Isthmus / 保暖棉服"],
-        ["barbour", 1800, 3800, "Liddesdale 绗缝棉服"],
-        ["stoneisland", 3500, 7000, "成衣染色保暖棉服"],
-      ]
+      []
     ),
   },
   {
@@ -75,19 +68,12 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 599, 999, "羊毛混纺切斯特大衣"],
-        ["gu", 499, 899, "宽松羊毛混纺大衣"],
         ["hla", 699, 1299, "羊毛混纺中长款大衣"],
       ],
       [
-        ["cos", 1990, 3900, "双面羊毛 / 羊毛混纺大衣"],
-        ["massimodutti", 1590, 3290, "羊毛单排扣大衣"],
         ["zara", 999, 1999, "羊毛混纺长款大衣"],
       ],
-      [
-        ["theory", 4000, 8000, "双面羊毛大衣"],
-        ["sandro", 4500, 8500, "羊毛混纺廓形大衣"],
-        ["ralphlauren", 5000, 10000, "Polo 羊毛大衣"],
-      ]
+      []
     ),
   },
   {
@@ -103,19 +89,12 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 399, 899, "双排扣防泼水风衣"],
-        ["gu", 299, 699, "宽松长款风衣"],
         ["hla", 399, 899, "商务中长款风衣"],
       ],
       [
         ["zara", 599, 1499, "双排扣长款风衣"],
-        ["cos", 1290, 2490, "棉质廓形风衣"],
-        ["londonfog", 899, 1899, "经典防雨风衣"],
       ],
-      [
-        ["theory", 3500, 6500, "羊毛混纺 / 棉质风衣"],
-        ["sandro", 3500, 6500, "法式双排扣风衣"],
-        ["ralphlauren", 3900, 7900, "棉质嘎巴甸风衣"],
-      ]
+      []
     ),
   },
   {
@@ -130,18 +109,13 @@ export const OUTERWEAR: ProductDraft[] = [
     tip: "北方过冬看充绒量与防风裙；南方选可拆内胆的轻薄款。毛领多为貉子毛或仿毛，真毛溢价明显但需注意保养。",
     offers: offers(
       [
-        ["camel", 499, 1199, "加厚连帽派克大衣"],
-        ["toread", 599, 1299, "三合一防风派克"],
         ["decathlon", 499, 999, "防寒连帽派克"],
       ],
       [
         ["bosideng", 999, 2599, "极寒鹅绒派克"],
-        ["thenorthface", 1599, 2999, "McMurdo 派克大衣"],
         ["columbia", 1299, 2599, "Omni-Heat 派克"],
       ],
       [
-        ["mammut", 3500, 6500, "极地羽绒派克"],
-        ["arcteryx", 5000, 9500, "Therme / 长款羽绒派克"],
         ["descente", 2999, 5999, "滑雪派克大衣"],
       ]
     ),
@@ -158,20 +132,14 @@ export const OUTERWEAR: ProductDraft[] = [
     tip: "城市通勤看防水 ≥10,000mm、透湿 ≥8,000g 即可；真户外再追 3L 硬壳与专业线。入门档三合一适合偶尔出游，不必为城市穿着买顶配。",
     offers: offers(
       [
-        ["camel", 399, 999, "三合一冲锋衣"],
         ["decathlon", 299, 799, "MH500 防水硬壳"],
-        ["toread", 399, 999, "三合一防风防水冲锋衣"],
       ],
       [
-        ["thenorthface", 1299, 2499, "DryVent 冲锋衣"],
         ["columbia", 899, 1999, "Omni-Tech 三合一"],
         ["kailas", 1299, 2799, "Mont 系列硬壳"],
       ],
       [
-        ["arcteryx", 4500, 9000, "Beta / Zeta 硬壳"],
         ["descente", 2399, 4999, "滑雪硬壳夹克"],
-        ["mammut", 2499, 4999, "Nordwand 专业硬壳"],
-        ["patagonia", 2999, 5999, "Torrentshell 硬壳"],
       ]
     ),
   },
@@ -196,11 +164,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["jackjones", 799, 1899, "PU 皮飞行员夹克"],
         ["gxg", 899, 1999, "绵羊皮 / 仿皮夹克"],
       ],
-      [
-        ["allsaints", 2999, 5999, "绵羊皮机车夹克"],
-        ["theory", 5000, 9000, "小羊皮极简皮夹克"],
-        ["sandro", 4500, 8500, "小羊皮飞行员夹克"],
-      ]
+      []
     ),
   },
   {
@@ -216,20 +180,13 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "原色 / 水洗牛仔夹克"],
-        ["gu", 199, 349, "宽松牛仔夹克"],
         ["semir", 149, 329, "水洗牛仔外套"],
       ],
       [
         ["levis", 499, 999, "Trucker 经典牛仔夹克"],
-        ["lee", 399, 899, "101 牛仔夹克"],
-        ["gstar", 899, 1799, "立体剪裁牛仔夹克"],
         ["jackjones", 399, 799, "水洗牛仔夹克"],
       ],
-      [
-        ["acne", 2200, 4500, "Denim 牛仔夹克"],
-        ["nudie", 1500, 2900, "Billy 牛仔夹克"],
-        ["apc", 1500, 2800, "Jean 牛仔夹克"],
-      ]
+      []
     ),
   },
   {
@@ -245,7 +202,6 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "MA-1 飞行员夹克"],
-        ["gu", 199, 349, "短款棒球夹克"],
         ["hla", 299, 599, "立领棒球夹克"],
         ["hotwind", 199, 399, "休闲棒球服"],
       ],
@@ -255,11 +211,7 @@ export const OUTERWEAR: ProductDraft[] = [
         ["lacoste", 890, 1690, "运动棒球夹克"],
         ["zara", 299, 599, "飞行员夹克"],
       ],
-      [
-        ["ami", 1900, 3600, "Ami de Coeur 棒球夹克"],
-        ["theory", 2000, 3800, "羊毛飞行员夹克"],
-        ["sandro", 2500, 4800, "皮革棒球夹克"],
-      ]
+      []
     ),
   },
   {
@@ -275,21 +227,12 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "帆布工装夹克"],
-        ["gu", 199, 349, "多袋工装夹克"],
-        ["camel", 249, 499, "户外工装夹克"],
         ["semir", 169, 359, "水洗工装外套"],
       ],
       [
-        ["carhartt", 599, 1199, "Detroit / 密歇根工装夹克"],
-        ["dickies", 399, 799, "艾森豪威尔工装夹克"],
         ["levis", 499, 999, "帆布工装夹克"],
-        ["gstar", 799, 1599, "立体剪裁工装夹克"],
       ],
-      [
-        ["barbour", 2200, 4500, "Beaufort 油蜡工装夹克"],
-        ["stoneisland", 3500, 7000, "成衣染色工装夹克"],
-        ["ralphlauren", 1290, 2590, "Polo 帆布工装夹克"],
-      ]
+      []
     ),
   },
   {
@@ -309,15 +252,10 @@ export const OUTERWEAR: ProductDraft[] = [
         ["semir", 399, 799, "休闲单西"],
       ],
       [
-        ["g2000", 899, 1999, "修身商务单西"],
         ["youngor", 1299, 2999, "羊毛商务单西"],
         ["gxg", 799, 1599, "休闲廓形单西"],
       ],
-      [
-        ["suitsupply", 3500, 7000, "Havana 系列单西"],
-        ["theory", 4500, 8000, "弹力羊毛单西"],
-        ["brooksbrothers", 3500, 7000, "经典美式单西"],
-      ]
+      []
     ),
   },
   {
@@ -333,21 +271,13 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "摇粒绒 / 仿羊羔绒外套"],
-        ["gu", 199, 349, "羊羔绒夹克"],
         ["hotwind", 299, 599, "仿羊羔毛外套"],
         ["semir", 199, 399, "加厚羊羔绒外套"],
       ],
       [
-        ["ugg", 990, 1990, "羊羔毛外套 / 马甲"],
         ["zara", 399, 799, "仿羊羔毛廓形外套"],
-        ["peacebird", 499, 999, "羊羔绒外套"],
-        ["thenorthface", 899, 1799, "Osito 抓绒外套"],
       ],
-      [
-        ["allsaints", 2500, 4800, "羊羔毛飞行夹克"],
-        ["ralphlauren", 2500, 5500, "Polo 羊羔毛外套"],
-        ["sandro", 2500, 4800, "仿羊羔毛外套"],
-      ]
+      []
     ),
   },
   {
@@ -363,20 +293,13 @@ export const OUTERWEAR: ProductDraft[] = [
     offers: offers(
       [
         ["uniqlo", 199, 399, "高级轻型羽绒马甲"],
-        ["gu", 199, 349, "连帽羽绒马甲"],
-        ["yaya", 199, 499, "加厚羽绒马甲"],
-        ["snowflying", 299, 599, "立领羽绒马甲"],
       ],
       [
         ["bosideng", 499, 1099, "轻薄羽绒马甲"],
-        ["thenorthface", 899, 1699, "Nuptse 羽绒马甲"],
         ["columbia", 599, 1199, "Omni-Heat 羽绒马甲"],
         ["gxg", 499, 999, "商务羽绒马甲"],
       ],
       [
-        ["mammut", 1500, 3200, "鹅绒羽绒马甲"],
-        ["stoneisland", 2500, 5000, "成衣染色羽绒马甲"],
-        ["barbour", 1500, 3200, "绗缝羽绒马甲"],
         ["descente", 1299, 2799, "鹅绒羽绒马甲"],
       ]
     ),
@@ -395,19 +318,12 @@ export const OUTERWEAR: ProductDraft[] = [
       [
         ["decathlon", 99, 249, "UPF50+ 防晒皮肤衣"],
         ["uniqlo", 149, 299, "AIRism 防晒连帽外套"],
-        ["camel", 99, 259, "冰丝防晒衣"],
         ["anta", 129, 299, "凉感防晒外套"],
       ],
       [
-        ["beneunder", 159, 399, "冰丝防晒衣 / 披肩"],
-        ["pelliot", 199, 459, "UPF50+ 防晒皮肤衣"],
-        ["thenorthface", 499, 999, "FlashDry 防晒外套"],
         ["columbia", 399, 799, "防晒连帽外套"],
       ],
       [
-        ["arcteryx", 1800, 3600, "Cormac 防晒连帽衣"],
-        ["lululemon", 790, 1580, "防晒连帽外套"],
-        ["kolonsport", 890, 1690, "防晒皮肤衣"],
         ["descente", 990, 1990, "凉感防晒外套"],
       ]
     ),

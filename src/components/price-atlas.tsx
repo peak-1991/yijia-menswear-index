@@ -1,71 +1,67 @@
 "use client";
 
 import { useCallback, useMemo, useState } from "react";
-import { CitySection } from "@/components/city-section";
 import { Hero } from "@/components/hero";
+import { LocalBrandsSection } from "@/components/local-brands-section";
 import { PriceExplorer } from "@/components/price-explorer";
 import { ProductGallery } from "@/components/product-gallery";
+import { SearchSection } from "@/components/search-section";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SourcesSection } from "@/components/sources-section";
+import { StoresSection } from "@/components/stores-section";
+import { TiersSection } from "@/components/tiers-section";
+import { VenuesSection } from "@/components/venues-section";
 import { DEFAULT_ITEM_ID, PRODUCT_MAP } from "@/data/catalog";
 import { CITY_MAP, DEFAULT_CITY_ID } from "@/data/cities";
-import type { CityId } from "@/data/types";
-import {
-  DEFAULT_SCENARIO,
-  getItemPricing,
-  type PriceScenario,
-} from "@/lib/pricing";
+import { getItemPricing } from "@/lib/pricing";
 
 export function PriceAtlas() {
-  const [cityId, setCityId] = useState<CityId>(DEFAULT_CITY_ID);
   const [itemId, setItemId] = useState<string>(DEFAULT_ITEM_ID);
-  const [scenario, setScenario] = useState<PriceScenario>(DEFAULT_SCENARIO);
 
-  const city = CITY_MAP[cityId];
+  const city = CITY_MAP[DEFAULT_CITY_ID];
   const item = PRODUCT_MAP[itemId];
-  const pricing = useMemo(
-    () => getItemPricing(item, city, scenario),
-    [item, city, scenario],
-  );
+  const pricing = useMemo(() => getItemPricing(item, city), [item, city]);
 
-  const handleGallerySelect = useCallback((nextItemId: string) => {
+  /** 品类搜索 / 图鉴点击后：选中该品类并滚动到查价模块。 */
+  const handleProductSelect = useCallback((nextItemId: string) => {
     setItemId(nextItemId);
-    document
-      .getElementById("explorer")
-      ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    window.requestAnimationFrame(() => {
+      document
+        .getElementById("explorer")
+        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }, []);
+
+  const handleCityChange = useCallback(() => {
+    /* 站点仅适配东莞，保留原始组件接口 */
   }, []);
 
   return (
     <div id="top" className="min-h-screen bg-background">
-      <SiteHeader city={city} onCityChange={setCityId} />
+      <SiteHeader />
       <main>
         <Hero
           city={city}
           item={item}
           pricing={pricing}
-          scenario={scenario}
-          onCityChange={setCityId}
+          onCityChange={handleCityChange}
           onItemChange={setItemId}
         />
+        <SearchSection onSelectProduct={handleProductSelect} />
         <PriceExplorer
           city={city}
           item={item}
           pricing={pricing}
-          scenario={scenario}
-          onScenarioChange={setScenario}
-          onCityChange={setCityId}
+          onCityChange={handleCityChange}
           onItemChange={setItemId}
         />
-        <ProductGallery itemId={item.id} onSelect={handleGallerySelect} />
-        <CitySection
-          city={city}
-          item={item}
-          pricing={pricing}
-          scenario={scenario}
-          onCityChange={setCityId}
-        />
-        <SourcesSection scenario={scenario} />
+        <ProductGallery itemId={item.id} onSelect={handleProductSelect} />
+        <LocalBrandsSection />
+        <VenuesSection />
+        <StoresSection />
+        <TiersSection />
+        <SourcesSection />
       </main>
       <SiteFooter />
     </div>

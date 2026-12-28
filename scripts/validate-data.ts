@@ -1,265 +1,190 @@
-import fs from "node:fs";
-import path from "node:path";
-import { BRAND_MAP, BRANDS } from "../src/data/brands";
-import { CATEGORY_MAP, PRODUCTS } from "../src/data/catalog";
-import { CITIES } from "../src/data/cities";
-import { CAMPAIGNS, QUARTERS } from "../src/data/seasons";
-import { LATEST_SNAPSHOT } from "../src/data/snapshots";
-import { TIER_ORDER as TIER_IDS } from "../src/data/tiers";
-import type { TierId } from "../src/data/types";
-import { SEARCH_KEYWORDS } from "../worker/keywords";
-import { getItemPricing } from "../src/lib/pricing";
+/**
+ * 数据完整性校验：`npm run validate:data`
+ * 检查东莞男装品牌、商圈/市场/商场、门店与来源之间的引用关系。
+ */
+import { BRANDS, BRAND_MAP } from "../src/data/brands";
+import { PRODUCTS } from "../src/data/catalog";
+import { SOURCES, SOURCE_MAP } from "../src/data/sources";
+import { STORES } from "../src/data/stores";
+import { TIER_MAP } from "../src/data/tiers";
+import { TOWNS_META_LIST, TOWN_META } from "../src/data/towns";
+import { VENUES, VENUE_KIND_LABEL, VENUE_MAP } from "../src/data/venues";
+
+const DG_BRANDS = BRANDS.filter((brand) => brand.scope);
 
 const errors: string[] = [];
 const warnings: string[] = [];
 
-function fail(message: string) {
-  errors.push(message);
-}
-
-function warn(message: string) {
-  warnings.push(message);
-}
-
-/** Same definition as src/lib/pricing.ts: average of the two middle values for even counts. */
-function calcMedian(values: number[]): number {
-  const sorted = [...values].sort((a, b) => a - b);
-  const mid = Math.floor(sorted.length / 2);
-  return sorted.length % 2 === 0
-    ? (sorted[mid - 1] + sorted[mid]) / 2
-    : sorted[mid];
-}
-
-// ── Catalog integrity ──────────────────────────────────────────────
-const productIds = new Set<string>();
-const usedBrands = new Set<string>();
-
-for (const product of PRODUCTS) {
-  if (productIds.has(product.id)) fail(`Duplicate product id: ${product.id}`);
-  productIds.add(product.id);
-  if (!CATEGORY_MAP[product.categoryId]) {
-    fail(`${product.id}: unknown category ${product.categoryId}`);
+function checkUnique(label: string, ids: string[]) {
+  const seen = new Set<string>();
+  for (const id of ids) {
+    if (!id) errors.push(`${label}: 存在空 id`);
+    if (seen.has(id)) errors.push(`${label}: id 重复 → ${id}`);
+    seen.add(id);
   }
-  for (const tier of TIER_IDS) {
-    const offers = product.offers[tier];
-    if (!offers || offers.length < 3) {
-      fail(`${product.id}/${tier}: expected at least 3 offers`);
-      continue;
+}
+
+function checkSourceRefs(label: string, sourceIds: string[]) {
+  if (!sourceIds.length) errors.push(`${label}: 缺少来源`);
+  for (const id of sourceIds) {
+    if (!SOURCE_MAP[id]) errors.push(`${label}: 未知来源 → ${id}`);
+  }
+}
+
+checkUnique("brands", BRANDS.map((b) => b.id));
+checkUnique("venues", VENUES.map((v) => v.id));
+checkUnique("stores", STORES.map((s) => s.id));
+checkUnique("sources", SOURCES.map((s) => s.id));
+checkUnique("towns", TOWNS_META_LIST.map((t) => t.name));
+
+for (const brand of DG_BRANDS) {
+  if (!TIER_MAP[brand.tier]) errors.push(`brand ${brand.id}: 未知档次 ${brand.tier}`);
+  if (brand.scope === "local" && !brand.lines?.length) {
+    errors.push(`brand ${brand.id}: 本地品牌缺少男装品类标签`);
+  }
+  if (!brand.intro || brand.intro.length < 12) errors.push(`brand ${brand.id}: 简介过短`);
+  checkSourceRefs(`brand ${brand.id}`, brand.sourceIds ?? []);
+  if (brand.scope === "local" && !brand.localFootprint) {
+    errors.push(`brand ${brand.id}: 本地品牌缺少「在东莞的落点」`);
+  }
+}
+
+/* ── 价格参考核心：96 个品类、三档报价；只允许东莞有店品牌出现在报价里 ── */
+checkUnique("products", PRODUCTS.map((p) => p.id));
+const TIER_KEYS = ["entry", "mid", "premium"] as const;
+const tierCovered: Record<string, number> = { entry: 0, mid: 0, premium: 0 };
+const tierOffers: Record<string, number> = { entry: 0, mid: 0, premium: 0 };
+let totalOffers = 0;
+let fullyCoveredProducts = 0;
+let partialProducts = 0;
+for (const product of PRODUCTS) {
+  let coveredCount = 0;
+  for (const tier of TIER_KEYS) {
+    const offers = product.offers[tier] ?? [];
+    if (offers.length) {
+      coveredCount += 1;
+      tierCovered[tier] += 1;
+      tierOffers[tier] += offers.length;
     }
-    const seenInTier = new Set<string>();
     for (const offer of offers) {
-      const brand = BRAND_MAP[offer.brandId];
-      if (!brand) {
-        fail(`${product.id}/${tier}: unknown brand ${offer.brandId}`);
-        continue;
-      }
-      if (seenInTier.has(offer.brandId)) {
-        fail(`${product.id}/${tier}: duplicate brand ${offer.brandId}`);
-      }
-      seenInTier.add(offer.brandId);
-      usedBrands.add(offer.brandId);
-      if (brand.tier !== tier) {
-        fail(
-          `${product.id}/${tier}: brand ${brand.id} is filed under ${brand.tier}`,
+      totalOffers += 1;
+      if (!BRAND_MAP[offer.brandId]) {
+        errors.push(`product ${product.id}/${tier}: 未知品牌 ${offer.brandId}`);
+      } else if (!BRAND_MAP[offer.brandId].scope) {
+        errors.push(
+          `product ${product.id}/${tier}: 参考品牌 ${offer.brandId} 不是东莞有店/本地品牌，不应出现在报价中`,
         );
       }
-      if (
-        !Array.isArray(offer.price) ||
-        offer.price.length !== 2 ||
-        !(offer.price[0] > 0) ||
-        !(offer.price[1] >= offer.price[0])
-      ) {
-        fail(`${product.id}/${tier}/${brand.id}: invalid price ${offer.price}`);
-      }
+      const [low, high] = offer.price;
+      if (!(low > 0 && high >= low)) errors.push(`product ${product.id}/${tier}: 价格区间异常 ${offer.price}`);
     }
-    const mids = offers.map((o) => (o.price[0] + o.price[1]) / 2);
-    const median = calcMedian(mids);
-    if (tier !== "entry") {
-      const previous = TIER_IDS[TIER_IDS.indexOf(tier) - 1] as TierId;
-      const prevMids = product.offers[previous].map(
-        (o) => (o.price[0] + o.price[1]) / 2,
-      );
-      const prevMedian = calcMedian(prevMids);
-      if (median <= prevMedian) {
-        warn(
-          `${product.id}: ${tier} median (${median}) is not above ${previous} (${prevMedian})`,
+  }
+  if (coveredCount === 0) {
+    errors.push(`product ${product.id}: 没有任何东莞有店品牌的参考报价`);
+  } else if (coveredCount === TIER_KEYS.length) {
+    fullyCoveredProducts += 1;
+  } else {
+    partialProducts += 1;
+  }
+}
+
+const storesByBrand = new Map<string, number>();
+const storesByVenue = new Map<string, number>();
+const venueIds = new Set(VENUES.map((v) => v.id));
+const brandIds = new Set(BRANDS.map((b) => b.id));
+
+for (const store of STORES) {
+  if (!brandIds.has(store.brandId)) {
+    errors.push(`store ${store.id}: 未知品牌 ${store.brandId}`);
+  }
+  storesByBrand.set(store.brandId, (storesByBrand.get(store.brandId) ?? 0) + 1);
+  if (store.venueId) {
+    if (!venueIds.has(store.venueId)) {
+      errors.push(`store ${store.id}: 未知商场 ${store.venueId}`);
+    } else {
+      const venue = VENUE_MAP[store.venueId];
+      if (venue.town !== store.town) {
+        errors.push(
+          `store ${store.id}: town ${store.town} 与所在商场 ${venue.id} 的 town ${venue.town} 不一致`,
         );
       }
     }
+    storesByVenue.set(store.venueId, (storesByVenue.get(store.venueId) ?? 0) + 1);
+  }
+  if (!store.town || !TOWN_META[store.town]) {
+    errors.push(`store ${store.id}: 未登记的镇街 ${store.town}`);
+  }
+  if (!store.place || !store.address) errors.push(`store ${store.id}: 缺少门店名或地址`);
+  checkSourceRefs(`store ${store.id}`, store.sourceIds);
+}
+
+for (const brand of DG_BRANDS) {
+  if (brand.scope === "present" && !storesByBrand.get(brand.id)) {
+    errors.push(`brand ${brand.id}: 在东莞有门店的品牌必须有至少一条门店记录`);
+  }
+  if (brand.scope === "local" && !storesByBrand.get(brand.id)) {
+    warnings.push(`brand ${brand.id}: 本地品牌暂无已核实零售门店记录（在品牌卡说明落点）`);
+  }
+}
+for (const local of DG_BRANDS.filter((b) => b.scope === "local")) {
+  if (!local.company || !local.founded) {
+    errors.push(`local brand ${local.id}: 缺少公司或创立年份`);
   }
 }
 
-for (const brand of BRANDS) {
-  if (!usedBrands.has(brand.id)) {
-    fail(`Brand never used in catalog: ${brand.id}`);
+for (const venue of VENUES) {
+  if (!VENUE_KIND_LABEL[venue.kind]) errors.push(`venue ${venue.id}: 未知类型 ${venue.kind}`);
+  if (!venue.town || !TOWN_META[venue.town]) errors.push(`venue ${venue.id}: 未登记的镇街 ${venue.town}`);
+  if (!venue.menswear.length) errors.push(`venue ${venue.id}: 缺少男装关键词`);
+  checkSourceRefs(`venue ${venue.id}`, venue.sourceIds);
+  if (venue.kind !== "wholesale" && !storesByVenue.get(venue.id)) {
+    errors.push(`venue ${venue.id}: 商场/百货类场所至少应关联一家已核实男装门店`);
   }
-  if (!/^https?:\/\//.test(brand.site)) {
-    fail(`Brand ${brand.id}: site should be http(s)`);
-  }
-}
-
-const categoriesWithProducts = new Set(PRODUCTS.map((p) => p.categoryId));
-for (const categoryId of Object.keys(CATEGORY_MAP)) {
-  if (!categoriesWithProducts.has(categoryId as never)) {
-    fail(`Category has no products: ${categoryId}`);
+  if (venue.kind === "wholesale" && storesByVenue.get(venue.id)) {
+    warnings.push(`venue ${venue.id}: 批发市场关联了品牌门店，请确认是否需要`);
   }
 }
 
-// ── Illustrative images ────────────────────────────────────────────
-let imageCount = 0;
-let imageBytes = 0;
-for (const product of PRODUCTS) {
-  if (product.image !== `/products/${product.id}.jpg`) {
-    fail(`${product.id}: unexpected image path ${product.image}`);
+const referencedSources = new Set<string>();
+for (const brand of DG_BRANDS) (brand.sourceIds ?? []).forEach((id) => referencedSources.add(id));
+for (const venue of VENUES) venue.sourceIds.forEach((id) => referencedSources.add(id));
+for (const store of STORES) store.sourceIds.forEach((id) => referencedSources.add(id));
+for (const source of SOURCES) {
+  if (!referencedSources.has(source.id)) {
+    warnings.push(`source ${source.id}: 未被任何条目引用`);
   }
-  const file = path.join(process.cwd(), "public", product.image);
-  if (!fs.existsSync(file)) {
-    fail(`${product.id}: missing image ${file}`);
-    continue;
-  }
-  const size = fs.statSync(file).size;
-  imageBytes += size;
-  if (size < 5_000) fail(`${product.id}: image too small (${size} bytes)`);
-  if (size > 400_000) warn(`${product.id}: image is large (${Math.round(size / 1024)} KB)`);
-  imageCount += 1;
 }
 
-// ── Crawl keywords ─────────────────────────────────────────────────
-for (const product of PRODUCTS) {
-  const keyword = SEARCH_KEYWORDS[product.id];
-  if (!keyword || keyword.length < 2) {
-    fail(`${product.id}: missing crawl keyword in worker/keywords.ts`);
+const townsWithData = new Set<string>([
+  ...VENUES.map((v) => v.town),
+  ...STORES.map((s) => s.town),
+]);
+for (const town of TOWNS_META_LIST) {
+  if (!townsWithData.has(town.name)) {
+    warnings.push(`town ${town.name}: 没有关联的商场或门店`);
   }
-}
-for (const id of Object.keys(SEARCH_KEYWORDS)) {
-  if (!productIds.has(id)) fail(`worker/keywords.ts: unknown product id ${id}`);
 }
 
-// ── Bundled quarterly snapshot ─────────────────────────────────────
-const snapshot = LATEST_SNAPSHOT;
-let snapshotSamples = 0;
-let snapshotZero = 0;
-for (const product of PRODUCTS) {
-  const entry = snapshot.products[product.id];
-  if (!entry) {
-    fail(`snapshot ${snapshot.id}: missing product ${product.id}`);
-    continue;
-  }
-  snapshotSamples += entry.samples;
-  if (entry.samples === 0) snapshotZero += 1;
-  if (entry.samples > 0 && !entry.overall) {
-    fail(`snapshot ${snapshot.id}/${product.id}: samples without overall stats`);
-  }
-  if (entry.overall) {
-    const { n, min, median, max } = entry.overall;
-    if (n !== entry.samples) fail(`snapshot ${snapshot.id}/${product.id}: n ${n} ≠ samples ${entry.samples}`);
-    if (!(min <= median && median <= max)) fail(`snapshot ${snapshot.id}/${product.id}: invalid overall stats`);
-  }
-  for (const [tier, stats] of Object.entries(entry.byTier)) {
-    if (!stats) continue;
-    if (!(stats.min <= stats.median && stats.median <= stats.max)) {
-      fail(`snapshot ${snapshot.id}/${product.id}/${tier}: invalid tier stats`);
-    }
-  }
-  const tierTotal = Object.values(entry.byTier).reduce((sum, stats) => sum + (stats?.n ?? 0), 0);
-  if (tierTotal !== entry.matched) {
-    fail(`snapshot ${snapshot.id}/${product.id}: tier sample total ${tierTotal} ≠ matched ${entry.matched}`);
-  }
-}
-if (snapshotSamples !== snapshot.samples) {
-  fail(`snapshot ${snapshot.id}: product sample sum ${snapshotSamples} ≠ total ${snapshot.samples}`);
-}
-if (snapshot.keywords !== PRODUCTS.length) {
-  fail(`snapshot ${snapshot.id}: keywords ${snapshot.keywords} ≠ products ${PRODUCTS.length}`);
-}
-if (snapshot.keywordsDone > snapshot.keywords) {
-  fail(`snapshot ${snapshot.id}: keywordsDone ${snapshot.keywordsDone} > keywords ${snapshot.keywords}`);
-}
-if (!(QUARTERS.some((q) => q.id === snapshot.quarter))) {
-  fail(`snapshot ${snapshot.id}: unknown quarter ${snapshot.quarter}`);
-}
+const brandsWithStores = DG_BRANDS.filter((b) => storesByBrand.get(b.id)).length;
+const localCount = DG_BRANDS.filter((b) => b.scope === "local").length;
 
-// ── Scenario sanity: every quarter × campaign × city stays well-formed ──
-let scenarioChecks = 0;
-const orderWarnings = new Set<string>();
-for (const product of PRODUCTS) {
-  for (const quarter of QUARTERS) {
-    for (const campaign of CAMPAIGNS) {
-      for (const city of CITIES) {
-        const pricing = getItemPricing(product, city, {
-          quarter: quarter.id,
-          campaign: campaign.id,
-        });
-        scenarioChecks += 1;
-        for (const tierPricing of pricing.tiers) {
-          const label = `${product.id}/${quarter.id}/${campaign.id}/${city.id}/${tierPricing.tier}`;
-          if (!(tierPricing.combinedFactor > 0.2 && tierPricing.combinedFactor <= 1.1)) {
-            fail(`${label}: combined factor ${tierPricing.combinedFactor.toFixed(3)} out of range`);
-          }
-          if (!(tierPricing.range[0] > 0 && tierPricing.range[1] >= tierPricing.range[0])) {
-            fail(`${label}: invalid scenario range ${tierPricing.range}`);
-          }
-          if (!(tierPricing.typical >= tierPricing.range[0] && tierPricing.typical <= tierPricing.range[1])) {
-            fail(`${label}: typical ${tierPricing.typical} outside range ${tierPricing.range}`);
-          }
-        }
-        for (let i = 1; i < pricing.tiers.length; i += 1) {
-          if (pricing.tiers[i].typical <= pricing.tiers[i - 1].typical) {
-            orderWarnings.add(
-              `${product.id}/${quarter.id}/${campaign.id}: ${pricing.tiers[i].tier} typical not above ${pricing.tiers[i - 1].tier} in some cities`,
-            );
-          }
-        }
-      }
-    }
-  }
-}
-for (const message of orderWarnings) warn(message);
-
-// ── City factors ───────────────────────────────────────────────────
-if (CITIES.length !== 10) warn(`Expected 10 cities, found ${CITIES.length}`);
-for (const tier of TIER_IDS) {
-  const mean =
-    CITIES.reduce((acc, city) => acc + city.factors[tier], 0) / CITIES.length;
-  if (Math.abs(mean - 1) > 0.01) {
-    fail(`City factors for ${tier} average ${mean.toFixed(3)} (expected ≈ 1.00)`);
-  }
-  console.log(
-    `city mean ${tier.padEnd(7)} = ${mean.toFixed(3)} | ` +
-      CITIES.map((c) => `${c.name}:${c.factors[tier].toFixed(2)}`).join(" "),
-  );
-}
-
-const offerCount = PRODUCTS.reduce(
-  (sum, product) =>
-    sum + TIER_IDS.reduce((n, tier) => n + product.offers[tier].length, 0),
-  0,
-);
-
+console.log("── 衣价志 · 东莞男装数据校验 ──");
 console.log(
-  `\nSummary: ${PRODUCTS.length} products, ${offerCount} offers, ${BRANDS.length} brands (${usedBrands.size} used), ${CITIES.length} cities, ${Object.keys(CATEGORY_MAP).length} categories`,
+  `价格参考：${PRODUCTS.length} 个男装品类 · ${totalOffers} 条报价（只取东莞有店品牌）· ${fullyCoveredProducts} 个品类三档齐全，${partialProducts} 个品类部分档位暂无样本`,
 );
 console.log(
-  `Images: ${imageCount}/${PRODUCTS.length} present, ${(imageBytes / 1024 / 1024).toFixed(1)} MB total`,
+  `档位覆盖：入门 ${tierCovered.entry}/${PRODUCTS.length}（${tierOffers.entry} 条）· 中端 ${tierCovered.mid}/${PRODUCTS.length}（${tierOffers.mid} 条）· 高端 ${tierCovered.premium}/${PRODUCTS.length}（${tierOffers.premium} 条）`,
 );
-console.log(
-  `Snapshot: ${snapshot.id} · ${snapshot.keywordsDone}/${snapshot.keywords} keywords · ${snapshot.samples} samples · ${snapshot.matchedSamples} brand-matched · ${snapshotZero} product(s) with 0 samples`,
-);
-console.log(
-  `Scenarios: ${scenarioChecks} checks (${PRODUCTS.length} products × ${QUARTERS.length} quarters × ${CAMPAIGNS.length} campaigns × ${CITIES.length} cities)`,
-);
-for (const category of Object.values(CATEGORY_MAP)) {
-  const count = PRODUCTS.filter((p) => p.categoryId === category.id).length;
-  console.log(`  ${category.name.padEnd(5)} ${count} 个细分品类`);
-}
-
+console.log(`品牌库 ${BRANDS.length}（其中东莞真实品牌 ${DG_BRANDS.length}：本地 ${localCount}，在莞有门店 ${DG_BRANDS.length - localCount}；有门店记录 ${brandsWithStores}）`);
+console.log(`场所 ${VENUES.length}（${Object.entries(VENUE_KIND_LABEL).map(([k, v]) => `${v} ${VENUES.filter((x) => x.kind === k).length}`).join("，")}）`);
+console.log(`门店记录 ${STORES.length} · 镇街 ${townsWithData.size} · 来源 ${SOURCES.length}`);
 if (warnings.length) {
-  console.log("\nWarnings:");
-  for (const w of warnings) console.log(`  - ${w}`);
+  console.log(`\n提示 ${warnings.length} 条：`);
+  warnings.forEach((w) => console.log(`  · ${w}`));
 }
 if (errors.length) {
-  console.error("\nErrors:");
-  for (const e of errors) console.error(`  - ${e}`);
+  console.error(`\n✗ 校验失败，共 ${errors.length} 条错误：`);
+  errors.forEach((e) => console.error(`  · ${e}`));
   process.exit(1);
 }
-console.log("\nData validation passed.");
+console.log(`\n✓ 校验通过${warnings.length ? "（含提示项）" : ""}`);

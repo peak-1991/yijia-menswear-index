@@ -4,7 +4,6 @@ import { useState } from "react";
 import {
   ArrowRight,
   ChartNoAxesColumn,
-  Database,
   Info,
   MapPin,
   Table2,
@@ -26,28 +25,15 @@ import {
   CATEGORY_MAP,
   getProductsByCategory,
 } from "@/data/catalog";
-import {
-  CAMPAIGNS,
-  CAMPAIGN_MAP,
-  QUARTERS,
-  QUARTER_MAP,
-  SEASONS,
-} from "@/data/seasons";
-import {
-  LATEST_SNAPSHOT,
-  formatSnapshotDate,
-  getSnapshotProduct,
-} from "@/data/snapshots";
 import { TIERS, TIER_LIST } from "@/data/tiers";
-import type { CategoryId, City, CityId, Product } from "@/data/types";
+import type { CategoryId, City, CityId, Product, TierId } from "@/data/types";
 import {
   formatFactor,
   formatMultiple,
   formatPrice,
   formatRange,
+  type AvailableTierPricing,
   type ItemPricing,
-  type PriceScenario,
-  type TierPricing,
 } from "@/lib/pricing";
 import { cn } from "@/lib/utils";
 
@@ -57,8 +43,6 @@ interface PriceExplorerProps {
   city: City;
   item: Product;
   pricing: ItemPricing;
-  scenario: PriceScenario;
-  onScenarioChange: (scenario: PriceScenario) => void;
   onCityChange: (cityId: CityId) => void;
   onItemChange: (itemId: string) => void;
 }
@@ -67,22 +51,16 @@ export function PriceExplorer({
   city,
   item,
   pricing,
-  scenario,
-  onScenarioChange,
   onCityChange,
   onItemChange,
 }: PriceExplorerProps) {
   const [view, setView] = useState<CompareView>("chart");
   const category = CATEGORY_MAP[item.categoryId];
   const products = getProductsByCategory(item.categoryId);
-  const entryPricing = pricing.byTier.entry;
-  const premiumPricing = pricing.byTier.premium;
-  const largestTier = TIERS[pricing.largestStep.to];
-  const largestFromTier = TIERS[pricing.largestStep.from];
-  const quarter = QUARTER_MAP[scenario.quarter];
-  const campaign = CAMPAIGN_MAP[scenario.campaign];
-  const season = SEASONS[item.season];
-  const snapshot = getSnapshotProduct(item.id);
+  const lowestAvailable = pricing.availableTiers[0] ?? null;
+  const highestAvailable =
+    pricing.availableTiers[pricing.availableTiers.length - 1] ?? null;
+  const largestStep = pricing.largestStep;
 
   const handleCategoryChange = (nextCategory: CategoryId) => {
     if (nextCategory === item.categoryId) return;
@@ -97,7 +75,7 @@ export function PriceExplorer({
     >
       <div className="mx-auto max-w-[1240px] px-5 sm:px-8">
         <SectionHeading
-          index="01"
+          index="02"
           eyebrow="Price Ladder"
           title={
             <>
@@ -105,7 +83,7 @@ export function PriceExplorer({
               <span className="text-camel">看清三档价差</span>
             </>
           }
-          description="选择品类、城市、季度与活动，对比同一件单品在入门、中端、高端三档的参考价格带。到手参考价 = 全国基准价 × 城市系数 × 季节系数 × 活动系数。"
+          description="选择品类，查看同一件男装单品在入门、中端、高端三档的东莞到手参考价。每个档位只采用在东莞有已核实门店的品牌：到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数；不再叠加季度（应季 / 反季）系数，也不计 618 / 双11 / 双12 等活动折扣。某档暂无东莞在售样本时如实标注「暂无参考」，不拿外地品牌充数；门店可在下方清单中核对。"
         />
 
         {/* ── One filter card, scoping everything below ── */}
@@ -187,84 +165,14 @@ export function PriceExplorer({
             })}
           </div>
 
-          {/* ── Quarter × campaign scenario ── */}
-          <div className="mt-4 flex flex-col gap-3 border-t border-ink/[0.07] pt-4 xl:flex-row xl:items-center xl:justify-between">
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="shrink-0 text-[11px] font-medium text-muted-foreground">
-                季度
-              </span>
-              <div
-                className="no-scrollbar flex items-center gap-1 overflow-x-auto"
-                role="group"
-                aria-label="选择季度"
-              >
-                {QUARTERS.map((entry) => {
-                  const active = entry.id === scenario.quarter;
-                  return (
-                    <Button
-                      key={entry.id}
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      aria-pressed={active}
-                      title={`${entry.months} · ${entry.note}`}
-                      onClick={() =>
-                        onScenarioChange({ ...scenario, quarter: entry.id })
-                      }
-                      className={cn(
-                        "h-8 shrink-0 rounded-full px-3 text-[12.5px] font-medium text-muted-foreground hover:bg-ink/[0.06] hover:text-ink",
-                        active &&
-                          "bg-camel text-cream hover:bg-camel hover:text-cream",
-                      )}
-                    >
-                      {entry.name}
-                      <span
-                        className={cn(
-                          "ml-1 text-[10.5px] font-normal",
-                          active ? "text-cream/80" : "text-muted-foreground/80",
-                        )}
-                      >
-                        {entry.season}
-                      </span>
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="flex min-w-0 items-center gap-2">
-              <span className="shrink-0 text-[11px] font-medium text-muted-foreground">
-                活动
-              </span>
-              <div
-                className="no-scrollbar flex items-center gap-1 overflow-x-auto"
-                role="group"
-                aria-label="选择活动"
-              >
-                {CAMPAIGNS.map((entry) => {
-                  const active = entry.id === scenario.campaign;
-                  return (
-                    <Button
-                      key={entry.id}
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      aria-pressed={active}
-                      title={`${entry.timing} · ${entry.note}`}
-                      onClick={() =>
-                        onScenarioChange({ ...scenario, campaign: entry.id })
-                      }
-                      className={cn(
-                        "h-8 shrink-0 rounded-full px-3 text-[12.5px] font-medium text-muted-foreground hover:bg-ink/[0.06] hover:text-ink",
-                        active &&
-                          "bg-camel text-cream hover:bg-camel hover:text-cream",
-                      )}
-                    >
-                      {entry.name}
-                    </Button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* ── Price basis: recent 3 months, city factor only ── */}
+          <div className="mt-4 flex flex-col gap-2 border-t border-ink/[0.07] pt-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-[12px] leading-6 text-muted-foreground">
+              到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数；不计季度（应季 / 反季）系数，也不叠加 618 / 双11 / 双12 等活动折扣。
+            </p>
+            <span className="shrink-0 self-start rounded-full border border-ink/10 bg-background px-2.5 py-1 text-[10.5px] font-medium text-muted-foreground sm:self-auto">
+              价格口径：近 3 个月 · 更新至 2026.12
+            </span>
           </div>
         </div>
 
@@ -283,7 +191,7 @@ export function PriceExplorer({
                 className="aspect-[4/5] w-full object-cover"
               />
               <figcaption className="absolute bottom-2 left-2 rounded-full bg-ink/70 px-2 py-0.5 text-[9.5px] font-medium text-cream backdrop-blur-sm">
-                示意图 · {season.name}
+                示意图 · 非实拍
               </figcaption>
             </figure>
 
@@ -320,33 +228,17 @@ export function PriceExplorer({
                   </Badge>
                 ))}
               </div>
-              <div className="mt-4 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-[11.5px] leading-5 text-muted-foreground">
-                <span className="inline-flex items-center gap-1 rounded-full bg-sage/10 px-2 py-0.5 text-[10.5px] font-semibold text-ink/75">
-                  <Database className="size-3 text-camel" aria-hidden="true" />
-                  季度抓取样本
+              <p className="mt-4 text-[11.5px] leading-5 text-muted-foreground">
+                价格带只统计在东莞有已核实门店的品牌，按其近 3 个月公开零售参考区间整理，再乘东莞城市系数；不计季度与活动折扣。表中带
+                <span className="mx-1 inline-flex items-center rounded-full bg-sage/10 px-2 py-0.5 text-[10.5px] font-semibold text-ink/75">
+                  东莞有店
                 </span>
-                {snapshot && snapshot.overall ? (
-                  <span>
-                    「{snapshot.keyword}」{LATEST_SNAPSHOT.platformName}在售{" "}
-                    <strong className="font-semibold text-ink/80">
-                      {snapshot.samples}
-                    </strong>{" "}
-                    条，到手价{" "}
-                    {formatRange([snapshot.overall.min, snapshot.overall.max])}
-                    ，中位 {formatPrice(snapshot.overall.median)} ·{" "}
-                    {formatSnapshotDate(LATEST_SNAPSHOT.crawledAt)} 抓取
-                  </span>
-                ) : (
-                  <span>
-                    「{snapshot?.keyword ?? item.name}」本期暂无在售样本（
-                    {formatSnapshotDate(LATEST_SNAPSHOT.crawledAt)} 抓取）
-                  </span>
-                )}
-              </div>
+                标记的品牌均可在下方「东莞门店」清单中核对。暂无东莞在售样本的档位会标注「暂无参考」，不引用外地品牌报价替代。
+              </p>
             </div>
           </div>
 
-          {/* ── Scenario factor matrix ── */}
+          {/* ── City factor panel ── */}
           <div className="w-full shrink-0 rounded-2xl border border-ink/10 bg-card px-4 py-4 sm:w-auto sm:min-w-[300px]">
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-1.5 text-[12px] font-semibold text-ink">
@@ -368,14 +260,12 @@ export function PriceExplorer({
                   sideOffset={8}
                   className="max-w-[270px] rounded-xl bg-ink px-3 py-2.5 text-[11px] leading-5 text-cream"
                 >
-                  到手参考价 = 全国基准价 × 城市系数 × 季节系数 × 活动系数。城市系数按
-                  10 城均值 1.00 归一；季节系数按「{season.name}」在 {quarter.name}{" "}
-                  的需求估算；活动系数已按品类折扣敏感度调整。
+                  到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数。东莞系数按本地大众供给充足、奥莱与商场促销频繁校准；不再应用季度（应季 / 反季）系数，也不叠加 618、双11、双12 等活动折扣。
                 </TooltipContent>
               </Tooltip>
             </div>
 
-            <div className="mt-3 grid grid-cols-[46px_repeat(3,minmax(0,1fr))] items-center gap-x-1 gap-y-2 text-center">
+            <div className="mt-3 grid grid-cols-[58px_repeat(3,minmax(0,1fr))] items-center gap-x-1 gap-y-2 text-center">
               <span aria-hidden="true" />
               {TIER_LIST.map((tier) => (
                 <span
@@ -386,70 +276,43 @@ export function PriceExplorer({
                 </span>
               ))}
               <span className="text-left text-[10.5px] text-muted-foreground">
-                城市
+                城市系数
               </span>
               {pricing.tiers.map((tierPricing) => (
                 <span
                   key={tierPricing.tier}
-                  className="text-[12.5px] font-semibold tabular-nums text-ink"
+                  className="text-[13px] font-bold tabular-nums text-ink"
                 >
                   {formatFactor(tierPricing.factor)}
-                </span>
-              ))}
-              <span className="text-left text-[10.5px] text-muted-foreground">
-                季节
-              </span>
-              {pricing.tiers.map((tierPricing) => (
-                <span
-                  key={tierPricing.tier}
-                  className="text-[12.5px] font-medium tabular-nums text-ink/75"
-                >
-                  {formatFactor(tierPricing.seasonFactor)}
-                </span>
-              ))}
-              <span className="text-left text-[10.5px] text-muted-foreground">
-                活动
-              </span>
-              {pricing.tiers.map((tierPricing) => (
-                <span
-                  key={tierPricing.tier}
-                  className="text-[12.5px] font-medium tabular-nums text-ink/75"
-                >
-                  {formatFactor(tierPricing.campaignFactor)}
-                </span>
-              ))}
-              <span className="border-t border-ink/[0.08] pt-2 text-left text-[10.5px] font-semibold text-ink">
-                综合
-              </span>
-              {pricing.tiers.map((tierPricing) => (
-                <span
-                  key={tierPricing.tier}
-                  className="border-t border-ink/[0.08] pt-2 text-[12.5px] font-bold tabular-nums text-ink"
-                >
-                  {formatFactor(tierPricing.combinedFactor)}
                 </span>
               ))}
             </div>
 
             <p className="mt-3 border-t border-ink/[0.07] pt-2.5 text-[10.5px] leading-4 text-muted-foreground">
-              {quarter.name} {quarter.months}（{quarter.season}）·{" "}
-              {campaign.name}（{campaign.timing}）
+              近 3 个月公开零售参考价 × 城市系数 = 到手参考价；不计季度与活动折扣。
             </p>
             <p className="mt-1 text-[10.5px] leading-4 text-camel">
-              {season.buyWindow}
+              价格口径更新至 2026.12 · 非实时报价
             </p>
           </div>
         </div>
 
         {/* ── Tier cards ── */}
         <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {pricing.tiers.map((tierPricing) => (
-            <TierCard
-              key={tierPricing.tier}
-              tierPricing={tierPricing}
-              city={city}
-            />
-          ))}
+          {pricing.tiers.map((tierPricing) =>
+            tierPricing.available ? (
+              <TierCard
+                key={tierPricing.tier}
+                tierPricing={tierPricing}
+                city={city}
+              />
+            ) : (
+              <UnavailableTierCard
+                key={tierPricing.tier}
+                tierId={tierPricing.tier}
+              />
+            ),
+          )}
         </div>
 
         {/* ── Comparison chart + gap readout ── */}
@@ -470,8 +333,7 @@ export function PriceExplorer({
                     </Badge>
                   </div>
                   <p className="mt-1 text-[12px] text-muted-foreground">
-                    {item.name} · {city.name} · {quarter.name} {quarter.season} ·{" "}
-                    {campaign.name} · 横条越靠右价格越高
+                    {item.name} · {city.name} · 近 3 个月到手参考价 · 横条越靠右价格越高
                   </p>
                 </div>
                 <ToggleGroup
@@ -507,19 +369,9 @@ export function PriceExplorer({
 
               <div className="mt-5">
                 {view === "chart" ? (
-                  <RangeChart
-                    pricing={pricing}
-                    city={city}
-                    item={item}
-                    scenario={scenario}
-                  />
+                  <RangeChart pricing={pricing} city={city} item={item} />
                 ) : (
-                  <ComparisonTable
-                    pricing={pricing}
-                    city={city}
-                    item={item}
-                    scenario={scenario}
-                  />
+                  <ComparisonTable pricing={pricing} city={city} item={item} />
                 )}
               </div>
             </div>
@@ -541,17 +393,23 @@ export function PriceExplorer({
               </div>
 
               <h3 className="mt-3 text-[20px] font-bold leading-snug tracking-tight text-cream">
-                从入门到高端，差了多少？
+                {pricing.spread !== null && lowestAvailable && highestAvailable
+                  ? `从${TIERS[lowestAvailable.tier].short}到${TIERS[highestAvailable.tier].short}，差了多少？`
+                  : "目前只有部分档位有样本"}
               </h3>
 
               <div className="mt-5 flex items-end gap-3">
                 <span className="text-[52px] font-bold leading-[0.9] tracking-[-0.04em] text-cream">
-                  {formatMultiple(pricing.spread)}
+                  {pricing.spread !== null
+                    ? formatMultiple(pricing.spread)
+                    : "—"}
                 </span>
                 <span className="pb-1 text-[11.5px] leading-4 text-cream-muted">
                   中位价差
                   <br />
-                  入门 → 高端
+                  {lowestAvailable && highestAvailable && pricing.spread !== null
+                    ? `${TIERS[lowestAvailable.tier].short} → ${TIERS[highestAvailable.tier].short}`
+                    : "有样本档位不足两档"}
                 </span>
               </div>
 
@@ -584,27 +442,57 @@ export function PriceExplorer({
                     </span>
                   </div>
                 ))}
+                {pricing.steps.length === 0 ? (
+                  <p className="border-b border-white/[0.08] pb-3 text-[12px] leading-5 text-cream-muted last:border-0">
+                    当前品类暂无相邻档位可比较：或只有一个档位有东莞在售品牌样本，或尚无任何样本。
+                  </p>
+                ) : null}
               </div>
 
               <p className="mt-5 border-t border-white/10 pt-4 text-[12px] leading-6 text-cream/80">
-                在{city.name}、{quarter.name} {campaign.name}
-                情景下，一件「{item.name}」从入门档的约{" "}
-                <span className="font-semibold text-cream">
-                  {formatPrice(entryPricing.typical)}
-                </span>{" "}
-                到高端档的约{" "}
-                <span className="font-semibold text-cream">
-                  {formatPrice(premiumPricing.typical)}
-                </span>
-                ，中位价相差约{" "}
-                <span className="font-semibold text-cream">
-                  {formatMultiple(pricing.spread)}
-                </span>
-                ；最大跃迁出现在「{largestFromTier.short} → {largestTier.short}」（
-                {formatMultiple(pricing.largestStep.ratio)}）。
+                {lowestAvailable && highestAvailable ? (
+                  pricing.spread !== null ? (
+                    <>
+                      按近 3 个月价格口径，在{city.name}，一件「{item.name}」从
+                      {TIERS[lowestAvailable.tier].short}档的约{" "}
+                      <span className="font-semibold text-cream">
+                        {formatPrice(lowestAvailable.typical)}
+                      </span>{" "}
+                      到{TIERS[highestAvailable.tier].short}档的约{" "}
+                      <span className="font-semibold text-cream">
+                        {formatPrice(highestAvailable.typical)}
+                      </span>
+                      ，中位价相差约{" "}
+                      <span className="font-semibold text-cream">
+                        {formatMultiple(pricing.spread)}
+                      </span>
+                      {largestStep ? (
+                        <>
+                          ；最大跃迁出现在「{TIERS[largestStep.from].short} →{" "}
+                          {TIERS[largestStep.to].short}」（
+                          {formatMultiple(largestStep.ratio)}）。
+                        </>
+                      ) : null}
+                      {pricing.availableTiers.length < TIER_LIST.length
+                        ? ` 其余 ${TIER_LIST.length - pricing.availableTiers.length} 个档位暂无东莞在售样本。`
+                        : null}
+                    </>
+                  ) : (
+                    <>
+                      按近 3 个月价格口径，在{city.name}，「{item.name}」目前只有
+                      {TIERS[lowestAvailable.tier].short}档有东莞在售品牌样本，到手参考价约{" "}
+                      <span className="font-semibold text-cream">
+                        {formatPrice(lowestAvailable.typical)}
+                      </span>
+                      ；其余档位暂无东莞在售样本，未用外地品牌报价替代。
+                    </>
+                  )
+                ) : (
+                  <>当前品类暂无可核实的东莞在售品牌样本。</>
+                )}
               </p>
               <p className="mt-3 text-[10.5px] leading-5 text-cream-muted">
-                按各档代表品牌中位价 × 城市 × 季节 × 活动系数计算；相邻档次价格带存在重叠，倍数代表典型水平而非绝对门槛。
+                按各档东莞有店代表品牌近 3 个月的公开零售参考中位价 × 东莞城市系数计算；不计季度与活动折扣。价格带存在重叠，倍数代表典型水平而非绝对门槛；缺失档位不参与价差计算。
               </p>
             </aside>
           </div>
@@ -614,16 +502,54 @@ export function PriceExplorer({
   );
 }
 
+function UnavailableTierCard({ tierId }: { tierId: TierId }) {
+  const tier = TIERS[tierId];
+  return (
+    <article className="relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-dashed border-ink/15 bg-card/60 p-5">
+      <div
+        className="absolute inset-x-0 top-0 h-1 opacity-40"
+        style={{ backgroundColor: tier.color }}
+        aria-hidden="true"
+      />
+      <div className="flex items-center justify-between gap-2 pt-1">
+        <div className="flex items-center gap-2">
+          <span
+            className="size-2.5 rounded-full opacity-50"
+            style={{ backgroundColor: tier.color }}
+            aria-hidden="true"
+          />
+          <h4 className="text-[15px] font-bold tracking-tight text-ink/70">
+            {tier.name}
+          </h4>
+        </div>
+        <span className="font-serif text-[13px] italic text-muted-foreground">
+          {String(tier.index).padStart(2, "0")} / {tier.en}
+        </span>
+      </div>
+      <p className="mt-1.5 min-h-[2.5rem] text-[12px] leading-5 text-muted-foreground">
+        {tier.tagline}
+      </p>
+      <div className="mt-4 flex flex-1 flex-col justify-center rounded-xl border border-dashed border-ink/10 bg-background/50 px-4 py-8 text-center">
+        <p className="text-[15px] font-semibold text-ink/70">暂无参考</p>
+        <p className="mt-2 text-[11.5px] leading-5 text-muted-foreground">
+          该档位暂无在东莞有已核实门店的参考品牌样本。为保证参考数据源只取东莞有店品牌，这里不引用外地或未核实门店的品牌报价。
+        </p>
+      </div>
+      <div className="mt-4 border-t border-ink/[0.08] pt-3.5 text-[11px] text-muted-foreground">
+        待核实更多东莞在售品牌后补充
+      </div>
+    </article>
+  );
+}
+
 function TierCard({
   tierPricing,
   city,
 }: {
-  tierPricing: TierPricing;
+  tierPricing: AvailableTierPricing;
   city: City;
 }) {
   const tier = TIERS[tierPricing.tier];
-  const isPromo = tierPricing.campaignFactor < 1;
-  const discountPct = Math.round((1 - tierPricing.campaignFactor) * 100);
 
   return (
     <article className="relative flex h-full flex-col overflow-hidden rounded-[1.4rem] border border-ink/10 bg-card p-5 shadow-[0_20px_46px_-38px_rgba(30,27,23,0.5)]">
@@ -655,34 +581,23 @@ function TierCard({
       <div className="mt-4">
         <div className="flex items-center justify-between gap-2">
           <span className="text-[11px] font-medium text-muted-foreground">
-            {isPromo ? "到手参考价带" : "参考价带"}
+            近 3 个月到手参考价带
           </span>
           <span
             className="rounded-full bg-ink/[0.055] px-2 py-0.5 text-[10px] font-semibold tabular-nums text-ink/70"
-            title={`城市 ${formatFactor(tierPricing.factor)} × 季节 ${formatFactor(tierPricing.seasonFactor)} × 活动 ${formatFactor(tierPricing.campaignFactor)}`}
+            title={`到手参考价 = 近 3 个月公开零售参考价 × ${city.name}城市系数 ${formatFactor(tierPricing.factor)}`}
           >
-            {city.name} 综合 {formatFactor(tierPricing.combinedFactor)}
+            {city.name}系数 {formatFactor(tierPricing.factor)}
           </span>
         </div>
         <p className="mt-1.5 text-[25px] font-bold leading-none tracking-[-0.035em] text-ink">
           {formatRange(tierPricing.range)}
         </p>
         <p className="mt-2.5 text-[11px] leading-4 text-muted-foreground">
-          全国基准 {formatRange(tierPricing.baseRange)}
+          近 3 个月参考价 {formatRange(tierPricing.baseRange)}
         </p>
-        <p className="mt-0.5 flex flex-wrap items-center gap-x-1.5 text-[11px] leading-4 text-muted-foreground">
-          <span>常规价 {formatRange(tierPricing.regularRange)}</span>
-          {isPromo ? (
-            <span className="font-semibold text-camel">
-              活动 −{discountPct}%
-            </span>
-          ) : null}
-          {tierPricing.seasonFactor !== 1 ? (
-            <span>
-              {tierPricing.seasonFactor < 1 ? "反季" : "应季"}{" "}
-              {formatFactor(tierPricing.seasonFactor)}
-            </span>
-          ) : null}
+        <p className="mt-0.5 text-[11px] leading-4 text-muted-foreground">
+          不计季度与活动折扣 · 非实时报价
         </p>
       </div>
 
@@ -696,8 +611,9 @@ function TierCard({
         <ul className="space-y-3">
           {tierPricing.offers.map((offer) => {
             const brand = offer.brand;
-            const primary = brand.zh !== brand.name ? brand.zh : brand.name;
-            const secondary = brand.zh !== brand.name ? brand.name : "";
+            const inDg = Boolean(brand?.scope);
+            const primary = brand?.name ?? offer.brandId;
+            const secondary = brand?.en ?? "";
             return (
               <li
                 key={offer.brandId}
@@ -711,6 +627,18 @@ function TierCard({
                         {secondary}
                       </span>
                     ) : null}
+                    {inDg ? (
+                      <span
+                        className="ml-1.5 inline-flex items-center rounded-full bg-sage/10 px-1.5 py-px align-middle text-[9.5px] font-semibold leading-4 text-sage"
+                        title={
+                          brand?.scope === "local"
+                            ? "东莞本地品牌"
+                            : "在东莞有已核实门店"
+                        }
+                      >
+                        {brand?.scope === "local" ? "东莞本地" : "东莞有店"}
+                      </span>
+                    ) : null}
                   </p>
                   <p className="mt-0.5 truncate text-[11px] leading-4 text-muted-foreground">
                     {offer.product}
@@ -718,7 +646,7 @@ function TierCard({
                 </div>
                 <span
                   className="shrink-0 cursor-help pt-0.5 text-[12px] font-semibold tabular-nums leading-5 text-ink underline decoration-ink/15 decoration-dotted underline-offset-[3px]"
-                  title={`${primary} 全国基准 ${formatRange(offer.price)} · 综合系数 ${formatFactor(tierPricing.combinedFactor)}（城市 ${formatFactor(tierPricing.factor)} × 季节 ${formatFactor(tierPricing.seasonFactor)} × 活动 ${formatFactor(tierPricing.campaignFactor)}）`}
+                  title={`${primary} 近 3 个月参考价 ${formatRange(offer.price)} × ${city.name}城市系数 ${formatFactor(tierPricing.factor)} = 到手参考价 ${formatRange(offer.adjustedPrice)}`}
                 >
                   {formatRange(offer.adjustedPrice)}
                 </span>
@@ -730,7 +658,7 @@ function TierCard({
 
       <div className="mt-auto pt-4">
         <div className="flex items-center justify-between gap-2 border-t border-ink/[0.08] pt-3.5 text-[11px] text-muted-foreground">
-          <span>中位价参考</span>
+          <span>到手参考价中位 {TIERS[tierPricing.tier].short}档</span>
           <span className="text-[13px] font-bold tabular-nums text-ink">
             约 {formatPrice(tierPricing.typical)}
           </span>

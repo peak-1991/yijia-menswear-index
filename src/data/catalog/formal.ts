@@ -1,6 +1,11 @@
 import type { ProductDraft } from "../types";
 import { offers } from "./shared";
 
+/**
+ * 正装：西装套装、礼服、西装马甲、中山装与唐装
+ * 报价品牌只保留在东莞有已核实门店的品牌（data/brands.ts 中带 scope 者）；
+ * 某档在东莞暂无在售样本时保留空数组，由定价引擎与页面标注「暂无参考」，不引用外地品牌充数。
+ */
 export const FORMAL: ProductDraft[] = [
   {
     id: "suit",
@@ -19,15 +24,10 @@ export const FORMAL: ProductDraft[] = [
         ["semir", 599, 1299, "通勤西装套装"],
       ],
       [
-        ["g2000", 1299, 2999, "修身商务套装"],
         ["youngor", 1599, 3599, "羊毛商务套装"],
         ["lilanz", 1299, 2999, "商务正装套装"],
       ],
-      [
-        ["suitsupply", 3500, 7500, "Sienna / Havana 套装"],
-        ["brooksbrothers", 3500, 7500, "经典美式西装套装"],
-        ["canali", 6500, 13000, "意式羊毛西装套装"],
-      ]
+      []
     ),
   },
   {
@@ -47,15 +47,10 @@ export const FORMAL: ProductDraft[] = [
         ["semir", 699, 1499, "修身礼服套装"],
       ],
       [
-        ["g2000", 1599, 3499, "缎领礼服套装"],
         ["youngor", 1999, 3999, "羊毛礼服套装"],
         ["goldlion", 1599, 3299, "商务礼服套装"],
       ],
-      [
-        ["suitsupply", 3900, 7900, "Sartoria 礼服套装"],
-        ["canali", 8000, 15000, "缎领羊毛礼服"],
-        ["brooksbrothers", 3900, 7900, "晚宴礼服套装"],
-      ]
+      []
     ),
   },
   {
@@ -72,18 +67,11 @@ export const FORMAL: ProductDraft[] = [
       [
         ["hla", 199, 499, "羊毛混纺西装马甲"],
         ["romon", 199, 499, "商务马甲"],
-        ["hodo", 199, 499, "羊毛混纺马甲"],
       ],
       [
-        ["g2000", 399, 899, "修身西装马甲"],
         ["youngor", 499, 999, "羊毛马甲"],
-        ["saintangelo", 499, 999, "商务西装马甲"],
       ],
-      [
-        ["suitsupply", 890, 1800, "羊毛西装马甲"],
-        ["canali", 1500, 3200, "意式羊毛马甲"],
-        ["lampo", 990, 2200, "意式剪裁马甲"],
-      ]
+      []
     ),
   },
   {
@@ -110,7 +98,6 @@ export const FORMAL: ProductDraft[] = [
       [
         ["biemlofen", 1500, 3200, "国风立领套装"],
         ["icicle", 2500, 5500, "中式立领羊毛套装"],
-        ["lampo", 1990, 4200, "意式剪裁中山装"],
       ]
     ),
   },
@@ -133,12 +120,10 @@ export const FORMAL: ProductDraft[] = [
       [
         ["seven", 699, 1599, "真丝提花唐装"],
         ["kboxing", 699, 1499, "中式盘扣唐装"],
-        ["saintangelo", 799, 1799, "织锦唐装"],
       ],
       [
         ["biemlofen", 1500, 3200, "国风盘扣唐装"],
         ["icicle", 1990, 4500, "真丝提花唐装"],
-        ["lampo", 1500, 3200, "中式盘扣外套"],
       ]
     ),
   },

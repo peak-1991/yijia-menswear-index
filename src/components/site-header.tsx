@@ -1,22 +1,18 @@
 "use client";
 
-import { CitySelect } from "@/components/selectors";
-import type { City, CityId } from "@/data/types";
+import { MapPin } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#explorer", label: "查价" },
+  { href: "#search", label: "搜索" },
+  { href: "#explorer", label: "品类查价" },
   { href: "#atlas", label: "品类图鉴" },
-  { href: "#compare", label: "档次对比" },
-  { href: "#cities", label: "城市系数" },
-  { href: "#sources", label: "数据说明" },
+  { href: "#local-brands", label: "本地品牌" },
+  { href: "#venues", label: "商圈市场" },
+  { href: "#stores", label: "男装门店" },
+  { href: "#sources", label: "数据来源" },
 ];
 
-interface SiteHeaderProps {
-  city: City;
-  onCityChange: (cityId: CityId) => void;
-}
-
-export function SiteHeader({ city, onCityChange }: SiteHeaderProps) {
+export function SiteHeader() {
   return (
     <header className="sticky top-0 z-40 border-b border-ink/[0.08] bg-background/85 backdrop-blur-xl supports-[backdrop-filter]:bg-background/75">
       <div className="mx-auto flex h-[68px] max-w-[1240px] items-center justify-between gap-4 px-5 sm:px-8">
@@ -33,7 +29,7 @@ export function SiteHeader({ city, onCityChange }: SiteHeaderProps) {
               衣价志
             </span>
             <span className="mt-1.5 font-serif text-[10px] uppercase tracking-[0.2em] text-muted-foreground">
-              Menswear Index
+              Dongguan Menswear
             </span>
           </span>
         </a>
@@ -56,14 +52,15 @@ export function SiteHeader({ city, onCityChange }: SiteHeaderProps) {
         <div className="flex items-center gap-2.5">
           <span className="hidden items-center gap-1.5 text-[11px] font-medium text-muted-foreground xl:inline-flex">
             <span className="size-1.5 rounded-full bg-sage" aria-hidden="true" />
-            2026.12 参考 · 季度快照
+            2026.12 整理 · 人工核实
           </span>
-          <CitySelect
-            value={city.id}
-            onValueChange={onCityChange}
-            variant="header"
-            className="min-w-[92px]"
-          />
+          <span
+            className="inline-flex h-9 items-center gap-1.5 rounded-full border border-ink/10 bg-card/85 px-3.5 text-[13px] font-semibold text-ink shadow-[0_1px_0_rgba(30,27,23,0.04)]"
+            title="本站仅适配东莞市"
+          >
+            <MapPin className="size-3.5 text-camel" aria-hidden="true" />
+            东莞
+          </span>
         </div>
       </div>
     </header>
