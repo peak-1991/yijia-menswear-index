@@ -21,15 +21,15 @@ export const POPULAR_QUERIES = [
   "羽绒服",
   "T恤",
   "牛仔裤",
-  "运动鞋",
-  "西装",
   "衬衫",
   "夹克",
   "卫衣",
   "风衣",
   "运动裤",
-  "双肩包",
-  "智能手表",
+  "冲锋衣",
+  "休闲裤",
+  "针织衫",
+  "Polo",
 ];
 
 function normalize(text: string): string {
@@ -43,7 +43,7 @@ const CATEGORY_NAME = Object.fromEntries(
 function buildDocs(): SearchDoc[] {
   const docs: SearchDoc[] = [];
 
-  /* ── 96 个男装品类：核心查价入口 ── */
+  /* ── 全部男装品类（外套 / 上装 / 裤装）：核心查价入口 ── */
   for (const product of PRODUCTS) {
     const categoryName = CATEGORY_NAME[product.categoryId] ?? product.categoryId;
     const availableTiers = (["entry", "mid", "premium"] as const).filter(

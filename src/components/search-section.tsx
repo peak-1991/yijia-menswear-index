@@ -31,7 +31,7 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
               <span className="text-camel">直接查三档参考价</span>
             </>
           }
-          description="输入「羽绒服」「衬衫」「运动鞋」「西装」等词，第一条结果就是该品类的三档到手参考价，点击直接跳到查价模块。"
+          description="输入「羽绒服」「衬衫」「冲锋衣」「牛仔裤」等词，第一条结果就是该品类的三档到手参考价，点击直接跳到查价模块。"
         />
 
         <div className="mt-9 max-w-3xl">
@@ -54,7 +54,7 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
               onKeyDown={(event) => {
                 if (event.key === "Escape") setQuery("");
               }}
-              placeholder="搜品类，如：羽绒服、衬衫、运动鞋、西装"
+              placeholder="搜品类，如：羽绒服、衬衫、冲锋衣、牛仔裤"
               className="h-14 w-full rounded-2xl border border-ink/12 bg-card pl-12 pr-12 text-[15px] text-ink shadow-[0_18px_40px_-30px_rgba(30,27,23,0.55)] outline-none transition-colors placeholder:text-muted-foreground/75 focus:border-camel/50 focus:ring-2 focus:ring-camel/20 sm:pl-14 sm:text-[16px]"
             />
             {query ? (
@@ -110,7 +110,7 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
                   没有找到与「{trimmed}」相关的品类
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-6 text-muted-foreground">
-                  可以换个更短的关键词，比如只搜「衬衫」「运动鞋」「羽绒服」，或者试试上方的热门品类。
+                  可以换个更短的关键词，比如只搜「衬衫」「冲锋衣」「羽绒服」，或者试试上方的热门品类。
                 </p>
               </div>
             ) : (

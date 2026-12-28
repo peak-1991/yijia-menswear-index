@@ -150,18 +150,27 @@ export const SAMPLE_SOURCES: SampleSource[] = [
   {
     id: "jd",
     name: "JD Flagship",
-    zh: "京东品牌旗舰店",
+    zh: "京东品牌旗舰店 / 自营",
     channel: "电商渠道",
     coverage: "近 3 个月自营与品牌旗舰店日常价、会员价",
     usage: "与天猫样本交叉核对，减少单渠道偏差",
     weight: "交叉验证",
   },
   {
-    id: "outlet",
-    name: "Vipshop & Outlet",
-    zh: "唯品会 / 奥莱频道",
+    id: "vipshop",
+    name: "Vipshop",
+    zh: "唯品会品牌特卖",
     channel: "折扣渠道",
-    coverage: "近 3 个月过季款、奥莱款与常驻折扣价（不含短期大促）",
+    coverage: "近 3 个月品牌特卖与过季款的日常折扣价（不含短期大促）",
+    usage: "校准入门与中端档的日常到手价下限",
+    weight: "折扣校准",
+  },
+  {
+    id: "outlet",
+    name: "Outlet",
+    zh: "奥特莱斯 / 品牌折扣店",
+    channel: "折扣渠道",
+    coverage: "近 3 个月奥莱款与常驻折扣价（不含短期大促）",
     usage: "校准入门与中端档的日常到手价",
     weight: "折扣校准",
   },
@@ -170,9 +179,36 @@ export const SAMPLE_SOURCES: SampleSource[] = [
     name: "Dewu",
     zh: "得物",
     channel: "潮流交易",
-    coverage: "近 3 个月热门鞋款、腕表与设计师单品的常见成交价",
+    coverage: "近 3 个月热门款与设计师单品的常见成交价",
     usage: "校验热门款溢价与二级市场价格",
     weight: "溢价校验",
+  },
+  {
+    id: "shihuo",
+    name: "Shihuo",
+    zh: "识货比价",
+    channel: "比价平台",
+    coverage: "近 3 个月主流电商与二级市场的同款比价区间",
+    usage: "核对同款在不同渠道的价差与异常低价",
+    weight: "交叉验证",
+  },
+  {
+    id: "smzdm",
+    name: "SMZDM Deals",
+    zh: "什么值得买 · 好价",
+    channel: "导购社区",
+    coverage: "近 3 个月用户爆料的日常好价与品牌活动价",
+    usage: "辅助判断常见入手价，剔除单次叠券与限量价",
+    weight: "到手价参考",
+  },
+  {
+    id: "douyin",
+    name: "Douyin Mall",
+    zh: "抖音商城品牌官方旗舰店",
+    channel: "直播电商",
+    coverage: "近 3 个月品牌自播与商城日常价",
+    usage: "补充直播电商渠道的日常售价样本",
+    weight: "渠道补充",
   },
   {
     id: "offline",
@@ -201,6 +237,86 @@ export const SAMPLE_SOURCES: SampleSource[] = [
     usage: "校验档次划分、品类结构与价格带合理性",
     weight: "结构校验",
   },
+];
+
+/** 页面上展示的渠道摘要。 */
+export const PRICE_CHANNEL_SUMMARY = [
+  "品牌官网 / 官方小程序",
+  "天猫",
+  "京东",
+  "唯品会",
+  "奥莱 / 品牌折扣店",
+  "得物",
+  "识货",
+  "什么值得买",
+  "中关村在线",
+  "抖音商城",
+  "线下门店",
+  "海外官网",
+  "公开财报与行业报告",
+].join(" / ");
+
+/**
+ * 具体价格参考来源：东莞有店品牌的官方商城 / 天猫旗舰店，以及常用比价与特卖渠道。
+ * 这些 URL 只用于人工整理近 3 个月公开零售参考区间，不是实时抓取接口。
+ */
+export interface PriceSource {
+  id: string;
+  name: string;
+  kind: string;
+  url: string;
+  usage: string;
+}
+
+export const PRICE_SOURCES: PriceSource[] = [
+  { id: "uniqlo", name: "优衣库网络旗舰店", kind: "品牌官网", url: "https://www.uniqlo.cn/", usage: "核对轻薄羽绒服、T恤、卫衣、裤装等基础款产品线与日常定价" },
+  { id: "hla", name: "海澜之家官网", kind: "品牌官网", url: "https://www.hla.com.cn/", usage: "核对商务衬衫、西裤、羽绒服与大衣等商务男装参考价" },
+  { id: "semir", name: "森马官网", kind: "品牌官网", url: "https://www.semir.com/", usage: "核对休闲 T 恤、卫衣、牛仔裤与棉服的入门档参考价" },
+  { id: "hotwind", name: "热风天猫旗舰店", kind: "电商旗舰店", url: "https://hotwind.tmall.com/", usage: "核对快时尚鞋服与基础外套、休闲裤的日常价" },
+  { id: "decathlon", name: "迪卡侬中国官网", kind: "品牌官网", url: "https://www.decathlon.com.cn/", usage: "核对抓绒衣、防晒衣、冲锋衣裤与运动 T 恤的入门档参考价" },
+  { id: "anta", name: "安踏官网", kind: "品牌官网", url: "https://www.anta.cn/", usage: "核对速干 T 恤、运动卫衣、运动裤与防晒衣的入门档参考价" },
+  { id: "xtep", name: "特步官网", kind: "品牌官网", url: "https://www.xtep.com/", usage: "核对速干 T 恤、运动裤、运动短裤与三防外套的入门档参考价" },
+  { id: "peak", name: "匹克官网", kind: "品牌官网", url: "https://www.peaksport.com/", usage: "核对运动卫衣、运动裤、泳裤与冲锋衣的入门档参考价" },
+  { id: "361", name: "361°官网", kind: "品牌官网", url: "https://www.361sport.com/", usage: "核对速干 T 恤、运动裤与高尔夫长裤的入门档参考价" },
+  { id: "hengyuanxiang", name: "恒源祥天猫旗舰店", kind: "电商旗舰店", url: "https://hengyuanxiang.tmall.com/", usage: "核对羊毛衫、羊绒混纺与针织马甲的入门档参考价" },
+  { id: "yishion", name: "以纯官网", kind: "本地品牌官网", url: "https://www.yishion.com.cn/", usage: "核对东莞本地品牌以纯的羽绒服、卫衣、牛仔裤与休闲裤参考价" },
+  { id: "gap", name: "GAP 中国官网", kind: "品牌官网", url: "https://www.gap.cn/", usage: "核对卫衣、T 恤、牛仔外套与卡其裤的基础款参考价" },
+  { id: "zara", name: "ZARA 中国官网", kind: "品牌官网", url: "https://www.zara.cn/", usage: "核对快时尚外套、衬衫、针织与裤装的中端档参考价" },
+  { id: "jackjones", name: "JACK&JONES 官网", kind: "品牌官网", url: "https://www.jackjones.com.cn/", usage: "核对都市休闲外套、牛仔与裤装的中端档参考价" },
+  { id: "lilanz", name: "利郎官网", kind: "品牌官网", url: "https://www.lilanz.com/", usage: "核对商务大衣、西裤、衬衫与外套的中端档参考价" },
+  { id: "joeone", name: "九牧王官网", kind: "品牌官网", url: "https://www.jiumuwang.com/", usage: "核对西裤、休闲裤与九分裤的中端档参考价" },
+  { id: "youngor", name: "雅戈尔官网", kind: "品牌官网", url: "https://www.youngor.com/", usage: "核对商务衬衫、西裤、单西与双面呢大衣的中端档参考价" },
+  { id: "septwolves", name: "七匹狼官网", kind: "品牌官网", url: "http://www.septwolves.com/", usage: "核对茄克、羽绒服与商务休闲裤的中端档参考价" },
+  { id: "kboxing", name: "劲霸男装天猫旗舰店", kind: "电商旗舰店", url: "https://kboxing.tmall.com/", usage: "核对茄克、棉服与商务休闲裤的中端档参考价" },
+  { id: "seven", name: "柒牌天猫旗舰店", kind: "电商旗舰店", url: "https://qipai.tmall.com/", usage: "核对商务衬衫、西裤与双面呢大衣的中端档参考价" },
+  { id: "goldlion", name: "金利来官网", kind: "品牌官网", url: "https://www.goldlion.com/", usage: "核对商务衬衫、羊毛衫与西裤的中端档参考价" },
+  { id: "romon", name: "罗蒙官网", kind: "品牌官网", url: "https://www.romon.com/", usage: "核对商务单西、西裤与免烫衬衫的中端档参考价" },
+  { id: "cabbeen", name: "卡宾官网", kind: "品牌官网", url: "https://www.cabbeen.com/", usage: "核对设计师休闲外套、卫衣、衬衫与工装裤的中端档参考价" },
+  { id: "bosideng", name: "波司登官网", kind: "品牌官网", url: "https://www.bosideng.com/", usage: "核对羽绒服、轻薄羽绒服、棉服与羽绒马甲的中端档参考价" },
+  { id: "columbia", name: "哥伦比亚中国官网", kind: "品牌官网", url: "https://www.columbiasportswear.com.cn/", usage: "核对冲锋衣、抓绒衣、软壳与速干裤的中端档参考价" },
+  { id: "kailas", name: "凯乐石官网", kind: "品牌官网", url: "https://www.kailas.com.cn/", usage: "核对冲锋衣、软壳、抓绒与速干裤的中端档参考价" },
+  { id: "nike", name: "Nike 中国官网", kind: "品牌官网", url: "https://www.nike.com.cn/", usage: "核对速干 T 恤、连帽卫衣、运动裤与束脚裤的中端档参考价" },
+  { id: "adidas", name: "adidas 中国官网", kind: "品牌官网", url: "https://www.adidas.com.cn/", usage: "核对三条纹卫衣、运动裤与速干 T 恤的中端档参考价" },
+  { id: "newbalance", name: "New Balance 中国官网", kind: "品牌官网", url: "https://www.newbalance.com.cn/", usage: "核对运动卫衣、运动短裤与速干上衣的中端档参考价" },
+  { id: "underarmour", name: "Under Armour 中国官网", kind: "品牌官网", url: "https://www.underarmour.cn/", usage: "核对训练速干 T 恤、卫衣与运动裤的中端档参考价" },
+  { id: "fila", name: "FILA 中国官网", kind: "品牌官网", url: "https://www.fila.cn/", usage: "核对运动 Polo、卫衣、防晒衣与高尔夫裤的中端档参考价" },
+  { id: "levis", name: "Levi's 中国官网", kind: "品牌官网", url: "https://www.levi.com.cn/", usage: "核对 501 / 511 牛仔裤、原色丹宁、牛仔夹克与牛仔衬衫的中端档参考价" },
+  { id: "lacoste", name: "LACOSTE 中国官网", kind: "品牌官网", url: "https://www.lacoste.com/", usage: "核对珠地 Polo、针织衫、亚麻衬衫与休闲裤的中端档参考价" },
+  { id: "tommy", name: "Tommy Hilfiger 官网", kind: "品牌官网", url: "https://www.tommy.com/", usage: "核对美式学院风 Polo、衬衫、卫衣与休闲裤的中端档参考价" },
+  { id: "champion", name: "Champion 官网", kind: "品牌官网", url: "https://www.champion.com/", usage: "核对 Reverse Weave 卫衣、圆领卫衣与束脚裤的中端档参考价" },
+  { id: "muji", name: "MUJI 中国官网", kind: "品牌官网", url: "https://www.muji.com.cn/", usage: "核对亚麻衬衫、亚麻裤、针织衫与基础款的中端档参考价" },
+  { id: "icicle", name: "之禾 ICICLE 官网", kind: "品牌官网", url: "https://www.icicle.com.cn/", usage: "核对羊毛 / 羊绒大衣、双面呢、羊绒衫与亚麻单品的高端档参考价" },
+  { id: "biemlofen", name: "比音勒芬官网", kind: "品牌官网", url: "https://www.biemlofen.com/", usage: "核对高尔夫 Polo、T 恤、外套与高尔夫裤的高端档参考价" },
+  { id: "descente", name: "DESCENTE 官网", kind: "品牌官网", url: "https://www.descente.com/", usage: "核对羽绒服、滑雪服、软壳、冲锋衣与运动裤的高端档参考价" },
+  { id: "salomon", name: "Salomon 官网", kind: "品牌官网", url: "https://www.salomon.com/", usage: "核对越野跑与户外硬壳、软壳、速干单品的高端档参考价" },
+  { id: "tmall", name: "天猫", kind: "综合电商", url: "https://www.tmall.com/", usage: "检索品牌旗舰店日常标价与到手价" },
+  { id: "jd", name: "京东", kind: "综合电商", url: "https://www.jd.com/", usage: "检索品牌自营与旗舰店日常价、会员价" },
+  { id: "vip", name: "唯品会", kind: "品牌特卖", url: "https://www.vip.com/", usage: "检索品牌特卖与过季款日常折扣价" },
+  { id: "dewu", name: "得物", kind: "潮流交易", url: "https://www.dewu.com/", usage: "检索热门款与设计师单品的成交价" },
+  { id: "shihuo", name: "识货", kind: "比价平台", url: "https://www.shihuo.cn/", usage: "核对同款在不同渠道的价差" },
+  { id: "smzdm", name: "什么值得买", kind: "导购社区", url: "https://www.smzdm.com/", usage: "参考近 3 个月用户爆料的日常好价" },
+  { id: "zol", name: "中关村在线", kind: "导购比价", url: "https://price.zol.com.cn/", usage: "参考公开商品页的到手价与低至价摘要" },
+  { id: "douyin", name: "抖音商城", kind: "直播电商", url: "https://www.douyin.com/", usage: "补充品牌自播与商城日常价样本" },
 ];
 
 export const SOURCE_MAP: Record<string, Source> = Object.fromEntries(

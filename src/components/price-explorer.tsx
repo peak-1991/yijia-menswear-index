@@ -4,6 +4,7 @@ import { CATEGORY_ICONS } from "@/components/category-icon";
 import { CitySelect, ItemSelect } from "@/components/selectors";
 import { Button } from "@/components/ui/button";
 import { CATEGORIES, getProductsByCategory } from "@/data/catalog";
+import { PRICE_CHANNEL_SUMMARY, PRICE_SOURCES } from "@/data/sources";
 import { TIERS } from "@/data/tiers";
 import type { CategoryId, City, CityId, Product, TierId } from "@/data/types";
 import {
@@ -96,7 +97,7 @@ export function PriceExplorer({
             </div>
           </div>
 
-          <div className="no-scrollbar mt-4 flex items-center gap-1.5 overflow-x-auto border-t border-ink/[0.07] pt-4">
+          <div className="mt-4 flex flex-wrap items-center gap-1.5 border-t border-ink/[0.07] pt-4">
             <span className="mr-1.5 hidden shrink-0 text-[11px] font-medium text-muted-foreground sm:inline">
               细分
             </span>
@@ -145,6 +146,12 @@ export function PriceExplorer({
               />
             ),
           )}
+        </div>
+
+        <div className="mt-6 rounded-2xl border border-ink/10 bg-card/70 px-4 py-3.5 text-[11.5px] leading-5 text-muted-foreground">
+          <span className="font-semibold text-ink/80">参考数据源：</span>
+          {PRICE_CHANNEL_SUMMARY}；已核对 {PRICE_SOURCES.length} 个品牌官网 / 旗舰店与比价渠道，价格按近 3
+          个月公开零售区间人工整理，非实时报价。
         </div>
       </div>
     </section>

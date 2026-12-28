@@ -49,7 +49,7 @@ for (const brand of DG_BRANDS) {
   }
 }
 
-/* ── 价格参考核心：96 个品类、三档报价；只允许东莞有店品牌出现在报价里 ── */
+/* ── 价格参考核心：68 个男装品类（外套 / 上装 / 裤装）、三档报价；只允许东莞有店品牌出现在报价里 ── */
 checkUnique("products", PRODUCTS.map((p) => p.id));
 const TIER_KEYS = ["entry", "mid", "premium"] as const;
 const tierCovered: Record<string, number> = { entry: 0, mid: 0, premium: 0 };

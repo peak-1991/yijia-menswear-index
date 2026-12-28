@@ -2,16 +2,7 @@
 
 export type TierId = "entry" | "mid" | "premium";
 
-export type CategoryId =
-  | "outerwear"
-  | "tops"
-  | "bottoms"
-  | "footwear"
-  | "accessories"
-  | "underwear"
-  | "formal"
-  | "watches"
-  | "sport";
+export type CategoryId = "outerwear" | "tops" | "bottoms";
 
 /** The site is scoped to Dongguan only. */
 export type CityId = "dongguan";
