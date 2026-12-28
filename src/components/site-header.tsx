@@ -3,13 +3,7 @@
 import { MapPin } from "lucide-react";
 
 const NAV_LINKS = [
-  { href: "#search", label: "搜索" },
   { href: "#explorer", label: "品类查价" },
-  { href: "#atlas", label: "品类图鉴" },
-  { href: "#local-brands", label: "本地品牌" },
-  { href: "#venues", label: "商圈市场" },
-  { href: "#stores", label: "男装门店" },
-  { href: "#sources", label: "数据来源" },
 ];
 
 export function SiteHeader() {

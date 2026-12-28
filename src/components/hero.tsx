@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Info, MapPin } from "lucide-react";
+import { ArrowRight, Info, Search } from "lucide-react";
 import { CitySelect, ItemSelect } from "@/components/selectors";
 import { Button } from "@/components/ui/button";
 import { DONGGUAN_BRANDS } from "@/data/brands";
@@ -117,9 +117,9 @@ export function Hero({
               variant="outline"
               className="h-12 rounded-full border-ink/15 bg-card/55 px-5 text-[14px] font-semibold text-ink hover:bg-card hover:text-ink"
             >
-              <a href="#local-brands">
-                <MapPin className="size-4 text-camel" aria-hidden="true" />
-                看东莞真实品牌与门店
+              <a href="#search">
+                <Search className="size-4 text-camel" aria-hidden="true" />
+                按品类搜索查价
               </a>
             </Button>
           </div>

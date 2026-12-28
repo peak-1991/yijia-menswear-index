@@ -3,22 +3,9 @@
 import { useMemo, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 import { SectionHeading } from "@/components/section-heading";
+import { CATEGORIES, PRODUCTS } from "@/data/catalog";
 import { cn } from "@/lib/utils";
-import {
-  POPULAR_QUERIES,
-  SEARCH_KIND_LABEL,
-  countDocsByKind,
-  searchAll,
-  type SearchKind,
-} from "@/lib/search";
-
-const KIND_STYLE: Record<SearchKind, string> = {
-  item: "border-ink/20 bg-ink text-cream",
-  brand: "border-camel/25 bg-camel/10 text-camel",
-  venue: "border-sage/25 bg-sage/10 text-sage",
-  store: "border-ink/15 bg-ink/[0.055] text-ink/80",
-  town: "border-camel-bright/30 bg-camel-soft/70 text-ink/75",
-};
+import { POPULAR_QUERIES, searchAll } from "@/lib/search";
 
 interface SearchSectionProps {
   onSelectProduct: (itemId: string) => void;
@@ -27,7 +14,6 @@ interface SearchSectionProps {
 export function SearchSection({ onSelectProduct }: SearchSectionProps) {
   const [query, setQuery] = useState("");
   const trimmed = query.trim();
-  const counts = useMemo(() => countDocsByKind(), []);
   const results = useMemo(() => searchAll(trimmed), [trimmed]);
 
   return (
@@ -41,11 +27,11 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
           eyebrow="Search Dongguan"
           title={
             <>
-              搜品类、品牌、
-              <span className="text-camel">镇街与商场</span>
+              搜男装品类，
+              <span className="text-camel">直接查三档参考价</span>
             </>
           }
-          description="核心是 96 个男装细分品类的查价：输入「羽绒服」「衬衫」「运动鞋」「西装」等词，第一条结果就是该品类的三档参考价，点击直接跳到查价模块；也可以搜品牌、镇街或商场，如「优衣库」「虎门」「奥莱」「九牧王」。"
+          description="输入「羽绒服」「衬衫」「运动鞋」「西装」等词，第一条结果就是该品类的三档到手参考价，点击直接跳到查价模块。"
         />
 
         <div className="mt-9 max-w-3xl">
@@ -55,7 +41,7 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
               aria-hidden="true"
             />
             <label htmlFor="dg-search" className="sr-only">
-              搜索东莞男装品牌、品类、镇街、商场或门店
+              搜索男装细分品类
             </label>
             <input
               id="dg-search"
@@ -68,7 +54,7 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
               onKeyDown={(event) => {
                 if (event.key === "Escape") setQuery("");
               }}
-              placeholder="搜品类、品牌、镇街或商场，如：羽绒服、优衣库、虎门"
+              placeholder="搜品类，如：羽绒服、衬衫、运动鞋、西装"
               className="h-14 w-full rounded-2xl border border-ink/12 bg-card pl-12 pr-12 text-[15px] text-ink shadow-[0_18px_40px_-30px_rgba(30,27,23,0.55)] outline-none transition-colors placeholder:text-muted-foreground/75 focus:border-camel/50 focus:ring-2 focus:ring-camel/20 sm:pl-14 sm:text-[16px]"
             />
             {query ? (
@@ -110,44 +96,21 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
 
           <div aria-live="polite" className="mt-8">
             {!trimmed ? (
-              <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
-                {(
-                  [
-                    ["item", counts.item, "男装品类", "点击直接查三档价格"],
-                    ["brand", counts.brand, "品牌", "本地 + 在莞有门店"],
-                    ["venue", counts.venue, "场所", "市场 / 商场 / 奥莱 / 百货"],
-                    ["store", counts.store, "门店", "地图可检索到的记录"],
-                    ["town", counts.town, "镇街", "含园区与镇街"],
-                  ] as const
-                ).map(([kind, value, label, hint]) => (
-                  <div
-                    key={kind}
-                    className="rounded-2xl border border-ink/10 bg-card/75 px-4 py-3.5"
-                  >
-                    <div className="flex items-baseline gap-2">
-                      <span className="text-[26px] font-bold leading-none tracking-[-0.03em] text-ink">
-                        {value}
-                      </span>
-                      <span className="text-[12.5px] font-semibold text-ink/80">
-                        {label}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 text-[11px] leading-4 text-muted-foreground">
-                      {hint}
-                    </p>
-                  </div>
-                ))}
-                <p className="col-span-2 text-[12px] leading-5 text-muted-foreground sm:col-span-5">
-                  支持多关键词组合，例如「羽绒服 东莞」「衬衫 海澜之家」「商务 厚街」「运动 万达」；搜品类结果点击后会在上方查价模块选中该品类，搜索不区分大小写。
-                </p>
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 rounded-2xl border border-ink/10 bg-card/75 px-4 py-3.5 text-[12px] leading-5 text-muted-foreground">
+                <span className="text-[13px] font-semibold text-ink">
+                  {PRODUCTS.length} 个男装细分品类
+                </span>
+                <span>{CATEGORIES.length} 大类</span>
+                <span>入门 / 中端 / 高端三档到手参考价</span>
+                <span>只取东莞有已核实门店的品牌</span>
               </div>
             ) : results.length === 0 ? (
               <div className="rounded-2xl border border-dashed border-ink/15 bg-card/60 px-5 py-8 text-center">
                 <p className="text-[14.5px] font-semibold text-ink">
-                  没有找到与「{trimmed}」相关的记录
+                  没有找到与「{trimmed}」相关的品类
                 </p>
                 <p className="mx-auto mt-2 max-w-md text-[12.5px] leading-6 text-muted-foreground">
-                  本站只收录东莞的男装品牌、市场、商场与门店。可以换个更短的关键词，比如只搜「虎门」「奥莱」「衬衫」，或者试试右上方的热门词。
+                  可以换个更短的关键词，比如只搜「衬衫」「运动鞋」「羽绒服」，或者试试上方的热门品类。
                 </p>
               </div>
             ) : (
@@ -158,14 +121,14 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
                     <span className="mx-1 font-semibold text-ink">
                       「{trimmed}」
                     </span>
-                    相关的记录
+                    相关的品类
                     <span className="ml-1.5 font-semibold tabular-nums text-ink">
                       {results.length}
                     </span>
                     条
                   </p>
                   <p className="text-[11px] text-muted-foreground/85">
-                    点击结果跳转到对应卡片
+                    点击品类跳转到查价模块
                   </p>
                 </div>
 
@@ -173,24 +136,15 @@ export function SearchSection({ onSelectProduct }: SearchSectionProps) {
                   {results.map((result) => (
                     <li key={result.id}>
                       <a
-                        href={result.href}
-                        onClick={
-                          result.kind === "item" && result.itemId
-                            ? (event) => {
-                                event.preventDefault();
-                                onSelectProduct(result.itemId as string);
-                              }
-                            : undefined
-                        }
+                        href="#explorer"
+                        onClick={(event) => {
+                          event.preventDefault();
+                          onSelectProduct(result.itemId);
+                        }}
                         className="group flex items-start gap-3 px-4 py-3.5 transition-colors hover:bg-camel-soft/35 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:items-center sm:gap-4 sm:px-5"
                       >
-                        <span
-                          className={cn(
-                            "mt-0.5 inline-flex h-6 shrink-0 items-center rounded-full border px-2.5 text-[10.5px] font-semibold sm:mt-0",
-                            KIND_STYLE[result.kind],
-                          )}
-                        >
-                          {SEARCH_KIND_LABEL[result.kind]}
+                        <span className="mt-0.5 inline-flex h-6 shrink-0 items-center rounded-full border border-ink/20 bg-ink px-2.5 text-[10.5px] font-semibold text-cream sm:mt-0">
+                          品类查价
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5">

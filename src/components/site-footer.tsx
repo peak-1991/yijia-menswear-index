@@ -1,14 +1,8 @@
 import { PRODUCTS } from "@/data/catalog";
 
 const FOOTER_LINKS = [
-  { href: "#search", label: "品类 / 品牌搜索" },
+  { href: "#search", label: "品类搜索" },
   { href: "#explorer", label: "品类查价" },
-  { href: "#atlas", label: "品类图鉴" },
-  { href: "#local-brands", label: "东莞本地品牌" },
-  { href: "#venues", label: "商圈与商场" },
-  { href: "#stores", label: "男装门店" },
-  { href: "#tiers", label: "价格坐标" },
-  { href: "#sources", label: "数据来源与口径" },
 ];
 
 export function SiteFooter() {
@@ -35,7 +29,7 @@ export function SiteFooter() {
               </span>
             </a>
             <p className="mt-4 text-[12.5px] leading-6 text-muted-foreground">
-              只写东莞，只写男装。核心是 {PRODUCTS.length} 个男装细分品类的三档到手参考价：只采用在东莞有已核实门店的品牌，到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数，不计季度与活动折扣；某档暂无东莞在售样本时如实标注「暂无参考」。再以东莞真实品牌、市场、商场与门店为落点。价格带为参考估算，不是实时报价，不构成购买要约；品牌名称与商标归各自权利人所有。
+              只写东莞，只写男装。核心是 {PRODUCTS.length} 个男装细分品类的三档到手参考价：只采用在东莞有已核实门店的品牌，到手参考价 = 近 3 个月公开零售参考价 × 东莞城市系数，不计季度与活动折扣；某档暂无东莞在售样本时如实标注「暂无参考」。价格带为参考估算，不是实时报价，不构成购买要约；品牌名称与商标归各自权利人所有。
             </p>
           </div>
 
@@ -57,7 +51,7 @@ export function SiteFooter() {
 
         <div className="mt-8 flex flex-col gap-2 border-t border-ink/10 pt-5 text-[11px] text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <span>© 2026 衣价志 · Dongguan Menswear Price Index</span>
-          <span>价格参考更新至 2026.12 · 东莞品牌 / 门店来自官网与地图核实 · 价格与营业状态以品牌官方和门店现场为准</span>
+          <span>价格参考更新至 2026.12 · 东莞品牌来自官网与地图核实 · 价格与营业状态以品牌官方和门店现场为准</span>
         </div>
       </div>
     </footer>
